@@ -18,3 +18,5 @@ A clean object-oriented approach features a central main class `SynthPatch` that
 * **`VcfBlock`**: Contains the mixer levels (OSC1, OSC2, Noise, ExtIn, RingMod), filter type, slope, cutoff, resonance, and the Filter Envelope (ADSR).
 * **`VcaBlock`**: Contains initial gain, envelope depth, tremolo/LFO depth, and the Volume Envelope (ADSR).
 * **`DelayBlock` & `ChorusFlangerBlock`**: Contain the time, feedback, rate, and mode settings for the master effects.
+
+![Roland SP-808 Synth Flow](src/pkg808blocks/gui/Flowchart808.svg)
