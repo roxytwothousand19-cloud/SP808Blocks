@@ -1,0 +1,14 @@
+package pkg808blocks.processing;
+
+public class SynthPatch {
+    private String patchName = "Init Sound";
+    private final SynthCommon common = new SynthCommon();
+    private final LfoBlock lfo = new LfoBlock();
+    private final VcoBlock vco = new VcoBlock();
+    private final VcfBlock vcf = new VcfBlock();
+    private final VcaBlock vca = new VcaBlock();
+    private final DelayBlock delay = new DelayBlock();
+    private final ChorusFlangerBlock chorusFlanger = new ChorusFlangerBlock();
+
+    // Getters voor de individuele blokken...
+}
