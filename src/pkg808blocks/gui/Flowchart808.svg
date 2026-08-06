@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="100%" height="100%" style="background-color: #1e1e24; font-family: system-ui, -apple-system, sans-serif;">
+  <defs>
+    <!-- Markers -->
+    <marker id="arrow-audio" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00E676"/>
+    </marker>
+    <marker id="arrow-mod" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FF9100"/>
+    </marker>
+    <marker id="arrow-trig" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E040FB"/>
+    </marker>
+
+    <!-- Drop Shadows -->
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- Title -->
+  <text x="30" y="35" fill="#ffffff" font-size="18" font-weight="bold" letter-spacing="1">ROLAND SP-808: VIRTUAL ANALOG SYNTH FLOW</text>
+  
+  <!-- Legend -->
+  <g transform="translate(560, 15)">
+    <rect x="0" y="0" width="330" height="30" rx="5" fill="#2a2a35" stroke="#3f3f50" stroke-width="1"/>
+    <line x1="15" y1="15" x2="35" y2="15" stroke="#00E676" stroke-width="2.5" marker-end="url(#arrow-audio)"/>
+    <text x="42" y="19" fill="#cfcfd8" font-size="11">Audio Signaal</text>
+
+    <line x1="120" y1="15" x2="140" y2="15" stroke="#FF9100" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-mod)"/>
+    <text x="147" y="19" fill="#cfcfd8" font-size="11">Modulatie (LFO)</text>
+
+    <line x1="235" y1="15" x2="255" y2="15" stroke="#E040FB" stroke-width="2" stroke-dasharray="2,2" marker-end="url(#arrow-trig)"/>
+    <text x="262" y="19" fill="#cfcfd8" font-size="11">Trigger / Note</text>
+  </g>
+
+  <!-- ================= BLOCKS ================= -->
+
+  <!-- 1. SYNTH COMMON -->
+  <g transform="translate(30, 70)" filter="url(#shadow)">
+    <rect x="0" y="0" width="130" height="90" rx="8" fill="#2d2b42" stroke="#E040FB" stroke-width="2"/>
+    <rect x="0" y="0" width="130" height="24" rx="8" fill="#E040FB"/>
+    <path d="M0 16 h130 v8 h-130 z" fill="#E040FB"/>
+    <text x="65" y="16" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">SYNTH COMMON</text>
+    <text x="65" y="45" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle">Com</text>
+    <text x="65" y="65" fill="#b0b0cf" font-size="10" text-anchor="middle">Trig / Note / Vel</text>
+    <text x="65" y="78" fill="#b0b0cf" font-size="10" text-anchor="middle">Portamento</text>
+  </g>
+
+  <!-- 2. SYNTH LFO -->
+  <g transform="translate(210, 70)" filter="url(#shadow)">
+    <rect x="0" y="0" width="140" height="90" rx="8" fill="#2d2b42" stroke="#FF9100" stroke-width="2"/>
+    <rect x="0" y="0" width="140" height="24" rx="8" fill="#FF9100"/>
+    <path d="M0 16 h140 v8 h-140 z" fill="#FF9100"/>
+    <text x="70" y="16" fill="#1e1e24" font-size="11" font-weight="bold" text-anchor="middle">SYNTH LFO</text>
+    <text x="70" y="45" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle">LFO</text>
+    <text x="70" y="65" fill="#b0b0cf" font-size="10" text-anchor="middle">TRI / SQR / SAW / S/H</text>
+    <text x="70" y="78" fill="#b0b0cf" font-size="10" text-anchor="middle">Rate / Fade Time</text>
+  </g>
+
+  <!-- 3. VIRTUAL VCO + RING MOD -->
+  <g transform="translate(30, 210)" filter="url(#shadow)">
+    <rect x="0" y="0" width="190" height="200" rx="8" fill="#252836" stroke="#00E676" stroke-width="2"/>
+    <rect x="0" y="0" width="190" height="24" rx="8" fill="#00E676"/>
+    <path d="M0 16 h190 v8 h-190 z" fill="#00E676"/>
+    <text x="95" y="16" fill="#1e1e24" font-size="11" font-weight="bold" text-anchor="middle">VIRTUAL VCO + RING MOD</text>
+    
+    <rect x="15" y="35" width="160" height="35" rx="4" fill="#1a1c23" stroke="#3a3f54"/>
+    <text x="95" y="57" fill="#00E676" font-size="12" font-weight="bold" text-anchor="middle">VCO (OSC 1 &amp; OSC 2)</text>
+    
+    <rect x="15" y="80" width="160" height="25" rx="4" fill="#1a1c23" stroke="#3a3f54"/>
+    <text x="95" y="97" fill="#80d8ff" font-size="11" text-anchor="middle">NOISE GENERATOR</text>
+
+    <rect x="15" y="115" width="160" height="40" rx="4" fill="#1a1c23" stroke="#3a3f54"/>
+    <text x="95" y="132" fill="#ffd740" font-size="11" font-weight="bold" text-anchor="middle">RING MODULATOR</text>
+    <text x="95" y="147" fill="#80809e" font-size="9" text-anchor="middle">Src1 / Src2 Select</text>
+
+    <text x="95" y="180" fill="#a0a0c0" font-size="10" text-anchor="middle">CrossMod / Pitch / PWM</text>
+  </g>
+
+  <!-- 4. EXT IN -->
+  <g transform="translate(250, 210)" filter="url(#shadow)">
+    <rect x="0" y="0" width="90" height="50" rx="6" fill="#2a2d3d" stroke="#00B0FF" stroke-width="1.5"/>
+    <text x="45" y="22" fill="#00B0FF" font-size="11" font-weight="bold" text-anchor="middle">EXT IN</text>
+    <text x="45" y="38" fill="#80809e" font-size="9" text-anchor="middle">External Audio</text>
+  </g>
+
+  <!-- 5. VIRTUAL VCF -->
+  <g transform="translate(380, 210)" filter="url(#shadow)">
+    <rect x="0" y="0" width="200" height="200" rx="8" fill="#252836" stroke="#00E676" stroke-width="2"/>
+    <rect x="0" y="0" width="200" height="24" rx="8" fill="#00E676"/>
+    <path d="M0 16 h200 v8 h-200 z" fill="#00E676"/>
+    <text x="100" y="16" fill="#1e1e24" font-size="11" font-weight="bold" text-anchor="middle">VIRTUAL VCF</text>
+    
+    <rect x="15" y="35" width="170" height="45" rx="4" fill="#1a1c23" stroke="#3a3f54"/>
+    <text x="100" y="52" fill="#cfcfd8" font-size="10" font-weight="bold" text-anchor="middle">VCF MIXER</text>
+    <text x="100" y="68" fill="#80809e" font-size="9" text-anchor="middle">OSC1 / OSC2 / Noise / Ext / Ring</text>
+
+    <rect x="15" y="90" width="170" height="40" rx="4" fill="#1a1c23" stroke="#00E676" stroke-width="1"/>
+    <text x="100" y="108" fill="#00E676" font-size="12" font-weight="bold" text-anchor="middle">FILTER (LPF/BPF/HPF/NOTCH)</text>
+    <text x="100" y="122" fill="#80809e" font-size="9" text-anchor="middle">Cutoff &amp; Resonance (-12/-24dB)</text>
+
+    <rect x="15" y="140" width="170" height="45" rx="4" fill="#1a1c23" stroke="#E040FB" stroke-dasharray="3,2"/>
+    <text x="100" y="157" fill="#E040FB" font-size="10" font-weight="bold" text-anchor="middle">FILTER ENVELOPE (EG)</text>
+    <text x="100" y="173" fill="#80809e" font-size="9" text-anchor="middle">A, D, S, R &amp; Env Depth</text>
+  </g>
+
+  <!-- 6. VIRTUAL VCA -->
+  <g transform="translate(620, 210)" filter="url(#shadow)">
+    <rect x="0" y="0" width="170" height="200" rx="8" fill="#252836" stroke="#00E676" stroke-width="2"/>
+    <rect x="0" y="0" width="170" height="24" rx="8" fill="#00E676"/>
+    <path d="M0 16 h170 v8 h-170 z" fill="#00E676"/>
+    <text x="85" y="16" fill="#1e1e24" font-size="11" font-weight="bold" text-anchor="middle">VIRTUAL VCA</text>
+    
+    <rect x="15" y="45" width="140" height="45" rx="4" fill="#1a1c23" stroke="#00E676" stroke-width="1"/>
+    <text x="85" y="65" fill="#00E676" font-size="12" font-weight="bold" text-anchor="middle">AMPLIFIER</text>
+    <text x="85" y="80" fill="#80809e" font-size="9" text-anchor="middle">Initial Gain &amp; Tremolo</text>
+
+    <rect x="15" y="115" width="140" height="55" rx="4" fill="#1a1c23" stroke="#E040FB" stroke-dasharray="3,2"/>
+    <text x="85" y="135" fill="#E040FB" font-size="10" font-weight="bold" text-anchor="middle">AMP ENVELOPE (EG)</text>
+    <text x="85" y="153" fill="#80809e" font-size="9" text-anchor="middle">A, D, S, R &amp; Env Depth</text>
+  </g>
+
+  <!-- 7. DELAY -->
+  <g transform="translate(620, 440)" filter="url(#shadow)">
+    <rect x="0" y="0" width="110" height="70" rx="8" fill="#2b2d42" stroke="#00E676" stroke-width="1.5"/>
+    <rect x="0" y="0" width="110" height="20" rx="8" fill="#3f4361"/>
+    <path d="M0 14 h110 v6 h-110 z" fill="#3f4361"/>
+    <text x="55" y="14" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle">DELAY (Dly)</text>
+    <text x="55" y="42" fill="#cfcfd8" font-size="10" text-anchor="middle">Mono / Alt</text>
+    <text x="55" y="56" fill="#80809e" font-size="9" text-anchor="middle">Time / Feedback</text>
+  </g>
+
+  <!-- 8. CHORUS / FLANGER -->
+  <g transform="translate(770, 440)" filter="url(#shadow)">
+    <rect x="0" y="0" width="120" height="70" rx="8" fill="#2b2d42" stroke="#00E676" stroke-width="1.5"/>
+    <rect x="0" y="0" width="120" height="20" rx="8" fill="#3f4361"/>
+    <path d="M0 14 h120 v6 h-120 z" fill="#3f4361"/>
+    <text x="60" y="14" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle">CHORUS / FLANGER</text>
+    <text x="60" y="42" fill="#cfcfd8" font-size="10" text-anchor="middle">C/F Mode</text>
+    <text x="60" y="56" fill="#80809e" font-size="9" text-anchor="middle">Rate / Depth / Res</text>
+  </g>
+
+  <!-- OUTPUT TERMINAL -->
+  <g transform="translate(860, 360)">
+    <circle cx="20" cy="20" r="16" fill="#00E676"/>
+    <text x="20" y="24" fill="#1e1e24" font-size="10" font-weight="bold" text-anchor="middle">OUT</text>
+    <text x="20" y="48" fill="#00E676" font-size="10" font-weight="bold" text-anchor="middle">L / R</text>
+  </g>
+
+  <!-- ================= SIGNAL LINES & CONNECTIONS ================= -->
+
+  <!-- CONTROL / TRIGGER LINES (Purple) -->
+  <path d="M 160 100 L 210 100" stroke="#E040FB" stroke-width="2" stroke-dasharray="3,3" marker-end="url(#arrow-trig)"/>
+  <path d="M 95 160 L 95 210" stroke="#E040FB" stroke-width="2" stroke-dasharray="3,3" marker-end="url(#arrow-trig)"/>
+  <path d="M 160 120 L 480 120 L 480 210" fill="none" stroke="#E040FB" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrow-trig)"/>
+  <path d="M 160 85 L 705 85 L 705 210" fill="none" stroke="#E040FB" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrow-trig)"/>
+
+  <!-- MODULATION LINES (Orange) -->
+  <path d="M 230 160 L 230 180 L 140 180 L 140 210" fill="none" stroke="#FF9100" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-mod)"/>
+  <path d="M 350 100 L 430 100 L 430 210" fill="none" stroke="#FF9100" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-mod)"/>
+  <path d="M 350 110 L 650 110 L 650 210" fill="none" stroke="#FF9100" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-mod)"/>
+
+  <!-- AUDIO SIGNAL LINES (Green) -->
+  <path d="M 220 310 L 380 310" stroke="#00E676" stroke-width="3" marker-end="url(#arrow-audio)"/>
+  <path d="M 340 235 L 360 235 L 360 270 L 380 270" fill="none" stroke="#00B0FF" stroke-width="2" marker-end="url(#arrow-audio)"/>
+  <path d="M 580 310 L 620 310" stroke="#00E676" stroke-width="3" marker-end="url(#arrow-audio)"/>
+  <path d="M 705 410 L 705 425 L 675 425 L 675 440" fill="none" stroke="#00E676" stroke-width="2.5" marker-end="url(#arrow-audio)"/>
+  <path d="M 730 475 L 770 475" stroke="#00E676" stroke-width="2.5" marker-end="url(#arrow-audio)"/>
+  <path d="M 880 475 L 880 395" fill="none" stroke="#00E676" stroke-width="3" marker-end="url(#arrow-audio)"/>
+</svg>
