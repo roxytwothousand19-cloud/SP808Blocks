@@ -1,0 +1,137 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Courier New', Courier, monospace;
+    background-color: #1a1a1a;
+    color: #00ffcc;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+}
+
+#left-panel {
+    width: 66.66vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    border-right: 2px solid #333;
+    box-sizing: border-box;
+}
+
+#right-panel {
+    width: 33.34vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+#sp808-synth-placeholder {
+    height: 75vh;
+    padding: 15px;
+    box-sizing: border-box;
+    background-color: #2b2b2b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 2px solid #333;
+}
+
+#piano-roll {
+    height: 25vh;
+    background-color: #111;
+    padding: 10px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+#oscilloscope-area {
+    height: 50vh;
+    background-color: #050505;
+    border-bottom: 2px solid #333;
+    padding: 10px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+#synth-controls-placeholder {
+    height: 50vh;
+    background-color: #222;
+    padding: 15px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.section-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    color: #ff9900;
+    border-bottom: 1px solid #444;
+    padding-bottom: 3px;
+}
+
+.placeholder-text {
+    color: #666;
+    font-style: italic;
+    font-size: 14px;
+}
+
+.keys-container {
+    display: flex;
+    flex-grow: 1;
+    position: relative;
+    background: #000;
+    border: 1px solid #333;
+}
+
+.white-key {
+    flex: 1;
+    background: #fff;
+    border-right: 1px solid #ccc;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+}
+
+.white-key:active {
+    background: #ddd;
+}
+
+.black-key {
+    width: 2.8%;
+    height: 60%;
+    background: #000;
+    position: absolute;
+    z-index: 2;
+    cursor: pointer;
+}
+
+.black-key:active {
+    background: #444;
+}
+
+.bk1 { left: 5.2%; }
+.bk2 { left: 12.3%; }
+.bk3 { left: 26.6%; }
+.bk4 { left: 33.7%; }
+.bk5 { left: 40.8%; }
+.bk6 { left: 55.2%; }
+.bk7 { left: 62.3%; }
+.bk8 { left: 76.6%; }
+.bk9 { left: 83.7%; }
+.bk10 { left: 90.8%; }
+
+.svg-container {
+    flex-grow: 1;
+    width: 100%;
+}
+
+.svg-canvas {
+    background: #000;
+}

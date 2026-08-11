@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="nl" lang="nl">
+<head>
+    <title>SP-808 XHTML Strict Synth Layout</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+</head>
+<body>
+
+    <!-- LINKER PANEL (2/3 breedte) -->
+    <div id="left-panel">
+        
+        <!-- Ruimte voor SP-808 Synth Blokken (75% hoogte) -->
+        <div id="sp808-synth-placeholder">
+           <object id="synth-svg" type="image/svg+xml" data="Flowchart808.svg" width="100%" height="100%">
+                Je browser ondersteunt geen SVG.
+            </object>
+        </div>
+        
+        <!-- Pianorol 2 Octaven (25% hoogte) -->
+        <div id="piano-roll">
+            <div class="section-title">Piano Roll (C1 - B2)</div>
+            <div class="keys-container">
+                <!-- Octaaf 1: 7 Witte toetsen -->
+                <div class="white-key"></div>
+                <div class="white-key"></div>
+                <div class="white-key"></div>
+                <div class="white-key"></div>
+                <div class="white-key"></div>
+                <div class="white-key"></div>
+                <div class="white-key"></div>
+                
+                <!-- Octaaf 2: 7 Witte toetsen -->
+                <div class="white-key"></div>
+                <div class="white-key"></div>
+                <div class="white-key"></div>
+                <div class="white-key"></div>
+                <div class="white-key"></div>
+                <div class="white-key"></div>
+                <div class="white-key"></div>
+
+                <!-- Octaaf 1: 5 Zwarte toetsen -->
+                <div class="black-key bk1"></div>
+                <div class="black-key bk2"></div>
+                <div class="black-key bk3"></div>
+                <div class="black-key bk4"></div>
+                <div class="black-key bk5"></div>
+
+                <!-- Octaaf 2: 5 Zwarte toetsen -->
+                <div class="black-key bk6"></div>
+                <div class="black-key bk7"></div>
+                <div class="black-key bk8"></div>
+                <div class="black-key bk9"></div>
+                <div class="black-key bk10"></div>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- RECHTER PANEL (1/3 breedte) -->
+    <div id="right-panel">
+        
+        <!-- SVG Oscilloscoop (50% hoogte) -->
+        <div id="oscilloscope-area">
+            <div class="section-title">Oscilloscope Waveform</div>
+            <div class="svg-container">
+                <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 400 200" class="svg-canvas">
+                    <line x1="0" y1="100" x2="400" y2="100" stroke="#113322" stroke-width="1" />
+                    <line x1="200" y1="0" x2="200" y2="200" stroke="#113322" stroke-width="1" />
+                    <path d="M 0 100 Q 50 20, 100 100 T 200 100 T 300 100 T 400 100" fill="none" stroke="#00ffcc" stroke-width="2" id="wave-path" />
+                </svg>
+            </div>
+        </div>
+        
+        <!-- Ruimte voor Knoppen en Sliders (50% hoogte) -->
+        <div id="synth-controls-placeholder">
+            <span class="placeholder-text">[Wacht op instructies voor knoppen en sliders]</span>
+        </div>
+        
+    </div>
+
+</body>
+</html>
