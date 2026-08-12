@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8"><title>Common</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="block-container" style="border-color: #00E676;">
+        <h2 style="color: #00E676; margin-top:0;">// SYNTH COMMON (Com)</h2>
+        <div class="knob-grid">
+            <!-- Selector Sliders -->
+            <div class="ui-wrapper"><div class="parameter-label">Trigger In</div><div class="value-display" id="val-trig">OFF</div>
+                <svg class="svg-slider" width="60" height="140" data-options="OFF,ON" data-value="OFF" data-display="val-trig"><line class="slider-track" x1="30" y1="20" x2="30" y2="120" stroke="#303040" stroke-width="6" stroke-linecap="round"/><circle class="slider-handle" cx="30" cy="120" r="10" fill="#00E676"/></svg>
+            </div>
+            <div class="ui-wrapper"><div class="parameter-label">Portamento</div><div class="value-display" id="val-porta">OFF</div>
+                <svg class="svg-slider" width="60" height="140" data-options="OFF,ON" data-value="OFF" data-display="val-porta"><line class="slider-track" x1="30" y1="20" x2="30" y2="120" stroke="#303040" stroke-width="6" stroke-linecap="round"/><circle class="slider-handle" cx="30" cy="120" r="10" fill="#00E676"/></svg>
+            </div>
+            <!-- Continuous Rotary Knobs -->
+            <div class="ui-wrapper"><div class="parameter-label">Velocity</div><div class="value-display" id="val-velo">64</div>
+                <svg class="svg-knob" width="60" height="60" data-min="0" data-max="127" data-value="64" data-display="val-velo"><circle cx="30" cy="30" r="25" fill="#252530" stroke="#00E676" stroke-width="2"/><g class="knob-pointer"><line x1="30" y1="30" x2="30" y2="8" stroke="#00E676" stroke-width="3" stroke-linecap="round"/></g></svg>
+            </div>
+            <div class="ui-wrapper"><div class="parameter-label">Porta Time</div><div class="value-display" id="val-ptime">0</div>
+                <svg class="svg-knob" width="60" height="60" data-min="0" data-max="100" data-value="0" data-display="val-ptime"><circle cx="30" cy="30" r="25" fill="#252530" stroke="#00E676" stroke-width="2"/><g class="knob-pointer"><line x1="30" y1="30" x2="30" y2="8" stroke="#00E676" stroke-width="3" stroke-linecap="round"/></g></svg>
+            </div>
+            <div class="ui-wrapper"><div class="parameter-label">Bend Range</div><div class="value-display" id="val-bend">2</div>
+                <svg class="svg-knob" width="60" height="60" data-min="0" data-max="12" data-value="2" data-display="val-bend"><circle cx="30" cy="30" r="25" fill="#252530" stroke="#00E676" stroke-width="2"/><g class="knob-pointer"><line x1="30" y1="30" x2="30" y2="8" stroke="#00E676" stroke-width="3" stroke-linecap="round"/></g></svg>
+            </div>
+        </div>
+    </div>
+    <script src="synth-knobs.js"></script>
+</body>
+</html>

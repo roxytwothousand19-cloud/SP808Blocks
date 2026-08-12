@@ -1,0 +1,7 @@
+body { background: #181820; color: #E6E6FA; font-family: 'Courier New', monospace; padding: 20px; }
+.block-container { border: 2px solid #00E676; background: #20202A; padding: 20px; border-radius: 12px; max-width: 850px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.knob-grid { display: flex; flex-wrap: wrap; gap: 25px; margin-top: 25px; }
+.ui-wrapper { display: flex; flex-direction: column; align-items: center; width: 100px; }
+.parameter-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; text-align: center; height: 30px; color: #A0A0B0; }
+.value-display { font-size: 13px; background: #101015; padding: 4px 8px; border-radius: 4px; margin-bottom: 10px; color: #00E676; border: 1px solid #303040; min-width: 50px; text-align: center; }
+.svg-knob, .svg-slider { cursor: pointer; }
