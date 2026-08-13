@@ -11,6 +11,7 @@ public class SynthMain extends Application {
 
     private WebView webView;
     private WebEngine webEngine;
+    private SynthDomController domController; // Referentie naar de losse logica-controller
 
     @Override
     public void start(Stage stage) {
@@ -18,8 +19,10 @@ public class SynthMain extends Application {
         this.webView = new WebView();
         this.webEngine = webView.getEngine();
 
-        // 2. Laad het XHTML-bestand veilig in via de ClassLoader 
-        // Dit is in Java DE standaardmanier (werkt ook als je er later een .jar van maakt)
+        // 2. Koppel de losse DOM Controller
+        this.domController = new SynthDomController(this.webEngine);
+
+        // 3. Laad het XHTML-bestand veilig in via de ClassLoader 
         try {
             URL url = getClass().getResource("index.xhtml");
             if (url != null) {
@@ -31,15 +34,18 @@ public class SynthMain extends Application {
             System.err.println("Kon het XHTML-bestand niet laden: " + e.getMessage());
         }
 
-        // 3. Toon het venster
+        // 4. Toon het venster
         Scene scene = new Scene(webView, 1200, 800);
         stage.setTitle("SP-808 Synthesizer Engine");
         stage.setScene(scene);
         stage.show();
     }
     
-    // Optioneel: Handig om later vanuit je backend de engine op te vragen
     public WebEngine getWebEngine() {
         return this.webEngine;
+    }
+
+    public SynthDomController getDomController() {
+        return this.domController;
     }
 }
