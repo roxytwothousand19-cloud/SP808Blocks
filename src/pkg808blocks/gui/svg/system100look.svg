@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="1340" height="520" viewBox="0 0 1340 520" xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <style><![CDATA[
+        svg { background-color: #161819; font-family: Arial, sans-serif; }
+
+        .module-bg { fill: #383f42; stroke: #23282a; stroke-width: 3; }
+        .module-title { fill: #ffffff; font-size: 13px; font-weight: bold; letter-spacing: 1px; }
+        .sub-label { fill: #a1abae; font-size: 10px; font-weight: bold; }
+        .pot-label { fill: #ffffff; font-size: 9px; text-anchor: middle; }
+        .value-label { fill: #00ff00; font-size: 10px; text-anchor: middle; font-family: monospace; font-weight: bold; }
+        
+        .synth-slider {
+            -webkit-appearance: none;
+            width: 10px; height: 80px;
+            background: #1f2324; border: 1px solid #555; outline: none;
+            writing-mode: vertical-lr; direction: rtl;
+        }
+        .synth-slider::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 18px; height: 10px;
+            background: #d1d6d8; border: 1px solid #000; cursor: pointer;
+        }
+        select, button {
+            background: #23282a; color: white; border: 1px solid #555;
+            font-size: 11px; padding: 2px; width: 100%;
+        }
+        button:active { background: #7a2222; }
+    
+    ]]></style>
+    <script><![CDATA[
+
+        function updateLabel(id, value) {
+            const el = document.getElementById(id);
+            if (el) { el.textContent = value; }
+        }
+    
+]]></script>
+
+    
+                <!-- ========================================== -->
+        <!-- 1. SYNTH COMMON (Com)                      -->
+        <!-- ========================================== -->
+        <g transform="translate(10, 10)">
+            <rect width="180" height="230" class="module-bg" rx="4"/>
+            <text x="15" y="25" class="module-title">SYNTH COMMON</text>
+            <text x="15" y="40" class="sub-label">Com</text>
+            
+            <text x="20" y="70" class="pot-label" text-anchor="start">TRIG (PAD)</text>
+            <foreignObject x="20" y="75" width="140" height="30">
+                <button xmlns="http://www.w3.org/1999/xhtml" onmousedown="if(window.SP808Engine) SP808Engine.common.setTriggerIn('ON'); updateLabel('v-trig', 'ON')" 
+                        onmouseup="if(window.SP808Engine) SP808Engine.common.setTriggerIn('OFF'); updateLabel('v-trig', 'OFF')">TRIGGER IN</button>
+            </foreignObject>
+            <text id="v-trig" x="90" y="120" class="value-label">OFF</text>
+
+            <text x="25" y="145" class="pot-label">PORTAMENTO</text>
+            <foreignObject x="10" y="155" width="70" height="25">
+                <select xmlns="http://www.w3.org/1999/xhtml" onchange="if(window.SP808Engine) SP808Engine.common.setPortamento(this.value); updateLabel('v-porta', this.value)">
+                    <option value="OFF">OFF</option>
+                    <option value="ON">ON</option>
+                </select>
+            </foreignObject>
+            <text id="v-porta" x="45" y="195" class="value-label">OFF</text>
+
+            <text x="135" y="145" class="pot-label">PORTA TIME</text>
+            <foreignObject x="100" y="155" width="70" height="25">
+                <input xmlns="http://www.w3.org/1999/xhtml" type="range" min="0" max="100" value="0" style="writing-mode:horizontal-tb; width:100%;"
+                       oninput="if(window.SP808Engine) SP808Engine.common.setPortaTime(this.value); updateLabel('v-portatime', this.value)" />
+            </foreignObject>
+            <text id="v-portatime" x="135" y="195" class="value-label">0</text>
+        </g>
+
+        <!-- ========================================== -->
+        <!-- 2. SYNTH LFO                               -->
+        <!-- ========================================== -->
+        <g transform="translate(10, 255)">
+            <rect width="180" height="255" class="module-bg" rx="4"/>
+            <text x="15" y="25" class="module-title">SYNTH LFO</text>
+            <text x="15" y="40" class="sub-label">LFO 1 &amp; 2</text>
+
+            <text x="20" y="70" class="pot-label" text-anchor="start">LFO1 WAVE</text>
+            <foreignObject x="20" y="75" width="140" height="25">
+                <select xmlns="http://www.w3.org/1999/xhtml" onchange="if(window.SP808Engine) SP808Engine.lfo.setLfo1Wave(this.value); updateLabel('v-lfo1w', this.value)">
+                    <option value="TRI">TRI</option><option value="SQR">SQR</option><option value="SAW">SAW</option><option value="S/H">S/H</option>
+                </select>
+            </foreignObject>
+            <text id="v-lfo1w" x="90" y="115" class="value-label">TRI</text>
+
+            <foreignObject x="35" y="140" width="30" height="85">
+                <input xmlns="http://www.w3.org/1999/xhtml" type="range" class="synth-slider" min="1" max="200" value="50"
+                       oninput="if(window.SP808Engine) SP808Engine.lfo.setLfo1Rate(this.value); updateLabel('v-lfo1r', (this.value/10).toFixed(1) + ' Hz')" />
+            </foreignObject>
+            <text x="50" y="135" class="pot-label">RATE 1</text>
+            <text id="v-lfo1r" x="50" y="240" class="value-label">5.0 Hz</text>
+
+            <foreignObject x="115" y="140" width="30" height="85">
+                <input xmlns="http://www.w3.org/1999/xhtml" type="range" class="synth-slider" min="1" max="200" value="50"
+                       oninput="if(window.SP808Engine) SP808Engine.lfo.setLfo2Rate(this.value); updateLabel('v-lfo2r', (this.value/10).toFixed(1) + ' Hz')" />
+            </foreignObject>
+            <text x="130" y="135" class="pot-label">RATE 2</text>
+            <text id="v-lfo2r" x="130" y="240" class="value-label">5.0 Hz</text>
+        </g>
+
+                <!-- ========================================== -->
+        <!-- 3. VIRTUAL VCO                             -->
+        <!-- ========================================== -->
+        <g transform="translate(205, 10)">
+            <rect width="280" height="500" class="module-bg" rx="4"/>
+            <text x="15" y="25" class="module-title">VIRTUAL VCO</text>
+            <text x="15" y="40" class="sub-label">OSC 1 / OSC 2 / NOISE</text>
+
+            <!-- OSC 1 -->
+            <text x="15" y="65" class="sub-label" fill="#fff">OSC 1</text>
+            <foreignObject x="45" y="80" width="30" height="85">
+                <input xmlns="http://www.w3.org/1999/xhtml" type="range" class="synth-slider" min="0" max="2" value="2"
+                       oninput="if(window.SP808Engine) window.SP808Engine.vco.setOsc1Wave(this.value); updateLabel('v-vco1w', ['TRI','PLS','SAW'][this.value])" />
+            </foreignObject>
+            <text x="60" y="75" class="pot-label">WAVE</text>
+            <text id="v-vco1w" x="60" y="180" class="value-label">SAW</text>
+
+            <foreignObject x="125" y="80" width="30" height="85">
+                <input xmlns="http://www.w3.org/1999/xhtml" type="range" class="synth-slider" min="0" max="100" value="50"
+                       oninput="if(window.SP808Engine) window.SP808Engine.vco.setOsc1PulseWidth(this.value); updateLabel('v-vco1pw', this.value + '%')" />
+            </foreignObject>
+            <text x="140" y="75" class="pot-label">P-WIDTH</text>
+            <text id="v-vco1pw" x="140" y="180" class="value-label">50%</text>
+
+            <foreignObject x="205" y="80" width="30" height="85">
+                <input xmlns="http://www.w3.org/1999/xhtml" type="range" class="synth-slider" min="0" max="127" value="100"
+                       oninput="if(window.SP808Engine) window.SP808Engine.vcf.setOsc1MixLevel(this.value); updateLabel('v-vco1lvl', this.value)" />
+            </foreignObject>
+            <text x="220" y="75" class="pot-label">MIX LVL</text>
+            <text id="v-vco1lvl" x="220" y="180" class="value-label">100</text>
+
+            <!-- OSC 2 &amp; RING MOD -->
+            <line x1="15" y1="200" x2="265" y2="200" stroke="#23282a" stroke-width="2"/>
+            <text x="15" y="220" class="sub-label" fill="#fff">OSC 2 &amp; RING MOD</text>
+            
+            <foreignObject x="45" y="240" width="30" height="85">
+                <input xmlns="http://www.w3.org/1999/xhtml" type="range" class="synth-slider" min="0" max="2" value="2"
+                       oninput="if(window.SP808Engine) window.SP808Engine.vco.setOsc2Wave(this.value); updateLabel('v-vco2w', ['TRI','PLS','SAW'][this.value])" />
+            </foreignObject>
+            <text x="60" y="235" class="pot-label">WAVE</text>
+            <text id="v-vco2w" x="60" y="340" class="value-label">SAW</text>
+
+            <foreignObject x="125" y="240" width="30" height="85">
+                <input xmlns="http://www.w3.org/1999/xhtml" type="range" class="synth-slider" min="0" max="127" value="0"
+                       oninput="if(window.SP808Engine) window.SP808Engine.vcf.setOsc2MixLevel(this.value); updateLabel('v-vco2lvl', this.value)" />
+            </foreignObject>
+            <text x="140" y="235" class="pot-label">MIX LVL</text>
+            <text id="v-vco2lvl" x="140" y="340" class="value-label">0</text>
+
+            <foreignObject x="205" y="240" width="30" height="85">
+                <input xmlns="http://www.w3.org/1999/xhtml" type="range" class="synth-slider" min="0" max="127" value="0"
+                       oninput="if(window.SP808Engine) window.SP808Engine.vco.setRingModLevel(this.value); updateLabel('v-ringlvl', this.value)" />
+            </foreignObject>
+            <text x="220" y="235" class="pot-label">RING LVL</text>
+            <text id="v-ringlvl" x="220" y="340" class="value-label">0</text>
+
+            <!-- NOISE -->
+            <line x1="15" y1="365" x2="265" y2="365" stroke="#23282a" stroke-width="2"/>
+            <text x="15" y="385" class="sub-label" fill="#fff">NOISE GENERATOR</text>
+            <foreignObject x="125" y="400" width="30" height="70">
+                <input xmlns="http://www.w3.org/1999/xhtml" type="range" class="synth-slider" min="0" max="127" value="0" style="height:65px;"
+                       oninput="if(window.SP808Engine) window.SP808Engine.vcf.setNoiseMixLevel(this.value); updateLabel('v-noiselvl', this.value)" />
+            </foreignObject>
+            <text x="140" y="395" class="pot-label">NOISE LVL</text>
+            <text id="v-noiselvl" x="140" y="485" class="value-label">0</text>
+        </g>
+
+        <!-- ========================================== -->
+        <!-- 4. VIRTUAL VCF                             -->
+        <!-- ========================================== -->
+        <g transform="translate(495, 10)">
+            <rect width="250" height="500" class="module-bg" rx="4"/>
+            <text x="15" y="25" class="module-title">VIRTUAL VCF</text>
+            <text x="15" y="40" class="sub-label">FILTER + ENVELOPE</text>
+
+            <foreignObject x="45" y="70" width="30" height="85">
+                <input xmlns="http://www.w3.org/1999/xhtml" type="range" class="synth-slider" min="0" max="127" value="64"
+                       oninput="if(window.SP808Engine) window.SP808Engine.vcf.setCutoff(this.value); updateLabel('v-cutoff', this.value)" />
+            </foreignObject>
+            <text x="60" y="65" class="pot-label">CUTOFF</text>
+            <text id="v-cutoff" x="60" y="170" class="value-label">64</text>
+
+            <foreignObject x="165" y="70" width="30" height="85">
+                <input xmlns="http://www.w3.org/1999/xhtml" type="range" class="synth-slider" min="0" max="127" value="0"
+                       oninput="if(window.SP808Engine) window.SP808Engine.vcf.setResonance(this.value); updateLabel('v-reso', this.value)" />
+            </foreignObject>
+            <text x="180" y="65" class="pot-label">RESO</text>
+            <text id="v-reso" x="180" y="170" class="value-label">0</text>
+
+            <text x="15" y="235" class="sub-label">FILTER ENVELOPE</text>
+
+            <foreignObject x="25" y="255" width="30" height="85">
+                <input xmlns="http://www.w3.org/1999/xhtml" type="range" class="synth-slider" min="0" max="127" value="10"
+                       oninput="if(window.SP808Engine) window.SP808Engine.vcf.setEnvAttack(this.value); updateLabel('v-fattack', this.value)" />
+            </foreignObject>
+            <text x="40" y="250" class="pot-label">ATTACK</text>
+            <text id="v-fattack" x="40" y="355" class="value-label">10</text>
+
+            <foreignObject x="75" y="255" width="30" height="85">
+                <input xmlns="http://www.w3.org/1999/xhtml" type="range" class="synth-slider" min="0" max="127" value="40"
+                       oninput="if(window.SP808Engine) window.SP808Engine.vcf.setEnvDecay(this.value); updateLabel('v-fdecay', this.value)" />
+            </foreignObject>
+            <text x="90" y="250" class="pot-label">DECAY</text>
+            <text id="v-fdecay" x="90" y="355" class="value-label">40</text>
+
+            <foreignObject x="125" y="255" width="30" height="85">
+                <input xmlns="http://www.w3.org/1999/xhtml" type="range" class="synth-slider" min="0" max="127" value="80"
+                       oninput="if(window.SP808Engine) window.SP808Engine.vcf.setEnvSustain(this.value); updateLabel('v-fsustain', this.value)" />
+            </foreignObject>
+            <text x="140" y="250" class="pot-label">SUSTAIN</text>
+            <text id="v-fsustain" x="140" y="355" class="value-label">80</text>
+
+            <foreignObject x="175" y="255" width="30" height="85">
+                <input xmlns="http://www.w3.org/1999/xhtml" type="range" class="synth-slider" min="0" max="127" value="20"
+                       oninput="if(window.SP808Engine) window.SP808Engine.vcf.setEnvRelease(this.value); updateLabel('v-frelease', this.value)" />
+            </foreignObject>
+            <text x="190" y="250" class="pot-label">RELEASE</text>
+            <text id="v-frelease" x="190" y="355" class="value-label">20</text>
+        </g>
+
+                <!-- ========================================== -->
+        <!-- 5. VIRTUAL VCA                             -->
+        <!-- ========================================== -->
+        <g transform="translate(755, 10)">
+            <rect width="250" height="230" class="module-bg" rx="4"/>
+            <text x="15" y="25" class="module-title">VIRTUAL VCA</text>
+            <text x="15" y="40" class="sub-label">AMPLIFIER ENVELOPE</text>
+
+            <foreignObject x="25" y="70" width="30" height="85">
+                <input xmlns="http://www.w3.org/1999/xhtml" type="range" class="synth-slider" min="0" max="127" value="0"
+                       oninput="if(window.SP808Engine) window.SP808Engine.vca.setAttack(this.value); updateLabel('v-aattack', this.value)" />
+            </foreignObject>
+            <text x="40" y="65" class="pot-label">ATTACK</text>
+            <text id="v-aattack" x="40" y="170" class="value-label">0</text>
+
+            <foreignObject x="75" y="70" width="30" height="85">
+                <input xmlns="http://www.w3.org/1999/xhtml" type="range" class="synth-slider" min="0" max="127" value="40"
+                       oninput="if(window.SP808Engine) window.SP808Engine.vca.setDecay(this.value); updateLabel('v-adecay', this.value)" />
+            </foreignObject>
+            <text x="90" y="65" class="pot-label">DECAY</text>
+            <text id="v-adecay" x="90" y="170" class="value-label">40</text>
+
+            <foreignObject x="125" y="70" width="30" height="85">
+                <input xmlns="http://www.w3.org/1999/xhtml" type="range" class="synth-slider" min="0" max="127" value="127"
+                       oninput="if(window.SP808Engine) window.SP808Engine.vca.setSustain(this.value); updateLabel('v-asustain', this.value)" />
+            </foreignObject>
+            <text x="140" y="65" class="pot-label">SUSTAIN</text>
+            <text id="v-asustain" x="140" y="170" class="value-label">127</text>
+
+            <foreignObject x="175" y="70" width="30" height="85">
+                <input xmlns="http://www.w3.org/1999/xhtml" type="range" class="synth-slider" min="0" max="127" value="30"
+                       oninput="if(window.SP808Engine) window.SP808Engine.vca.setRelease(this.value); updateLabel('v-arelease', this.value)" />
+            </foreignObject>
+            <text x="190" y="65" class="pot-label">RELEASE</text>
+            <text id="v-arelease" x="190" y="170" class="value-label">30</text>
+        </g>
+
+        <!-- ========================================== -->
+        <!-- 6. EFFECTS DECK                            -->
+        <!-- ========================================== -->
+        <g transform="translate(755, 255)">
+            <!-- Breedte aangepast naar 250 en hoogte naar 255 voor de perfecte fit -->
+            <rect width="250" height="255" class="module-bg" rx="4"/>
+            <text x="15" y="25" class="module-title">EFFECTS DECK</text>
+            <text x="15" y="40" class="sub-label">DELAY &amp; CHORUS/FLANGER</text>
+
+            <foreignObject x="25" y="70" width="30" height="85">
+                <input xmlns="http://www.w3.org/1999/xhtml" type="range" class="synth-slider" min="0" max="127" value="40"
+                       oninput="if(window.SP808Engine) window.SP808Engine.fx.setDelayTime(this.value); updateLabel('v-dlytime', this.value)" />
+            </foreignObject>
+            <text x="40" y="65" class="pot-label">DLY-TIME</text>
+            <text id="v-dlytime" x="40" y="170" class="value-label">40</text>
+
+            <foreignObject x="95" y="70" width="30" height="85">
+                <input xmlns="http://www.w3.org/1999/xhtml" type="range" class="synth-slider" min="0" max="127" value="30"
+                       oninput="if(window.SP808Engine) window.SP808Engine.fx.setDelayFeedback(this.value); updateLabel('v-dlyfb', this.value)" />
+            </foreignObject>
+            <text x="110" y="65" class="pot-label">DLY-FEEDBK</text>
+            <text id="v-dlyfb" x="110" y="170" class="value-label">30</text>
+
+            <foreignObject x="185" y="70" width="30" height="85">
+                <input xmlns="http://www.w3.org/1999/xhtml" type="range" class="synth-slider" min="0" max="127" value="0"
+                       oninput="if(window.SP808Engine) window.SP808Engine.fx.setChorusRate(this.value); updateLabel('v-cfrate', this.value)" />
+            </foreignObject>
+            <text x="200" y="65" class="pot-label">C/F-RATE</text>
+            <text id="v-cfrate" x="200" y="170" class="value-label">0</text>
+        </g>
+
+
+        <!-- ========================================== -->
+        <!-- 7. MASTER OSCILLOSCOPE                     -->
+        <!-- ========================================== 
+        <g transform="translate(1015, 255)">
+            <rect width="310" height="255" fill="#141719" stroke="#23282a" stroke-width="3" rx="4"/>
+            <text x="15" y="25" fill="#00ff00" font-size="12" font-weight="bold">MASTER OSCILLOSCOPE</text>
+            <path id="scope-path" d="M 0 140 L 310 140" stroke="#00ff00" stroke-width="2.5" fill="none"/>
+        </g>
+    -->
+
+
+    
+</svg>

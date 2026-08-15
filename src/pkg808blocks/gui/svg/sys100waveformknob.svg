@@ -1,0 +1,71 @@
+<svg width="200" height="220" viewBox="0 0 200 220" xmlns="http://w3.org">
+    <defs>
+        <!-- Realistische schaduw achter de fysieke knop -->
+        <filter id="knob-shadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000000" flood-opacity="0.6"/>
+        </filter>
+
+        <!-- Donkere, diepe behuizingsring rondom de knop -->
+        <radialGradient id="ring-grad" cx="50%" cy="50%" r="50%">
+            <stop offset="82%" stop-color="#141719"/>
+            <stop offset="92%" stop-color="#282e30"/>
+            <stop offset="100%" stop-color="#4e5659"/>
+        </radialGradient>
+
+        <!-- Geborsteld metalen (aluminum) textuurverloop voor de Roland-knop -->
+        <linearGradient id="metal-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f0f0f0"/>
+            <stop offset="20%" stop-color="#9ea4a6"/>
+            <stop offset="45%" stop-color="#ffffff"/>
+            <stop offset="55%" stop-color="#494e50"/>
+            <stop offset="80%" stop-color="#d1d5d6"/>
+            <stop offset="100%" stop-color="#2b2e2f"/>
+        </linearGradient>
+
+        <!-- Randglans voor de fysieke knoprand -->
+        <linearGradient id="rim-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#1a1c1d"/>
+            <stop offset="50%" stop-color="#ffffff" stop-opacity="0.7"/>
+            <stop offset="100%" stop-color="#383d3f"/>
+        </linearGradient>
+    </defs>
+
+    <!-- PANEEL ACHTERGROND (Gedempt Roland-grijs) -->
+    <rect width="100%" height="100%" fill="#555e62"/>
+
+    <!-- HOOFDLABEL -->
+    <text x="100" y="30" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" letter-spacing="1.2">WAVEFORM</text>
+
+    <!-- DRIE EXACTE SP-808 WAVEFORMS (Zie pagina 135 handleiding) -->
+    <!-- Links: TRI (Triangle wave - Zuiver symetrisch) -->
+    <path id="wave-tri" d="M 36 60 L 46 45 L 56 60 L 66 45" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <!-- Midden: PLS (Pulse wave - 50% duty-cycle blokgolf) -->
+    <path id="wave-pls" d="M 90 60 L 90 45 L 100 45 L 100 60 L 110 60 L 110 45" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <!-- Rechts: SAW (Sawtooth wave - Scherpe lineaire stijging en loodrechte val) -->
+    <path id="wave-saw" d="M 134 60 L 146 45 L 146 60 L 158 45 L 158 60" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Gestileerde positie-indicatiestreepjes -->
+    <line x1="62" y1="72" x2="74" y2="84" stroke="#ffffff" stroke-dasharray="2,3" stroke-width="1.5" opacity="0.7"/>
+    <line x1="100" y1="68" x2="100" y2="80" stroke="#ffffff" stroke-dasharray="2,3" stroke-width="1.5" opacity="0.7"/>
+    <line x1="138" y1="72" x2="126" y2="84" stroke="#ffffff" stroke-dasharray="2,3" stroke-width="1.5" opacity="0.7"/>
+
+    <!-- DE ACHTERGROND CUTOUT (Gradiënt ring) -->
+    <circle cx="100" cy="135" r="50" fill="url(#ring-grad)"/>
+
+    <!-- DE DRAAIBARE MECHANISCHE KNOP -->
+    <!-- Pas de rotatie hieronder aan naar: -45 (voor TRI), 0 (voor PLS), of 45 (voor SAW) -->
+    <g id="waveform-knob-pointer" transform="rotate(0, 100, 135)" filter="url(#knob-shadow)" style="cursor: pointer;">
+        <!-- Knop buitenrand -->
+        <circle cx="100" cy="135" r="43" fill="url(#rim-grad)"/>
+        <!-- Aluminium body -->
+        <circle cx="100" cy="135" r="41" fill="url(#metal-grad)"/>
+        <!-- Interne dieptering -->
+        <circle cx="100" cy="135" r="33" fill="none" stroke="#000000" stroke-width="1.5" opacity="0.3"/>
+        
+        <!-- Fysieke Roland-stijl indicator (Driehoekige inkeping + lijn naar de kern) -->
+        <polygon points="100,97 96,107 104,107" fill="#16191a"/>
+        <line x1="100" y1="107" x2="100" y2="132" stroke="#16191a" stroke-width="3" stroke-linecap="round"/>
+    </g>
+</svg>
