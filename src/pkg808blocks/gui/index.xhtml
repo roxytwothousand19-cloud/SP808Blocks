@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="nl" lang="nl">
 <head>
-    <title>SP-808 XHTML Strict Synth Layout</title>
+    <title>SP-808 Synth layout</title>
     <link rel="stylesheet" type="text/css" href="style.css" />
 </head>
 <body>
@@ -12,10 +12,70 @@
         
         <!-- Ruimte voor SP-808 Synth Blokken (75% hoogte) -->
         <div id="sp808-synth-placeholder">
+
+            <!-- Verborgen radiogroep: bepaalt welke module zichtbaar is (puur CSS, geen JS) -->
+            <input type="radio" name="module-select" id="select-common" class="module-radio" checked="checked" />
+            <input type="radio" name="module-select" id="select-vco"    class="module-radio" />
+            <input type="radio" name="module-select" id="select-vcf"    class="module-radio" />
+            <input type="radio" name="module-select" id="select-vca"    class="module-radio" />
+            <input type="radio" name="module-select" id="select-lfo"    class="module-radio" />
+            <input type="radio" name="module-select" id="select-delay"  class="module-radio" />
+            <input type="radio" name="module-select" id="select-chofln" class="module-radio" />
+            <input type="radio" name="module-select" id="select-flowchart" class="module-radio" />
+
             <div id="sp808-synth-aspect">
-                <object id="synth-svg" type="image/svg+xml" data="svg/system100look-native.svg" width="100%" height="100%">
-                    Je browser ondersteunt geen SVG.
-                </object>
+                <div class="module-panel" id="panel-common">
+                    <object class="module-svg" type="image/svg+xml" data="svg/common-screen.svg">
+                        Je browser ondersteunt geen SVG.
+                    </object>
+                </div>
+                <div class="module-panel" id="panel-vco">
+                    <object class="module-svg" type="image/svg+xml" data="svg/vco.svg">
+                        Je browser ondersteunt geen SVG.
+                    </object>
+                </div>
+                <div class="module-panel" id="panel-vcf">
+                    <object class="module-svg" type="image/svg+xml" data="svg/vcf.svg">
+                        Je browser ondersteunt geen SVG.
+                    </object>
+                </div>
+                <div class="module-panel" id="panel-vca">
+                    <object class="module-svg" type="image/svg+xml" data="svg/vca.svg">
+                        Je browser ondersteunt geen SVG.
+                    </object>
+                </div>
+                <div class="module-panel" id="panel-lfo">
+                    <object class="module-svg" type="image/svg+xml" data="svg/lfo.svg">
+                        Je browser ondersteunt geen SVG.
+                    </object>
+                </div>
+                <div class="module-panel" id="panel-delay">
+                    <object class="module-svg" type="image/svg+xml" data="svg/delay.svg">
+                        Je browser ondersteunt geen SVG.
+                    </object>
+                </div>
+                <div class="module-panel" id="panel-chofln">
+                    <object class="module-svg" type="image/svg+xml" data="svg/chofln.svg">
+                        Je browser ondersteunt geen SVG.
+                    </object>
+                </div>
+                <div class="module-panel" id="panel-flowchart">
+                    <object class="module-svg" type="image/svg+xml" data="svg/Flowchart808.svg">
+                        Je browser ondersteunt geen SVG.
+                    </object>
+                </div>
+            </div>
+
+            <!-- Zichtbare knoppenbalk boven de piano roll -->
+            <div id="module-selector-bar">
+                <label class="module-btn" for="select-common">COMMON</label>
+                <label class="module-btn" for="select-vco">VCO</label>
+                <label class="module-btn" for="select-vcf">VCF</label>
+                <label class="module-btn" for="select-vca">VCA</label>
+                <label class="module-btn" for="select-lfo">LFO</label>
+                <label class="module-btn" for="select-delay">DELAY</label>
+                <label class="module-btn" for="select-chofln">CHO/FLN</label>
+                <label class="module-btn" for="select-flowchart">FLOWCHART</label>
             </div>
         </div>
         

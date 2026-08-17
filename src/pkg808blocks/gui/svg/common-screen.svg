@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg viewBox="0 0 660 400" xmlns="http://www.w3.org/2000/svg" font-family="'Courier New', Courier, monospace">
+    <style><![CDATA[
+        .panel-bg   { fill: #a9aaa4; }
+        .header-bg  { fill: #2b2b2b; }
+        .header-txt { fill: #ffffff; font-size: 20px; font-weight: bold; }
+
+        .field-label { fill: #111111; font-size: 13px; font-weight: bold; }
+        .sub-label   { fill: #555555; font-size: 10px; font-weight: bold; }
+
+        .value-box   { fill: #ffffff; stroke: #111111; stroke-width: 1.5; }
+        .value-txt   { fill: #111111; font-size: 15px; font-weight: bold; }
+
+        .cc-box   { fill: #7c7c76; }
+        .cc-txt   { fill: #eeeeee; font-size: 9px; font-weight: bold; text-anchor: middle; }
+
+        .frame     { fill: none; stroke: #f2f2ee; stroke-width: 2; }
+        .frame-title{ fill: #111111; font-size: 13px; font-weight: bold; }
+        .frame-bg-patch { fill: #a9aaa4; } /* masks the frame line behind the title text */
+
+        .knob-body    { fill: #1a1a1a; stroke: #000000; stroke-width: 1; }
+        .knob-face    { fill: #3a3a3a; }
+        .knob-pointer { stroke: #d8d8d8; stroke-width: 2.5; stroke-linecap: round; }
+        .knob-dot     { fill: #cfcfcf; }
+
+        .switch-track { fill: #111111; stroke: #000000; }
+        .switch-thumb { fill: #d8d8d8; stroke: #555555; }
+    ]]></style>
+
+    <!-- background -->
+    <rect class="panel-bg" x="0" y="0" width="660" height="400"/>
+
+    <!-- header -->
+    <rect class="header-bg" x="0" y="0" width="660" height="38"/>
+    <text class="header-txt" x="14" y="27">Synth Common</text>
+
+    <!-- =========================================================
+         TRIGGER IN  (Off/On)
+         ========================================================= -->
+    <g id="common-trigger-in" data-param="TriggerIn" data-values="Off,On" transform="translate(20,55)">
+        <text class="field-label" x="0" y="12">Trigger</text>
+        <text class="field-label" x="0" y="27">In</text>
+
+        <g class="ctrl-switch" transform="translate(8,38)">
+            <rect class="switch-track" x="0" y="0" width="22" height="46" rx="11"/>
+            <circle class="switch-thumb" cx="11" cy="34" r="10"/>
+        </g>
+
+        <rect class="value-box" x="0" y="92" width="70" height="24"/>
+        <text class="value-txt" id="v-common-trigger-in" x="8" y="110">Off</text>
+
+        <rect class="cc-box" x="0" y="118" width="70" height="14"/>
+        <text class="cc-txt" x="35" y="128">C1</text>
+    </g>
+
+    <!-- =========================================================
+         NOTE NUMBER  (0-127, shown as "38(D 2)")
+         ========================================================= -->
+    <g id="common-note-number" data-param="NoteNumber" data-min="0" data-max="127" transform="translate(170,55)">
+        <text class="field-label" x="0" y="12">Note</text>
+        <text class="field-label" x="0" y="27">Number</text>
+
+        <g class="ctrl-knob" transform="translate(35,60)">
+            <circle class="knob-body" r="22"/>
+            <circle class="knob-face" r="15"/>
+            <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-13" transform="rotate(-25)"/>
+            <circle class="knob-dot" r="2.5" cy="-19" transform="rotate(-135)"/>
+            <circle class="knob-dot" r="2.5" cy="-19" transform="rotate(135)"/>
+        </g>
+
+        <rect class="value-box" x="0" y="92" width="110" height="24"/>
+        <text class="value-txt" id="v-common-note-number" x="8" y="110">38(D 2)</text>
+
+        <rect class="cc-box" x="0" y="118" width="110" height="14"/>
+        <text class="cc-txt" x="55" y="128">C2</text>
+    </g>
+
+    <!-- =========================================================
+         VELOCITY  (0-127)
+         ========================================================= -->
+    <g id="common-velocity" data-param="Velocity" data-min="0" data-max="127" transform="translate(320,55)">
+        <text class="field-label" x="0" y="20">Velocity</text>
+
+        <g class="ctrl-knob" transform="translate(30,60)">
+            <circle class="knob-body" r="22"/>
+            <circle class="knob-face" r="15"/>
+            <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-13" transform="rotate(60)"/>
+            <circle class="knob-dot" r="2.5" cy="-19" transform="rotate(-135)"/>
+            <circle class="knob-dot" r="2.5" cy="-19" transform="rotate(135)"/>
+        </g>
+
+        <rect class="value-box" x="0" y="92" width="65" height="24"/>
+        <text class="value-txt" id="v-common-velocity" x="8" y="110">127</text>
+    </g>
+
+    <!-- =========================================================
+         PORTAMENTO  (Sw: Off/On, Time: 0-100)
+         ========================================================= -->
+    <g transform="translate(430,50)">
+        <rect class="frame" x="0" y="8" width="210" height="130"/>
+        <rect class="frame-bg-patch" x="60" y="0" width="90" height="16"/>
+        <text class="frame-title" x="65" y="12">Portamento</text>
+
+        <g id="common-portamento-sw" data-param="PortamentoSw" data-values="Off,On" transform="translate(20,26)">
+            <text class="field-label" x="0" y="12">Sw</text>
+            <g class="ctrl-switch" transform="translate(3,20)">
+                <rect class="switch-track" x="0" y="0" width="20" height="42" rx="10"/>
+                <circle class="switch-thumb" cx="10" cy="31" r="9"/>
+            </g>
+            <rect class="value-box" x="0" y="72" width="60" height="22"/>
+            <text class="value-txt" id="v-common-portamento-sw" x="6" y="88">Off</text>
+        </g>
+
+        <g id="common-portamento-time" data-param="PortamentoTime" data-min="0" data-max="100" transform="translate(120,26)">
+            <text class="field-label" x="0" y="12">Time</text>
+            <g class="ctrl-knob" transform="translate(28,40)">
+                <circle class="knob-body" r="19"/>
+                <circle class="knob-face" r="13"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11" transform="rotate(-135)"/>
+            </g>
+            <rect class="value-box" x="0" y="72" width="60" height="22"/>
+            <text class="value-txt" id="v-common-portamento-time" x="6" y="88">0</text>
+        </g>
+    </g>
+
+    <!-- =========================================================
+         BEND RANGE  (0-12)
+         ========================================================= -->
+    <g id="common-bend-range" data-param="BendRange" data-min="0" data-max="12" transform="translate(60,210)">
+        <text class="field-label" x="0" y="14">Bend</text>
+        <text class="field-label" x="0" y="29">Range</text>
+
+        <g class="ctrl-knob" transform="translate(30,66)">
+            <circle class="knob-body" r="22"/>
+            <circle class="knob-face" r="15"/>
+            <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-13" transform="rotate(-100)"/>
+        </g>
+
+        <rect class="value-box" x="0" y="98" width="60" height="24"/>
+        <text class="value-txt" id="v-common-bend-range" x="20" y="116">5</text>
+    </g>
+
+    <!-- =========================================================
+         MODULATION CONTROL  (OSC1, OSC2, VCF, VCA — each -100..100)
+         ========================================================= -->
+    <g transform="translate(190,195)">
+        <rect class="frame" x="0" y="8" width="420" height="150"/>
+        <rect class="frame-bg-patch" x="140" y="0" width="140" height="16"/>
+        <text class="frame-title" x="145" y="12">Modulation Control</text>
+
+        <!-- OSC1 -->
+        <g id="common-mod-osc1" data-param="ModulationOsc1" data-min="-100" data-max="100" transform="translate(30,30)">
+            <text class="field-label" x="0" y="12" text-anchor="middle">OSC1</text>
+            <g class="ctrl-knob" transform="translate(0,50)">
+                <circle class="knob-body" r="20"/>
+                <circle class="knob-face" r="14"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-12" transform="rotate(0)"/>
+            </g>
+            <rect class="value-box" x="-32" y="80" width="64" height="22"/>
+            <text class="value-txt" id="v-common-mod-osc1" x="-4" y="96" text-anchor="middle">0</text>
+        </g>
+
+        <!-- OSC2 -->
+        <g id="common-mod-osc2" data-param="ModulationOsc2" data-min="-100" data-max="100" transform="translate(150,30)">
+            <text class="field-label" x="0" y="12" text-anchor="middle">OSC2</text>
+            <g class="ctrl-knob" transform="translate(0,50)">
+                <circle class="knob-body" r="20"/>
+                <circle class="knob-face" r="14"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-12" transform="rotate(0)"/>
+            </g>
+            <rect class="value-box" x="-32" y="80" width="64" height="22"/>
+            <text class="value-txt" id="v-common-mod-osc2" x="-4" y="96" text-anchor="middle">0</text>
+        </g>
+
+        <!-- VCF -->
+        <g id="common-mod-vcf" data-param="ModulationVcf" data-min="-100" data-max="100" transform="translate(270,30)">
+            <text class="field-label" x="0" y="12" text-anchor="middle">VCF</text>
+            <g class="ctrl-knob" transform="translate(0,50)">
+                <circle class="knob-body" r="20"/>
+                <circle class="knob-face" r="14"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-12" transform="rotate(0)"/>
+            </g>
+            <rect class="value-box" x="-32" y="80" width="64" height="22"/>
+            <text class="value-txt" id="v-common-mod-vcf" x="-4" y="96" text-anchor="middle">0</text>
+        </g>
+
+        <!-- VCA -->
+        <g id="common-mod-vca" data-param="ModulationVca" data-min="-100" data-max="100" transform="translate(390,30)">
+            <text class="field-label" x="0" y="12" text-anchor="middle">VCA</text>
+            <g class="ctrl-knob" transform="translate(0,50)">
+                <circle class="knob-body" r="20"/>
+                <circle class="knob-face" r="14"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-12" transform="rotate(0)"/>
+            </g>
+            <rect class="value-box" x="-32" y="80" width="64" height="22"/>
+            <text class="value-txt" id="v-common-mod-vca" x="-4" y="96" text-anchor="middle">0</text>
+        </g>
+    </g>
+</svg>

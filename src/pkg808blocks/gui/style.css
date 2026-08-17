@@ -33,31 +33,83 @@ body {
     box-sizing: border-box;
     background-color: #2b2b2b;
     display: flex;
-    align-items: center;
-    justify-content: center;
+    flex-direction: column;
     border-bottom: 2px solid #333;
     overflow: hidden;
 }
 
-/* Aspect-ratio box (1340:520) zonder de moderne CSS aspect-ratio property te
-   gebruiken, zodat het ook werkt in oudere WebView/WebKit-engines. */
+/* Radiogroep die bepaalt welke module zichtbaar is — nooit getoond. */
+.module-radio {
+    display: none;
+}
+
+/* De modules hebben elk hun eigen native beeldverhouding; deze box vult de
+   resterende ruimte in de kolom, elke SVG schaalt daarbinnen proportioneel
+   (via de standaard preserveAspectRatio="xMidYMid meet"). */
 #sp808-synth-aspect {
     position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
     width: 100%;
-    max-width: 100%;
-    max-height: 100%;
 }
-#sp808-synth-aspect::before {
-    content: "";
-    display: block;
-    padding-top: 38.8060%; /* 520 / 1340 * 100 */
-}
-#synth-svg {
+
+.module-panel {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
+    display: none;
+}
+.module-svg {
     width: 100%;
     height: 100%;
+}
+
+/* Toon alleen het paneel waarvan de bijbehorende radio aangevinkt is. */
+#select-common:checked ~ #sp808-synth-aspect #panel-common,
+#select-vco:checked    ~ #sp808-synth-aspect #panel-vco,
+#select-vcf:checked    ~ #sp808-synth-aspect #panel-vcf,
+#select-vca:checked    ~ #sp808-synth-aspect #panel-vca,
+#select-lfo:checked    ~ #sp808-synth-aspect #panel-lfo,
+#select-delay:checked  ~ #sp808-synth-aspect #panel-delay,
+#select-chofln:checked ~ #sp808-synth-aspect #panel-chofln,
+#select-flowchart:checked ~ #sp808-synth-aspect #panel-flowchart {
+    display: block;
+}
+
+/* Knoppenbalk boven de piano roll */
+#module-selector-bar {
+    flex: 0 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 10px;
+    justify-content: center;
+}
+.module-btn {
+    background-color: #1a1a1a;
+    color: #00ffcc;
+    border: 1px solid #00ffcc;
+    padding: 5px 12px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    user-select: none;
+}
+.module-btn:hover {
+    background-color: #024d44;
+}
+
+/* Actieve knop markeren, aan de hand van welke radio is aangevinkt. */
+#select-common:checked ~ #module-selector-bar label[for="select-common"],
+#select-vco:checked    ~ #module-selector-bar label[for="select-vco"],
+#select-vcf:checked    ~ #module-selector-bar label[for="select-vcf"],
+#select-vca:checked    ~ #module-selector-bar label[for="select-vca"],
+#select-lfo:checked    ~ #module-selector-bar label[for="select-lfo"],
+#select-delay:checked  ~ #module-selector-bar label[for="select-delay"],
+#select-chofln:checked ~ #module-selector-bar label[for="select-chofln"],
+#select-flowchart:checked ~ #module-selector-bar label[for="select-flowchart"] {
+    background-color: #00ffcc;
+    color: #1a1a1a;
 }
 
 #piano-roll {

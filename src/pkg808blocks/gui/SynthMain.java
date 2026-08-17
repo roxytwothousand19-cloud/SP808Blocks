@@ -11,7 +11,7 @@ public class SynthMain extends Application {
 
     private WebView webView;
     private WebEngine webEngine;
-    private SynthDomController domController; // Referentie naar de losse logica-controller
+    //private SynthDomController domController; // Referentie naar de losse logica-controller
 
     @Override
     public void start(Stage stage) {
@@ -20,7 +20,7 @@ public class SynthMain extends Application {
         this.webEngine = webView.getEngine();
 
         // 2. Koppel de losse DOM Controller
-        this.domController = new SynthDomController(this.webEngine);
+        //this.domController = new SynthDomController(this.webEngine);
 
         // 3. Laad het XHTML-bestand veilig in via de ClassLoader 
         try {
