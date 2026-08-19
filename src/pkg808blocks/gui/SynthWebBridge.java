@@ -83,7 +83,15 @@ public class SynthWebBridge {
                         + "if (el) el.textContent = " + jsStr(text) + ";"
         ));
     }
-
+/**
+ * Threading — de kern staat in runOnFx(...): 
+ * elke methode die de bridge ontvangt vanuit de pagina draait altijd al op de JavaFX 
+ * Application Thread (dat regelt de WebView zelf), dus die relays kunnen direct doorschakelen zonder gedoe. 
+ * Alleen de andere kant — Java die iets terug naar de pagina pusht (pushLabel) — moet gegarandeerd 
+ * via de FX-thread, want die aanroep kan in de toekomst ook vanaf de audio-thread komen. 
+ * Vandaar die ene helper-methode die dat afdwingt, ongeacht wie 'm aanroept.
+ * @param action
+ */
     private void runOnFx(Runnable action) {
         if (Platform.isFxApplicationThread()) {
             action.run();
