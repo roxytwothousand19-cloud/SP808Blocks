@@ -2,6 +2,14 @@ package pkg808blocks.gui;
 
 import javafx.application.Platform;
 import javafx.scene.web.WebEngine;
+import pkg808blocks.processing.SynthCommon;
+import pkg808blocks.processing.VcaBlock;
+import pkg808blocks.processing.VcfBlock;
+import pkg808blocks.processing.DelayBlock;
+import pkg808blocks.processing.LfoBlock;
+import pkg808blocks.processing.VcoBlock;
+import pkg808blocks.processing.ChorusFlangerBlock;
+
 
 /**
  * Exposed to the WebView's JS engine as e.g. window.setMember("bridge", this).
@@ -38,18 +46,20 @@ public class SynthWebBridge {
 
     private final WebEngine webEngine;
 
-    private final CommonModule common;
-    private final VcoModule vco;
-    private final VcfModule vcf;
-    private final VcaModule vca;
-    private final LfoModule lfo;
-    private final DelayModule delay;
-    private final ChoFlnModule chofln;
+    private final SynthCommon common;
+    //Signal Generators
+    private final LfoBlock lfo;
+    private final VcoBlock vco;
+    //Signal Processors
+    private final VcfBlock vcf;
+    private final VcaBlock vca;
+    private final DelayBlock delay;
+    private final ChorusFlangerBlock chofln;
 
     public SynthWebBridge(WebEngine webEngine,
-                           CommonModule common,
-                           VcoModule vco, VcfModule vcf, VcaModule vca,
-                           LfoModule lfo, DelayModule delay, ChoFlnModule chofln) {
+                           SynthCommon common,
+                           VcoBlock vco, VcfBlock vcf, VcaBlock vca,
+                           LfoBlock lfo, DelayBlock delay, ChorusFlangerBlock chofln) {
         this.webEngine = webEngine;
         this.common = common;
         this.vco = vco;
@@ -62,13 +72,13 @@ public class SynthWebBridge {
 
     // Getters — this is the entire "API" the page needs. JS reaches the
     // actual functionality via bridge.getCommon().setTriggerIn(...), etc.
-    public CommonModule getCommon() { return common; }
-    public VcoModule getVco()       { return vco; }
-    public VcfModule getVcf()       { return vcf; }
-    public VcaModule getVca()       { return vca; }
-    public LfoModule getLfo()       { return lfo; }
-    public DelayModule getDelay()   { return delay; }
-    public ChoFlnModule getChofln() { return chofln; }
+    public SynthCommon getCommon() { return common; }
+    public VcoBlock getVco()       { return vco; }
+    public VcfBlock getVcf()       { return vcf; }
+    public VcaBlock getVca()       { return vca; }
+    public LfoBlock getLfo()       { return lfo; }
+    public DelayBlock getDelay()   { return delay; }
+    public ChorusFlangerBlock getChofln() { return chofln; }
 
     // =====================================================================
     // Java -> page push-back. Always funnels through the FX thread,
