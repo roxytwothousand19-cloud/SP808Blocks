@@ -1,17 +1,194 @@
 package pkg808blocks.processing;
 
-public class LfoBlock {
+import java.util.Random;
+import pkg808blocks.interfaces.SignalGenerator;
+import static pkg808blocks.processing.SynthEnums.LfoWaveform;
 
-    private int fadeTime = 0;       // 0..100[cite: 1]
-    private int rate = 50;          // 0..100[cite: 1]
+public class LfoBlock implements SignalGenerator {
+
+    private int fadeTime = 0;       // Delay: 0..100 (tijd tot volledige swell-diepte)
+    private int rate = 50;          // 0..100
     private LfoWaveform waveform = LfoWaveform.TRI;
     private boolean tempoSync = false;
 
-    // Berekent de werkelijke frequentie in Hz op basis van de rate (0.1 Hz tot 20 Hz)[cite: 1]
+    // Depth-parameters (0..100), zoals OSC1/OSC2, VCF, VCA in de manual.
+    // Hier houden we één generieke depth aan; de aanroepende code kan deze
+    // waarde per bestemming (OSC/VCF/VCA) verder schalen.
+    private int depth = 100;
+
+    // Sync-instellingen: als tempoSync actief is, bepaalt het songtempo de rate,
+    // uitgedrukt in het aantal kwartnoten (beats) per LFO-cyclus.
+    private double bpm = 120.0;
+    private double syncBeats = 1.0; // 1.0 = kwartnoot per cyclus
+
+    // Interne runtime-state
+    private double sampleRate = 44100.0;
+    private double phase = 0.0;         // 0.0 .. 1.0
+    private long samplesSinceTrigger = 0;
+    private boolean triggered = false;
+
+    private double shHoldValue = 0.0;
+    private double previousPhase = 0.0;
+    private final Random random = new Random();
+
+    // Berekent de werkelijke frequentie in Hz op basis van de rate (0.1 Hz tot 20 Hz)
     public double getRateInHz() {
-        if (tempoSync) return -1.0; // In sync-modus bepaalt het tempo de snelheid[cite: 1]
-        return 0.1 + (rate / 100.0) * (20.0 - 0.1); //[cite: 1]
+        if (tempoSync) return -1.0; // In sync-modus bepaalt het tempo de snelheid
+        return 0.1 + (rate / 100.0) * (20.0 - 0.1);
+    }
+
+    // Berekent de frequentie in Hz wanneer Tempo Sync actief is,
+    // op basis van bpm en het aantal beats per LFO-cyclus.
+    private double getSyncedRateInHz() {
+        double beatsPerSecond = bpm / 60.0;
+        return beatsPerSecond / syncBeats;
+    }
+
+    /**
+     * Reset de fase en de delay/swell-teller. Aan te roepen op het moment
+     * dat "Trigger In" naar On gaat, zoals beschreven bij de Delay-parameter.
+     */
+    public void trigger() {
+        phase = 0.0;
+        previousPhase = 0.0;
+        samplesSinceTrigger = 0;
+        triggered = true;
+        shHoldValue = (random.nextDouble() * 2.0) - 1.0;
+    }
+
+    @Override
+    public float generate() {
+        double freqHz = tempoSync ? getSyncedRateInHz() : getRateInHz();
+        if (freqHz < 0) {
+            freqHz = getSyncedRateInHz();
+        }
+
+        // Golfvorm berekenen op basis van huidige fase (0..1)
+        double raw = computeWaveformValue(phase);
+
+        // Fase ophogen voor de volgende sample
+        previousPhase = phase;
+        phase += freqHz / sampleRate;
+        if (phase >= 1.0) {
+            phase -= 1.0;
+            if (waveform == LfoWaveform.SH) {
+                shHoldValue = (random.nextDouble() * 2.0) - 1.0;
+            }
+        }
+
+        // Delay/swell-envelope toepassen: geleidelijke opbouw naar volledige diepte
+        double envelope = computeSwellEnvelope();
+
+        double depthScale = depth / 100.0;
+
+        if (triggered) {
+            samplesSinceTrigger++;
+        }
+
+        return (float) (raw * envelope * depthScale);
+    }
+
+    private double computeWaveformValue(double p) {
+        switch (waveform) {
+            case TRI:
+                // Driehoekgolf: loopt van -1 naar 1 en terug
+                return 4.0 * Math.abs(p - Math.floor(p + 0.5)) - 1.0;
+            case SQR:
+                // Blokgolf: -1 of 1
+                return (p < 0.5) ? 1.0 : -1.0;
+            case SAW:
+                // Zaagtandgolf: van -1 naar 1
+                return 2.0 * (p - Math.floor(p + 0.5));
+            case SH:
+                // Sample and Hold: willekeurige waarde, vastgehouden per cyclus
+                return shHoldValue;
+            default:
+                return 0.0;
+        }
+    }
+
+    private double computeSwellEnvelope() {
+        if (fadeTime <= 0) {
+            return 1.0;
+        }
+        // Delay-waarde 0..100 mappen naar een swell-tijd in seconden.
+        // 100 => enkele seconden opbouwtijd, conform "gradually deepening the swelling".
+        double swellSeconds = (fadeTime / 100.0) * 5.0;
+        double swellSamples = swellSeconds * sampleRate;
+        if (swellSamples <= 0) {
+            return 1.0;
+        }
+        double t = samplesSinceTrigger / swellSamples;
+        return Math.min(1.0, t);
     }
 
     // Getters en Setters...
+
+    public int getFadeTime() {
+        return fadeTime;
+    }
+
+    public void setFadeTime(int fadeTime) {
+        this.fadeTime = clamp(fadeTime);
+    }
+
+    public int getRate() {
+        return rate;
+    }
+
+    public void setRate(int rate) {
+        this.rate = clamp(rate);
+    }
+
+    public LfoWaveform getWaveform() {
+        return waveform;
+    }
+
+    public void setWaveform(LfoWaveform waveform) {
+        this.waveform = waveform;
+    }
+
+    public boolean isTempoSync() {
+        return tempoSync;
+    }
+
+    public void setTempoSync(boolean tempoSync) {
+        this.tempoSync = tempoSync;
+    }
+
+    public int getDepth() {
+        return depth;
+    }
+
+    public void setDepth(int depth) {
+        this.depth = clamp(depth);
+    }
+
+    public double getBpm() {
+        return bpm;
+    }
+
+    public void setBpm(double bpm) {
+        this.bpm = bpm;
+    }
+
+    public double getSyncBeats() {
+        return syncBeats;
+    }
+
+    public void setSyncBeats(double syncBeats) {
+        this.syncBeats = syncBeats;
+    }
+
+    public double getSampleRate() {
+        return sampleRate;
+    }
+
+    public void setSampleRate(double sampleRate) {
+        this.sampleRate = sampleRate;
+    }
+
+    private int clamp(int value) {
+        return Math.max(0, Math.min(100, value));
+    }
 }
