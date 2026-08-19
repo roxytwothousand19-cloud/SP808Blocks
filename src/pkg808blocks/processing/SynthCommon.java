@@ -1,16 +1,41 @@
+package pkg808blocks.processing;
+
 public class SynthCommon {
+
     private boolean triggerIn = false;
-    private int velocity = 64;       // 0..127[cite: 1]
-    private int noteNumber = 60;     // C1 (24) .. G9 (115)[cite: 1]
+    private int velocity = 64;       // 0..127
+    private int noteNumber = 60;     // C-1 (0) .. G9 (127)
     private boolean portamento = false;
-    private int portamentoTime = 0;  // 0..100[cite: 1]
-    private int bendRange = 2;       // 0..12 halfnoten[cite: 1]
+    private int portamentoTime = 0;  // 0..100
+    private int bendRange = 2;       // 0..12 halfnoten
+
+    // Modulation Control: offset -100..100 dat wordt op- of afgeteld van de
+    // reeds ingestelde parameterwaarden bij ontvangst van een MIDI Control
+    // Change (modulation) bericht.
+    private int osc1Mod = 0; // OSC1 (Vibrato)
+    private int osc2Mod = 0; // OSC2 (Vibrato)
+    private int vcfMod = 0;  // VCF (Wah, Growl)
+    private int vcaMod = 0;  // VCA (Tremolo)
+
+    // Gekoppelde blocks binnen dezelfde synth-voice, aangestuurd door Trigger In.
+    private LfoBlock lfo;
+    private VcfBlock vcf;
+    private VcaBlock vca;
 
     // Valideert of parameters binnen het SP-808 bereik vallen
     public boolean isValid() {
         return velocity >= 0 && velocity <= 127 &&
+               noteNumber >= 0 && noteNumber <= 127 &&
                portamentoTime >= 0 && portamentoTime <= 100 &&
-               bendRange >= 0 && bendRange <= 12;
+               bendRange >= 0 && bendRange <= 12 &&
+               isModulationValid(osc1Mod) &&
+               isModulationValid(osc2Mod) &&
+               isModulationValid(vcfMod) &&
+               isModulationValid(vcaMod);
+    }
+
+    private boolean isModulationValid(int mod) {
+        return mod >= -100 && mod <= 100;
     }
 
     public void setTriggerIn(boolean triggerIn) {
@@ -19,7 +44,7 @@ public class SynthCommon {
             if (this.lfo != null) this.lfo.trigger();  // Restart LFO / Fade Time
             if (this.vcf != null) this.vcf.noteOn();   // Start Filter ADSR Envelope
             if (this.vca != null) this.vca.noteOn();   // Start Volume ADSR Envelope
-        } 
+        }
         // 2. Dalende flank: Note Off (ON -> OFF)
         else if (!triggerIn && this.triggerIn) {
             if (this.vcf != null) this.vcf.noteOff();  // Filter Envelope to Release
@@ -28,5 +53,110 @@ public class SynthCommon {
 
         this.triggerIn = triggerIn;
     }
+
     // Getters en Setters...
+
+    public boolean isTriggerIn() {
+        return triggerIn;
+    }
+
+    public int getVelocity() {
+        return velocity;
+    }
+
+    public void setVelocity(int velocity) {
+        this.velocity = clamp(velocity, 0, 127);
+    }
+
+    public int getNoteNumber() {
+        return noteNumber;
+    }
+
+    public void setNoteNumber(int noteNumber) {
+        this.noteNumber = clamp(noteNumber, 0, 127);
+    }
+
+    public boolean isPortamento() {
+        return portamento;
+    }
+
+    public void setPortamento(boolean portamento) {
+        this.portamento = portamento;
+    }
+
+    public int getPortamentoTime() {
+        return portamentoTime;
+    }
+
+    public void setPortamentoTime(int portamentoTime) {
+        this.portamentoTime = clamp(portamentoTime, 0, 100);
+    }
+
+    public int getBendRange() {
+        return bendRange;
+    }
+
+    public void setBendRange(int bendRange) {
+        this.bendRange = clamp(bendRange, 0, 12);
+    }
+
+    public int getOsc1Mod() {
+        return osc1Mod;
+    }
+
+    public void setOsc1Mod(int osc1Mod) {
+        this.osc1Mod = clamp(osc1Mod, -100, 100);
+    }
+
+    public int getOsc2Mod() {
+        return osc2Mod;
+    }
+
+    public void setOsc2Mod(int osc2Mod) {
+        this.osc2Mod = clamp(osc2Mod, -100, 100);
+    }
+
+    public int getVcfMod() {
+        return vcfMod;
+    }
+
+    public void setVcfMod(int vcfMod) {
+        this.vcfMod = clamp(vcfMod, -100, 100);
+    }
+
+    public int getVcaMod() {
+        return vcaMod;
+    }
+
+    public void setVcaMod(int vcaMod) {
+        this.vcaMod = clamp(vcaMod, -100, 100);
+    }
+
+    public LfoBlock getLfo() {
+        return lfo;
+    }
+
+    public void setLfo(LfoBlock lfo) {
+        this.lfo = lfo;
+    }
+
+    public VcfBlock getVcf() {
+        return vcf;
+    }
+
+    public void setVcf(VcfBlock vcf) {
+        this.vcf = vcf;
+    }
+
+    public VcaBlock getVca() {
+        return vca;
+    }
+
+    public void setVca(VcaBlock vca) {
+        this.vca = vca;
+    }
+
+    private int clamp(int value, int min, int max) {
+        return Math.max(min, Math.min(max, value));
+    }
 }
