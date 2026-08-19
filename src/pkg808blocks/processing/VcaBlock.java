@@ -1,6 +1,8 @@
 package pkg808blocks.processing;
 
-public class VcaBlock {
+import pkg808blocks.interfaces.SignalProcessor;
+
+public class VcaBlock implements SignalProcessor {
     private int initialGain = 0;        // 0..100[cite: 1]
     private int envDepth = 100;         // 0..200[cite: 1]
 
