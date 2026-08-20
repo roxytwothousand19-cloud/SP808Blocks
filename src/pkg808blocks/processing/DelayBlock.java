@@ -1,12 +1,157 @@
 package pkg808blocks.processing;
 
-public class DelayBlock {
-    private DelayMode mode = DelayMode.MONO;
-    private int timeMs = 100;           // 1..2400 ms (MONO), 1..1200 ms (ALT)[cite: 1]
-    private int feedback = 0;           // 0..100[cite: 1]
-    private boolean tempoSync = false;
-    private int fxLevel = 50;           // 0..100[cite: 1]
-    private int dryLevel = 100;         // 0..100[cite: 1]
+import pkg808blocks.processing.SynthEnums.DelayMode;
+import pkg808blocks.interfaces.SignalProcessor;
 
-    // Getters en Setters...
+/**
+ * Digitale delay met MONO- en ALT-modus, gebaseerd op een circulaire ringbuffer
+ * met lineaire interpolatie voor niet-gehele sample-vertragingen.
+ *
+ * MONO : één ingang, één uitgang, delaytijd 1-2400 ms.
+ * ALT  : één ingang, alternerende (ping-pong) uitgang, delaytijd 1-1200 ms.
+ *        Omdat {@link SignalProcessor#process(float)} slechts één mono-sample
+ *        per aanroep verwerkt (geen apart L/R-paar), wordt ALT hier
+ *        gesimuleerd door de inkomende sample-stroom te interleaven over twee
+ *        buffers. Elke buffer ontvangt daardoor maar de helft van de samples,
+ *        wat wiskundig gecompenseerd wordt door voor die buffer met een halve
+ *        sample rate te rekenen (zie README, sectie "ALT-modus").
+ */
+public class DelayBlock implements SignalProcessor {
+
+    private static final int SAMPLE_RATE = 44100;          // Hz
+    private static final int MAX_MONO_MS = 2400;            // manual A-59
+    private static final int MAX_ALT_MS = 1200;              // manual A-59
+
+    // Buffergrootte = maximale delay in samples (+1 marge voor interpolatie)
+    private static final int MONO_BUFFER_SIZE = (SAMPLE_RATE * MAX_MONO_MS) / 1000 + 2;
+    private static final int ALT_BUFFER_SIZE = (SAMPLE_RATE / 2 * MAX_ALT_MS) / 1000 + 2;
+
+    private final float[] bufferMono = new float[MONO_BUFFER_SIZE];
+    private int writeIndexMono = 0;
+
+    private final float[] bufferAlt1 = new float[ALT_BUFFER_SIZE];
+    private final float[] bufferAlt2 = new float[ALT_BUFFER_SIZE];
+    private int writeIndexAlt1 = 0;
+    private int writeIndexAlt2 = 0;
+    private boolean altToggle = false;
+
+    private DelayMode mode = DelayMode.MONO;
+    private int timeMs = 100;      // 1..2400 (MONO), 1..1200 (ALT)
+    private int feedback = 0;      // 0..100 %
+    private boolean tempoSync = false;
+    private int fxLevel = 50;      // 0..100 %  (nat signaal)
+    private int dryLevel = 100;    // 0..100 %  (droog signaal)
+
+    @Override
+    public float process(float input) {
+        float delayed;
+
+        if (mode == DelayMode.MONO) {
+            float delaySamples = msToSamples(clamp(timeMs, 1, MAX_MONO_MS), SAMPLE_RATE);
+            delayed = readInterpolated(bufferMono, writeIndexMono, delaySamples);
+
+            bufferMono[writeIndexMono] = input + (feedback / 100f) * delayed;
+            writeIndexMono = (writeIndexMono + 1) % bufferMono.length;
+
+        } else { // ALT
+            float effectiveRate = SAMPLE_RATE / 2f;
+            float delaySamples = msToSamples(clamp(timeMs, 1, MAX_ALT_MS), effectiveRate);
+
+            if (altToggle) {
+                delayed = readInterpolated(bufferAlt2, writeIndexAlt2, delaySamples);
+                bufferAlt2[writeIndexAlt2] = input + (feedback / 100f) * delayed;
+                writeIndexAlt2 = (writeIndexAlt2 + 1) % bufferAlt2.length;
+            } else {
+                delayed = readInterpolated(bufferAlt1, writeIndexAlt1, delaySamples);
+                bufferAlt1[writeIndexAlt1] = input + (feedback / 100f) * delayed;
+                writeIndexAlt1 = (writeIndexAlt1 + 1) % bufferAlt1.length;
+            }
+            altToggle = !altToggle;
+        }
+
+        return (dryLevel / 100f) * input + (fxLevel / 100f) * delayed;
+    }
+
+    // ---------------------------------------------------------------
+    // Interne DSP-hulpfuncties
+    // ---------------------------------------------------------------
+
+    private static float msToSamples(float ms, float sampleRate) {
+        return (ms / 1000f) * sampleRate;
+    }
+
+    /**
+     * Leest de buffer terug op een fractionele positie (writeIndex - delaySamples)
+     * en interpoleert lineair tussen de twee omliggende sample-posities.
+     */
+    private static float readInterpolated(float[] buffer, int writeIndex, float delaySamples) {
+        int length = buffer.length;
+        float readPos = writeIndex - delaySamples;
+        while (readPos < 0) {
+            readPos += length;
+        }
+        readPos = readPos % length;
+
+        int i0 = (int) Math.floor(readPos);
+        int i1 = (i0 + 1) % length;
+        float frac = readPos - i0;
+
+        return buffer[i0] * (1f - frac) + buffer[i1] * frac;
+    }
+
+    private static int clamp(int value, int min, int max) {
+        return Math.max(min, Math.min(max, value));
+    }
+
+    // ---------------------------------------------------------------
+    // Getters en setters
+    // ---------------------------------------------------------------
+
+    public DelayMode getMode() {
+        return mode;
+    }
+
+    public void setMode(DelayMode mode) {
+        this.mode = mode;
+    }
+
+    public int getTimeMs() {
+        return timeMs;
+    }
+
+    public void setTimeMs(int timeMs) {
+        this.timeMs = clamp(timeMs, 1, MAX_MONO_MS);
+    }
+
+    public int getFeedback() {
+        return feedback;
+    }
+
+    public void setFeedback(int feedback) {
+        this.feedback = clamp(feedback, 0, 100);
+    }
+
+    public boolean isTempoSync() {
+        return tempoSync;
+    }
+
+    public void setTempoSync(boolean tempoSync) {
+        this.tempoSync = tempoSync;
+    }
+
+    public int getFxLevel() {
+        return fxLevel;
+    }
+
+    public void setFxLevel(int fxLevel) {
+        this.fxLevel = clamp(fxLevel, 0, 100);
+    }
+
+    public int getDryLevel() {
+        return dryLevel;
+    }
+
+    public void setDryLevel(int dryLevel) {
+        this.dryLevel = clamp(dryLevel, 0, 100);
+    }
 }
