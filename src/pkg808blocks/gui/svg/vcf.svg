@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg viewBox="0 0 780 400" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+    <defs>
+        <radialGradient id="knobGrad" cx="35%" cy="30%" r="75%">
+            <stop offset="0%"  stop-color="#f0f0f4"/>
+            <stop offset="35%" stop-color="#b9bbbf"/>
+            <stop offset="70%" stop-color="#6e7075"/>
+            <stop offset="100%" stop-color="#37383b"/>
+        </radialGradient>
+        <radialGradient id="knobRimGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="80%" stop-color="#1c1c1e"/>
+            <stop offset="100%" stop-color="#050505"/>
+        </radialGradient>
+        <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%"   stop-color="#767d70"/>
+            <stop offset="100%" stop-color="#565c51"/>
+        </linearGradient>
+        <linearGradient id="switchTrackGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%"  stop-color="#2c2c2c"/>
+            <stop offset="100%" stop-color="#0a0a0a"/>
+        </linearGradient>
+        <radialGradient id="ledOnGrad" cx="50%" cy="45%" r="55%">
+            <stop offset="0%"  stop-color="#ff8a75"/>
+            <stop offset="55%" stop-color="#d8280f"/>
+            <stop offset="100%" stop-color="#5a0a05"/>
+        </radialGradient>
+        <linearGradient id="lcdGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%"   stop-color="#151515"/>
+            <stop offset="100%" stop-color="#000000"/>
+        </linearGradient>
+    </defs>
+    <style><![CDATA[
+        .chassis     { fill: #1c1e1a; }
+        .panel       { fill: url(#panelGrad); stroke: #2b2f28; stroke-width: 2; }
+        .subframe    { fill: none; stroke: #33372f; stroke-width: 1.5; }
+        .title-box   { fill: #eceae2; stroke: #33352f; stroke-width: 1.2; }
+        .title-txt   { fill: #17180f; font-size: 13px; font-weight: bold; letter-spacing: 1px; text-anchor: middle; }
+        .field-label { fill: #eeeee6; font-size: 10px; font-weight: bold; letter-spacing: .3px; text-anchor: middle; }
+        .knob-rim    { fill: url(#knobRimGrad); }
+        .knob-body   { fill: url(#knobGrad); stroke: #1a1a1a; stroke-width: 0.75; }
+        .knob-pointer{ stroke: #17180f; stroke-width: 2.2; stroke-linecap: round; }
+        .knob-hi     { fill: #ffffff; opacity: .35; }
+        .lcd-box     { fill: url(#lcdGrad); stroke: #000000; stroke-width: 1; }
+        .lcd-txt     { fill: #ffb020; font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: bold; text-anchor: middle; }
+        .switch-track{ fill: url(#switchTrackGrad); stroke: #000000; stroke-width: 0.75; }
+        .switch-thumb{ fill: url(#knobGrad); stroke: #1a1a1a; stroke-width: 0.75; }
+        .led         { fill: #3a1410; stroke: #1a0a08; stroke-width: 0.5; }
+        .led-on      { fill: url(#ledOnGrad); }
+        .help-hidden { display: none; }
+        .help-box    { fill: #ffffff; stroke: #111111; stroke-width: 1.2; }
+        .help-txt    { fill: #111111; font-size: 13px; font-weight: bold; text-anchor: middle; }
+    ]]></style>
+    <rect class="chassis" x="0" y="0" width="780" height="400" rx="10"/>
+    <rect class="panel"   x="6" y="6" width="768" height="388" rx="6"/>
+    <rect class="title-box" x="320.0" y="0" width="140" height="24" rx="4"/>
+    <text class="title-txt" x="390.0" y="16">VIRTUAL VCF</text>
+<g transform="translate(20,40)">
+        <rect class="subframe" x="0" y="10" width="460" height="140" rx="4"/>
+        <rect class="title-box" x="202.5" y="0" width="55" height="20" rx="3"/>
+        <text class="title-txt" x="230.0" y="14" font-size="11">MIXER</text>
+<g id="vcf-mix-osc1" data-param="MixOsc1" data-min="0" data-max="100" transform="translate(45,28)">
+            <text class="field-label" x="0" y="10">OSC1</text>
+            <g class="ctrl-knob" transform="translate(0,48)">
+                <circle class="knob-rim" r="18"/>
+                <circle class="knob-body" r="15.75"/>
+                <ellipse class="knob-hi" cx="-5.040000000000001" cy="-6.3" rx="5.76" ry="3.96"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11.700000000000001" transform="rotate(0)"/>
+            </g>
+            <rect class="lcd-box" x="-24.0" y="80" width="48" height="20" rx="2"/>
+            <text class="lcd-txt" id="v-vcf-mix-osc1" x="0" y="94">80</text>
+        </g>
+<g id="vcf-mix-osc2" data-param="MixOsc2" data-min="0" data-max="100" transform="translate(123,28)">
+            <text class="field-label" x="0" y="10">OSC2</text>
+            <g class="ctrl-knob" transform="translate(0,48)">
+                <circle class="knob-rim" r="18"/>
+                <circle class="knob-body" r="15.75"/>
+                <ellipse class="knob-hi" cx="-5.040000000000001" cy="-6.3" rx="5.76" ry="3.96"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11.700000000000001" transform="rotate(0)"/>
+            </g>
+            <rect class="lcd-box" x="-24.0" y="80" width="48" height="20" rx="2"/>
+            <text class="lcd-txt" id="v-vcf-mix-osc2" x="0" y="94">0</text>
+        </g>
+<g id="vcf-mix-noise" data-param="MixNoise" data-min="0" data-max="100" transform="translate(201,28)">
+            <text class="field-label" x="0" y="10">Noise</text>
+            <g class="ctrl-knob" transform="translate(0,48)">
+                <circle class="knob-rim" r="18"/>
+                <circle class="knob-body" r="15.75"/>
+                <ellipse class="knob-hi" cx="-5.040000000000001" cy="-6.3" rx="5.76" ry="3.96"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11.700000000000001" transform="rotate(0)"/>
+            </g>
+            <rect class="lcd-box" x="-24.0" y="80" width="48" height="20" rx="2"/>
+            <text class="lcd-txt" id="v-vcf-mix-noise" x="0" y="94">0</text>
+        </g>
+<g id="vcf-mix-extin" data-param="MixExtIn" data-min="0" data-max="100" transform="translate(279,28)">
+            <text class="field-label" x="0" y="10">ExtIn</text>
+            <g class="ctrl-knob" transform="translate(0,48)">
+                <circle class="knob-rim" r="18"/>
+                <circle class="knob-body" r="15.75"/>
+                <ellipse class="knob-hi" cx="-5.040000000000001" cy="-6.3" rx="5.76" ry="3.96"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11.700000000000001" transform="rotate(0)"/>
+            </g>
+            <rect class="lcd-box" x="-24.0" y="80" width="48" height="20" rx="2"/>
+            <text class="lcd-txt" id="v-vcf-mix-extin" x="0" y="94">0</text>
+        </g>
+<g id="vcf-mix-ringm" data-param="MixRingM" data-min="0" data-max="100" transform="translate(357,28)">
+            <text class="field-label" x="0" y="10">RingM</text>
+            <g class="ctrl-knob" transform="translate(0,48)">
+                <circle class="knob-rim" r="18"/>
+                <circle class="knob-body" r="15.75"/>
+                <ellipse class="knob-hi" cx="-5.040000000000001" cy="-6.3" rx="5.76" ry="3.96"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11.700000000000001" transform="rotate(0)"/>
+            </g>
+            <rect class="lcd-box" x="-24.0" y="80" width="48" height="20" rx="2"/>
+            <text class="lcd-txt" id="v-vcf-mix-ringm" x="0" y="94">0</text>
+        </g>
+    </g>
+<g id="vcf-type" data-param="FilterType" data-min="0" data-max="3" transform="translate(520,68)">
+            <text class="field-label" x="0" y="10">Type</text>
+            <g class="ctrl-knob" transform="translate(0,48)">
+                <circle class="knob-rim" r="18"/>
+                <circle class="knob-body" r="15.75"/>
+                <ellipse class="knob-hi" cx="-5.040000000000001" cy="-6.3" rx="5.76" ry="3.96"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11.700000000000001" transform="rotate(0)"/>
+            </g>
+            <rect class="lcd-box" x="-24.0" y="80" width="48" height="20" rx="2"/>
+            <text class="lcd-txt" id="v-vcf-type" x="0" y="94">LPF</text>
+        </g>
+<g id="vcf-curve" data-param="FilterCurve" data-values="-12dB,-24dB" transform="translate(590,68)">
+            <text class="field-label" x="0" y="10">Curve</text>
+            <g class="ctrl-switch" transform="translate(-14.0,24)">
+                <rect class="switch-track" x="0" y="0" width="28" height="14" rx="7.0"/>
+                <circle class="switch-thumb" cx="7.0" cy="7.0" r="6.0"/>
+            </g>
+            <rect class="lcd-box" x="-22.0" y="54" width="44" height="18" rx="2"/>
+            <text class="lcd-txt" id="v-vcf-curve" x="0" y="67" font-size="10">-24 dB</text>
+        </g>
+<g id="vcf-cutoff" data-param="Cutoff" data-min="0" data-max="100" transform="translate(670,68)">
+            <text class="field-label" x="0" y="10">Cutoff</text>
+            <g class="ctrl-knob" transform="translate(0,48)">
+                <circle class="knob-rim" r="18"/>
+                <circle class="knob-body" r="15.75"/>
+                <ellipse class="knob-hi" cx="-5.040000000000001" cy="-6.3" rx="5.76" ry="3.96"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11.700000000000001" transform="rotate(0)"/>
+            </g>
+            <rect class="lcd-box" x="-24.0" y="80" width="48" height="20" rx="2"/>
+            <text class="lcd-txt" id="v-vcf-cutoff" x="0" y="94">50</text>
+        </g>
+<g id="vcf-reso" data-param="Resonance" data-min="0" data-max="100" transform="translate(740,68)">
+            <text class="field-label" x="0" y="10">Reso</text>
+            <g class="ctrl-knob" transform="translate(0,48)">
+                <circle class="knob-rim" r="18"/>
+                <circle class="knob-body" r="15.75"/>
+                <ellipse class="knob-hi" cx="-5.040000000000001" cy="-6.3" rx="5.76" ry="3.96"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11.700000000000001" transform="rotate(0)"/>
+            </g>
+            <rect class="lcd-box" x="-24.0" y="80" width="48" height="20" rx="2"/>
+            <text class="lcd-txt" id="v-vcf-reso" x="0" y="94">28</text>
+        </g>
+<g transform="translate(20,195)">
+        <rect class="subframe" x="0" y="10" width="460" height="140" rx="4"/>
+        <rect class="title-box" x="192.0" y="0" width="76" height="20" rx="3"/>
+        <text class="title-txt" x="230.0" y="14" font-size="11">ENVELOPE</text>
+<g id="vcf-env-depth" data-param="EnvDepth" data-min="-100" data-max="100" transform="translate(45,28)">
+            <text class="field-label" x="0" y="10">Depth</text>
+            <g class="ctrl-knob" transform="translate(0,48)">
+                <circle class="knob-rim" r="18"/>
+                <circle class="knob-body" r="15.75"/>
+                <ellipse class="knob-hi" cx="-5.040000000000001" cy="-6.3" rx="5.76" ry="3.96"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11.700000000000001" transform="rotate(0)"/>
+            </g>
+            <rect class="lcd-box" x="-24.0" y="80" width="48" height="20" rx="2"/>
+            <text class="lcd-txt" id="v-vcf-env-depth" x="0" y="94">53</text>
+        </g>
+<g id="vcf-env-a" data-param="EnvA" data-min="0" data-max="100" transform="translate(123,28)">
+            <text class="field-label" x="0" y="10">A</text>
+            <g class="ctrl-knob" transform="translate(0,48)">
+                <circle class="knob-rim" r="18"/>
+                <circle class="knob-body" r="15.75"/>
+                <ellipse class="knob-hi" cx="-5.040000000000001" cy="-6.3" rx="5.76" ry="3.96"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11.700000000000001" transform="rotate(0)"/>
+            </g>
+            <rect class="lcd-box" x="-24.0" y="80" width="48" height="20" rx="2"/>
+            <text class="lcd-txt" id="v-vcf-env-a" x="0" y="94">0</text>
+        </g>
+<g id="vcf-env-d" data-param="EnvD" data-min="0" data-max="100" transform="translate(201,28)">
+            <text class="field-label" x="0" y="10">D</text>
+            <g class="ctrl-knob" transform="translate(0,48)">
+                <circle class="knob-rim" r="18"/>
+                <circle class="knob-body" r="15.75"/>
+                <ellipse class="knob-hi" cx="-5.040000000000001" cy="-6.3" rx="5.76" ry="3.96"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11.700000000000001" transform="rotate(0)"/>
+            </g>
+            <rect class="lcd-box" x="-24.0" y="80" width="48" height="20" rx="2"/>
+            <text class="lcd-txt" id="v-vcf-env-d" x="0" y="94">36</text>
+        </g>
+<g id="vcf-env-s" data-param="EnvS" data-min="0" data-max="100" transform="translate(279,28)">
+            <text class="field-label" x="0" y="10">S</text>
+            <g class="ctrl-knob" transform="translate(0,48)">
+                <circle class="knob-rim" r="18"/>
+                <circle class="knob-body" r="15.75"/>
+                <ellipse class="knob-hi" cx="-5.040000000000001" cy="-6.3" rx="5.76" ry="3.96"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11.700000000000001" transform="rotate(0)"/>
+            </g>
+            <rect class="lcd-box" x="-24.0" y="80" width="48" height="20" rx="2"/>
+            <text class="lcd-txt" id="v-vcf-env-s" x="0" y="94">0</text>
+        </g>
+<g id="vcf-env-r" data-param="EnvR" data-min="0" data-max="100" transform="translate(357,28)">
+            <text class="field-label" x="0" y="10">R</text>
+            <g class="ctrl-knob" transform="translate(0,48)">
+                <circle class="knob-rim" r="18"/>
+                <circle class="knob-body" r="15.75"/>
+                <ellipse class="knob-hi" cx="-5.040000000000001" cy="-6.3" rx="5.76" ry="3.96"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11.700000000000001" transform="rotate(0)"/>
+            </g>
+            <rect class="lcd-box" x="-24.0" y="80" width="48" height="20" rx="2"/>
+            <text class="lcd-txt" id="v-vcf-env-r" x="0" y="94">0</text>
+        </g>
+    </g>
+<g id="vcf-velo-sens" data-param="VeloSens" data-min="0" data-max="100" transform="translate(540,223)">
+            <text class="field-label" x="0" y="10">Velo</text>
+            <text class="field-label" x="0" y="22">Sens</text>
+            <g class="ctrl-knob" transform="translate(0,58)">
+                <circle class="knob-rim" r="18"/>
+                <circle class="knob-body" r="15.75"/>
+                <ellipse class="knob-hi" cx="-5.040000000000001" cy="-6.3" rx="5.76" ry="3.96"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11.700000000000001" transform="rotate(0)"/>
+            </g>
+            <rect class="lcd-box" x="-24.0" y="90" width="48" height="20" rx="2"/>
+            <text class="lcd-txt" id="v-vcf-velo-sens" x="0" y="104">23</text>
+        </g>
+<g id="vcf-cutoff-kf" data-param="CutoffKf" data-values="Off,On" transform="translate(620,223)">
+            <text class="field-label" x="0" y="10">Cutoff</text>
+            <text class="field-label" x="0" y="22">KF</text>
+            <g class="ctrl-switch" transform="translate(-14.0,34)">
+                <rect class="switch-track" x="0" y="0" width="28" height="14" rx="7.0"/>
+                <circle class="switch-thumb" cx="7.0" cy="7.0" r="6.0"/>
+            </g>
+            <rect class="lcd-box" x="-22.0" y="64" width="44" height="18" rx="2"/>
+            <text class="lcd-txt" id="v-vcf-cutoff-kf" x="0" y="77" font-size="10">Off</text>
+        </g>
+<g id="vcf-extlev-follow" data-param="ExtLevFollow" data-min="-100" data-max="100" transform="translate(700,223)">
+            <text class="field-label" x="0" y="10">ExtLev</text>
+            <text class="field-label" x="0" y="22">Follow</text>
+            <g class="ctrl-knob" transform="translate(0,58)">
+                <circle class="knob-rim" r="18"/>
+                <circle class="knob-body" r="15.75"/>
+                <ellipse class="knob-hi" cx="-5.040000000000001" cy="-6.3" rx="5.76" ry="3.96"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11.700000000000001" transform="rotate(0)"/>
+            </g>
+            <rect class="lcd-box" x="-24.0" y="90" width="48" height="20" rx="2"/>
+            <text class="lcd-txt" id="v-vcf-extlev-follow" x="0" y="104">0</text>
+        </g>
+</svg>

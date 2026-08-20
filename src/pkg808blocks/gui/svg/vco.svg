@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+    <defs>
+        <radialGradient id="knobGrad" cx="35%" cy="30%" r="75%">
+            <stop offset="0%"  stop-color="#f0f0f4"/>
+            <stop offset="35%" stop-color="#b9bbbf"/>
+            <stop offset="70%" stop-color="#6e7075"/>
+            <stop offset="100%" stop-color="#37383b"/>
+        </radialGradient>
+        <radialGradient id="knobRimGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="80%" stop-color="#1c1c1e"/>
+            <stop offset="100%" stop-color="#050505"/>
+        </radialGradient>
+        <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%"   stop-color="#767d70"/>
+            <stop offset="100%" stop-color="#565c51"/>
+        </linearGradient>
+        <linearGradient id="switchTrackGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%"  stop-color="#2c2c2c"/>
+            <stop offset="100%" stop-color="#0a0a0a"/>
+        </linearGradient>
+        <radialGradient id="ledOnGrad" cx="50%" cy="45%" r="55%">
+            <stop offset="0%"  stop-color="#ff8a75"/>
+            <stop offset="55%" stop-color="#d8280f"/>
+            <stop offset="100%" stop-color="#5a0a05"/>
+        </radialGradient>
+        <linearGradient id="lcdGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%"   stop-color="#151515"/>
+            <stop offset="100%" stop-color="#000000"/>
+        </linearGradient>
+    </defs>
+    <style><![CDATA[
+        .chassis     { fill: #1c1e1a; }
+        .panel       { fill: url(#panelGrad); stroke: #2b2f28; stroke-width: 2; }
+        .subframe    { fill: none; stroke: #33372f; stroke-width: 1.5; }
+        .title-box   { fill: #eceae2; stroke: #33352f; stroke-width: 1.2; }
+        .title-txt   { fill: #17180f; font-size: 13px; font-weight: bold; letter-spacing: 1px; text-anchor: middle; }
+        .field-label { fill: #eeeee6; font-size: 10px; font-weight: bold; letter-spacing: .3px; text-anchor: middle; }
+        .knob-rim    { fill: url(#knobRimGrad); }
+        .knob-body   { fill: url(#knobGrad); stroke: #1a1a1a; stroke-width: 0.75; }
+        .knob-pointer{ stroke: #17180f; stroke-width: 2.2; stroke-linecap: round; }
+        .knob-hi     { fill: #ffffff; opacity: .35; }
+        .lcd-box     { fill: url(#lcdGrad); stroke: #000000; stroke-width: 1; }
+        .lcd-txt     { fill: #ffb020; font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: bold; text-anchor: middle; }
+        .switch-track{ fill: url(#switchTrackGrad); stroke: #000000; stroke-width: 0.75; }
+        .switch-thumb{ fill: url(#knobGrad); stroke: #1a1a1a; stroke-width: 0.75; }
+        .led         { fill: #3a1410; stroke: #1a0a08; stroke-width: 0.5; }
+        .led-on      { fill: url(#ledOnGrad); }
+        .help-hidden { display: none; }
+        .help-box    { fill: #ffffff; stroke: #111111; stroke-width: 1.2; }
+        .help-txt    { fill: #111111; font-size: 13px; font-weight: bold; text-anchor: middle; }
+    ]]></style>
+    <rect class="chassis" x="0" y="0" width="760" height="400" rx="10"/>
+    <rect class="panel"   x="6" y="6" width="748" height="388" rx="6"/>
+    <rect class="title-box" x="285.0" y="0" width="190" height="24" rx="4"/>
+    <text class="title-txt" x="380.0" y="16">VIRTUAL VCO + RING</text>
+<g transform="translate(20,40)">
+        <rect class="subframe" x="0" y="10" width="560" height="140" rx="4"/>
+        <rect class="title-box" x="252.5" y="0" width="55" height="20" rx="3"/>
+        <text class="title-txt" x="280.0" y="14" font-size="11">OSC 1</text>
+<g id="vco-osc1-wave" data-param="Osc1Wave" data-min="0" data-max="2" transform="translate(45,28)">
+            <text class="field-label" x="0" y="10">Wave</text>
+            <g class="ctrl-knob" transform="translate(0,48)">
+                <circle class="knob-rim" r="18"/>
+                <circle class="knob-body" r="15.75"/>
+                <ellipse class="knob-hi" cx="-5.040000000000001" cy="-6.3" rx="5.76" ry="3.96"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11.700000000000001" transform="rotate(0)"/>
+            </g>
+            <rect class="lcd-box" x="-24.0" y="80" width="48" height="20" rx="2"/>
+            <text class="lcd-txt" id="v-vco-osc1-wave" x="0" y="94">Saw</text>
+        </g>
+<g id="vco-osc1-width" data-param="Osc1Width" data-min="0" data-max="100" transform="translate(123,28)">
+            <text class="field-label" x="0" y="10">Width</text>
+            <g class="ctrl-knob" transform="translate(0,48)">
+                <circle class="knob-rim" r="18"/>
+                <circle class="knob-body" r="15.75"/>
+                <ellipse class="knob-hi" cx="-5.040000000000001" cy="-6.3" rx="5.76" ry="3.96"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11.700000000000001" transform="rotate(0)"/>
+            </g>
+            <rect class="lcd-box" x="-24.0" y="80" width="48" height="20" rx="2"/>
+            <text class="lcd-txt" id="v-vco-osc1-width" x="0" y="94">0</text>
+        </g>
+<g id="vco-osc1-pwm" data-param="Osc1Pwm" data-min="0" data-max="100" transform="translate(201,28)">
+            <text class="field-label" x="0" y="10">PWM</text>
+            <g class="ctrl-knob" transform="translate(0,48)">
+                <circle class="knob-rim" r="18"/>
+                <circle class="knob-body" r="15.75"/>
+                <ellipse class="knob-hi" cx="-5.040000000000001" cy="-6.3" rx="5.76" ry="3.96"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11.700000000000001" transform="rotate(0)"/>
+            </g>
+            <rect class="lcd-box" x="-24.0" y="80" width="48" height="20" rx="2"/>
+            <text class="lcd-txt" id="v-vco-osc1-pwm" x="0" y="94">0</text>
+        </g>
+<g id="vco-osc1-coarse" data-param="Osc1Coarse" data-min="-24" data-max="24" transform="translate(279,28)">
+            <text class="field-label" x="0" y="10">Coarse</text>
+            <g class="ctrl-knob" transform="translate(0,48)">
+                <circle class="knob-rim" r="18"/>
+                <circle class="knob-body" r="15.75"/>
+                <ellipse class="knob-hi" cx="-5.040000000000001" cy="-6.3" rx="5.76" ry="3.96"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11.700000000000001" transform="rotate(0)"/>
+            </g>
+            <rect class="lcd-box" x="-24.0" y="80" width="48" height="20" rx="2"/>
+            <text class="lcd-txt" id="v-vco-osc1-coarse" x="0" y="94">0</text>
+        </g>
+<g id="vco-osc1-fine" data-param="Osc1Fine" data-min="-100" data-max="100" transform="translate(357,28)">
+            <text class="field-label" x="0" y="10">Fine</text>
+            <g class="ctrl-knob" transform="translate(0,48)">
+                <circle class="knob-rim" r="18"/>
+                <circle class="knob-body" r="15.75"/>
+                <ellipse class="knob-hi" cx="-5.040000000000001" cy="-6.3" rx="5.76" ry="3.96"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11.700000000000001" transform="rotate(0)"/>
+            </g>
+            <rect class="lcd-box" x="-24.0" y="80" width="48" height="20" rx="2"/>
+            <text class="lcd-txt" id="v-vco-osc1-fine" x="0" y="94">4</text>
+        </g>
+<g id="vco-osc1-pitchkf" data-param="Osc1PitchKf" data-values="Off,On" transform="translate(435,28)">
+            <text class="field-label" x="0" y="10">PitchKF</text>
+            <g class="ctrl-switch" transform="translate(-14.0,24)">
+                <rect class="switch-track" x="0" y="0" width="28" height="14" rx="7.0"/>
+                <circle class="switch-thumb" cx="7.0" cy="7.0" r="6.0"/>
+            </g>
+            <rect class="lcd-box" x="-22.0" y="54" width="44" height="18" rx="2"/>
+            <text class="lcd-txt" id="v-vco-osc1-pitchkf" x="0" y="67" font-size="10">On</text>
+        </g>
+<g id="vco-osc1-xmod" data-param="Osc1XMod" data-min="0" data-max="100" transform="translate(513,28)">
+            <text class="field-label" x="0" y="10">X-Mod.</text>
+            <g class="ctrl-knob" transform="translate(0,48)">
+                <circle class="knob-rim" r="18"/>
+                <circle class="knob-body" r="15.75"/>
+                <ellipse class="knob-hi" cx="-5.040000000000001" cy="-6.3" rx="5.76" ry="3.96"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11.700000000000001" transform="rotate(0)"/>
+            </g>
+            <rect class="lcd-box" x="-24.0" y="80" width="48" height="20" rx="2"/>
+            <text class="lcd-txt" id="v-vco-osc1-xmod" x="0" y="94">0</text>
+        </g>
+    </g>
+<g transform="translate(20,195)">
+        <rect class="subframe" x="0" y="10" width="480" height="140" rx="4"/>
+        <rect class="title-box" x="212.5" y="0" width="55" height="20" rx="3"/>
+        <text class="title-txt" x="240.0" y="14" font-size="11">OSC 2</text>
+<g id="vco-osc2-wave" data-param="Osc2Wave" data-min="0" data-max="2" transform="translate(45,28)">
+            <text class="field-label" x="0" y="10">Wave</text>
+            <g class="ctrl-knob" transform="translate(0,48)">
+                <circle class="knob-rim" r="18"/>
+                <circle class="knob-body" r="15.75"/>
+                <ellipse class="knob-hi" cx="-5.040000000000001" cy="-6.3" rx="5.76" ry="3.96"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11.700000000000001" transform="rotate(0)"/>
+            </g>
+            <rect class="lcd-box" x="-24.0" y="80" width="48" height="20" rx="2"/>
+            <text class="lcd-txt" id="v-vco-osc2-wave" x="0" y="94">Pul</text>
+        </g>
+<g id="vco-osc2-width" data-param="Osc2Width" data-min="0" data-max="100" transform="translate(123,28)">
+            <text class="field-label" x="0" y="10">Width</text>
+            <g class="ctrl-knob" transform="translate(0,48)">
+                <circle class="knob-rim" r="18"/>
+                <circle class="knob-body" r="15.75"/>
+                <ellipse class="knob-hi" cx="-5.040000000000001" cy="-6.3" rx="5.76" ry="3.96"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11.700000000000001" transform="rotate(0)"/>
+            </g>
+            <rect class="lcd-box" x="-24.0" y="80" width="48" height="20" rx="2"/>
+            <text class="lcd-txt" id="v-vco-osc2-width" x="0" y="94">42</text>
+        </g>
+<g id="vco-osc2-pwm" data-param="Osc2Pwm" data-min="0" data-max="100" transform="translate(201,28)">
+            <text class="field-label" x="0" y="10">PWM</text>
+            <g class="ctrl-knob" transform="translate(0,48)">
+                <circle class="knob-rim" r="18"/>
+                <circle class="knob-body" r="15.75"/>
+                <ellipse class="knob-hi" cx="-5.040000000000001" cy="-6.3" rx="5.76" ry="3.96"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11.700000000000001" transform="rotate(0)"/>
+            </g>
+            <rect class="lcd-box" x="-24.0" y="80" width="48" height="20" rx="2"/>
+            <text class="lcd-txt" id="v-vco-osc2-pwm" x="0" y="94">36</text>
+        </g>
+<g id="vco-osc2-coarse" data-param="Osc2Coarse" data-min="-24" data-max="24" transform="translate(279,28)">
+            <text class="field-label" x="0" y="10">Coarse</text>
+            <g class="ctrl-knob" transform="translate(0,48)">
+                <circle class="knob-rim" r="18"/>
+                <circle class="knob-body" r="15.75"/>
+                <ellipse class="knob-hi" cx="-5.040000000000001" cy="-6.3" rx="5.76" ry="3.96"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11.700000000000001" transform="rotate(0)"/>
+            </g>
+            <rect class="lcd-box" x="-24.0" y="80" width="48" height="20" rx="2"/>
+            <text class="lcd-txt" id="v-vco-osc2-coarse" x="0" y="94">24</text>
+        </g>
+<g id="vco-osc2-fine" data-param="Osc2Fine" data-min="-100" data-max="100" transform="translate(357,28)">
+            <text class="field-label" x="0" y="10">Fine</text>
+            <g class="ctrl-knob" transform="translate(0,48)">
+                <circle class="knob-rim" r="18"/>
+                <circle class="knob-body" r="15.75"/>
+                <ellipse class="knob-hi" cx="-5.040000000000001" cy="-6.3" rx="5.76" ry="3.96"/>
+                <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11.700000000000001" transform="rotate(0)"/>
+            </g>
+            <rect class="lcd-box" x="-24.0" y="80" width="48" height="20" rx="2"/>
+            <text class="lcd-txt" id="v-vco-osc2-fine" x="0" y="94">0</text>
+        </g>
+<g id="vco-osc2-pitchkf" data-param="Osc2PitchKf" data-values="Off,On" transform="translate(435,28)">
+            <text class="field-label" x="0" y="10">PitchKF</text>
+            <g class="ctrl-switch" transform="translate(-14.0,24)">
+                <rect class="switch-track" x="0" y="0" width="28" height="14" rx="7.0"/>
+                <circle class="switch-thumb" cx="7.0" cy="7.0" r="6.0"/>
+            </g>
+            <rect class="lcd-box" x="-22.0" y="54" width="44" height="18" rx="2"/>
+            <text class="lcd-txt" id="v-vco-osc2-pitchkf" x="0" y="67" font-size="10">On</text>
+        </g>
+    </g>
+<g transform="translate(600,40)">
+        <rect class="subframe" x="0" y="10" width="140" height="295" rx="4"/>
+        <rect class="title-box" x="28.5" y="0" width="83" height="20" rx="3"/>
+        <text class="title-txt" x="70.0" y="14" font-size="11">RING MOD.</text>
+<g id="vco-ring-src1" data-param="RingSrc1" data-options="OSC1,OSC2,Noise,ExtIn" transform="translate(70,60)">
+            <text class="field-label" x="0" y="10">Src1</text>
+            <rect class="lcd-box" x="-45.0" y="24" width="90" height="20" rx="2"/>
+            <text class="lcd-txt" id="v-vco-ring-src1" x="0" y="38">OSC1</text>
+        </g>
+<g id="vco-ring-src2" data-param="RingSrc2" data-options="OSC1,OSC2,Noise,ExtIn" transform="translate(70,180)">
+            <text class="field-label" x="0" y="10">Src2</text>
+            <rect class="lcd-box" x="-45.0" y="24" width="90" height="20" rx="2"/>
+            <text class="lcd-txt" id="v-vco-ring-src2" x="0" y="38">OSC1</text>
+        </g>
+    </g>
+</svg>
