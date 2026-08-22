@@ -150,4 +150,5 @@
             <rect class="lcd-box" x="-24.0" y="90" width="48" height="20" rx="2"/>
             <text class="lcd-txt" id="v-vca-extlev-follow" x="0" y="104">0</text>
         </g>
+<script type="text/javascript" href="../jsscript/knob-control.js"/>
 </svg>

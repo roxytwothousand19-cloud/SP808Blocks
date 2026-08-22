@@ -196,4 +196,5 @@
             <text class="value-txt" id="v-common-mod-vca" x="-4" y="96" text-anchor="middle">0</text>
         </g>
     </g>
+<script type="text/javascript" href="../jsscript/knob-control.js"/>
 </svg>

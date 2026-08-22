@@ -379,43 +379,43 @@ public class VcfBlock implements SignalProcessor {
     // ---- Getters en setters (met validatie tegen het bereik uit de
     //      handleiding) ------------------------------------------------------
 
-    public int getOsc1Level() {
+    public int getMixOsc1() {
         return osc1Level;
     }
 
-    public void setOsc1Level(int osc1Level) {
+    public void setMixOsc1(int osc1Level) {
         this.osc1Level = clamp(osc1Level, 0, 100);
     }
 
-    public int getOsc2Level() {
+    public int getMixOsc2() {
         return osc2Level;
     }
 
-    public void setOsc2Level(int osc2Level) {
+    public void setMixOsc2(int osc2Level) {
         this.osc2Level = clamp(osc2Level, 0, 100);
     }
 
-    public int getNoiseLevel() {
+    public int getMixNoise() {
         return noiseLevel;
     }
 
-    public void setNoiseLevel(int noiseLevel) {
+    public void setMixNoise(int noiseLevel) {
         this.noiseLevel = clamp(noiseLevel, 0, 100);
     }
 
-    public int getExtInLevel() {
+    public int getMixExtIn() {
         return extInLevel;
     }
 
-    public void setExtInLevel(int extInLevel) {
+    public void setMixExtIn(int extInLevel) {
         this.extInLevel = clamp(extInLevel, 0, 100);
     }
 
-    public int getRingModLevel() {
+    public int getMixRingM() {
         return ringModLevel;
     }
 
-    public void setRingModLevel(int ringModLevel) {
+    public void setMixRingM(int ringModLevel) {
         this.ringModLevel = clamp(ringModLevel, 0, 100);
     }
 
@@ -427,19 +427,29 @@ public class VcfBlock implements SignalProcessor {
         this.filterType = filterType;
     }
 
-    public FilterSlope getSlope() {
+    /** String-overload voor de SVG-bridge: JS kan geen FilterType-enum aanleveren. */
+    public void setFilterType(String label) {
+        setFilterType(SynthEnums.fromLabel(FilterType.class, label));
+    }
+
+    public FilterSlope getFilterCurve() {
         return slope;
     }
 
-    public void setSlope(FilterSlope slope) {
+    public void setFilterCurve(FilterSlope slope) {
         this.slope = slope;
     }
 
-    public int getCutoffFreq() {
+    /** String-overload voor de SVG-bridge: JS kan geen FilterSlope-enum aanleveren. */
+    public void setFilterCurve(String label) {
+        setFilterCurve(SynthEnums.fromLabel(FilterSlope.class, label));
+    }
+
+    public int getCutoff() {
         return cutoffFreq;
     }
 
-    public void setCutoffFreq(int cutoffFreq) {
+    public void setCutoff(int cutoffFreq) {
         this.cutoffFreq = clamp(cutoffFreq, 0, 100);
     }
 
@@ -459,35 +469,35 @@ public class VcfBlock implements SignalProcessor {
         this.envDepth = clamp(envDepth, -100, 100);
     }
 
-    public int getAttack() {
+    public int getEnvA() {
         return attack;
     }
 
-    public void setAttack(int attack) {
+    public void setEnvA(int attack) {
         this.attack = clamp(attack, 0, 100);
     }
 
-    public int getDecay() {
+    public int getEnvD() {
         return decay;
     }
 
-    public void setDecay(int decay) {
+    public void setEnvD(int decay) {
         this.decay = clamp(decay, 0, 100);
     }
 
-    public int getSustain() {
+    public int getEnvS() {
         return sustain;
     }
 
-    public void setSustain(int sustain) {
+    public void setEnvS(int sustain) {
         this.sustain = clamp(sustain, 0, 100);
     }
 
-    public int getRelease() {
+    public int getEnvR() {
         return release;
     }
 
-    public void setRelease(int release) {
+    public void setEnvR(int release) {
         this.release = clamp(release, 0, 100);
     }
 
@@ -507,19 +517,19 @@ public class VcfBlock implements SignalProcessor {
         this.extLevFollow = clamp(extLevFollow, -100, 100);
     }
 
-    public boolean isCutoffKeyFollow() {
+    public boolean isCutoffKf() {
         return cutoffKeyFollow;
     }
 
-    public void setCutoffKeyFollow(boolean cutoffKeyFollow) {
+    public void setCutoffKf(boolean cutoffKeyFollow) {
         this.cutoffKeyFollow = cutoffKeyFollow;
     }
 
-    public int getVelocitySens() {
+    public int getVeloSens() {
         return velocitySens;
     }
 
-    public void setVelocitySens(int velocitySens) {
+    public void setVeloSens(int velocitySens) {
         this.velocitySens = clamp(velocitySens, 0, 100);
     }
 

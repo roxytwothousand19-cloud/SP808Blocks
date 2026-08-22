@@ -54,7 +54,7 @@
     <rect class="panel"   x="6" y="6" width="528" height="368" rx="6"/>
     <rect class="title-box" x="200.0" y="0" width="140" height="24" rx="4"/>
     <text class="title-txt" x="270.0" y="16">SYNTH LFO</text>
-<g id="lfo-waveform" data-param="Waveform" data-min="0" data-max="3" transform="translate(55,45)">
+<g id="lfo-waveform" data-param="Waveform" data-values="Tri,Sqr,Saw,S&amp;H" transform="translate(55,45)">
             <text class="field-label" x="0" y="10">Wave</text>
             <text class="field-label" x="0" y="22">form</text>
             <g class="ctrl-knob" transform="translate(0,60)">
@@ -87,7 +87,7 @@
                 <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11.700000000000001" transform="rotate(0)"/>
             </g>
             <rect class="lcd-box" x="-24.0" y="90" width="48" height="20" rx="2"/>
-            <text class="lcd-txt" id="v-lfo-tempo-sync" x="0" y="104">OFF</text>
+            <text class="lcd-txt" id="v-lfo-tempo-sync" x="0" y="104">Off</text>
         </g>
 <g id="lfo-delay" data-param="Delay" data-min="0" data-max="100" transform="translate(355,45)">
             <text class="field-label" x="0" y="10">Delay</text>
@@ -149,4 +149,5 @@
             <text class="lcd-txt" id="v-lfo-depth-vca" x="0" y="94">0</text>
         </g>
     </g>
+<script type="text/javascript" href="../jsscript/knob-control.js"/>
 </svg>

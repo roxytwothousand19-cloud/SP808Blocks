@@ -114,7 +114,7 @@
             <text class="lcd-txt" id="v-vcf-mix-ringm" x="0" y="94">0</text>
         </g>
     </g>
-<g id="vcf-type" data-param="FilterType" data-min="0" data-max="3" transform="translate(520,68)">
+<g id="vcf-type" data-param="FilterType" data-values="LPF,BPF,HPF,NOTCH" transform="translate(520,68)">
             <text class="field-label" x="0" y="10">Type</text>
             <g class="ctrl-knob" transform="translate(0,48)">
                 <circle class="knob-rim" r="18"/>
@@ -132,7 +132,7 @@
                 <circle class="switch-thumb" cx="7.0" cy="7.0" r="6.0"/>
             </g>
             <rect class="lcd-box" x="-22.0" y="54" width="44" height="18" rx="2"/>
-            <text class="lcd-txt" id="v-vcf-curve" x="0" y="67" font-size="10">-24 dB</text>
+            <text class="lcd-txt" id="v-vcf-curve" x="0" y="67" font-size="10">-24dB</text>
         </g>
 <g id="vcf-cutoff" data-param="Cutoff" data-min="0" data-max="100" transform="translate(670,68)">
             <text class="field-label" x="0" y="10">Cutoff</text>
@@ -250,4 +250,5 @@
             <rect class="lcd-box" x="-24.0" y="90" width="48" height="20" rx="2"/>
             <text class="lcd-txt" id="v-vcf-extlev-follow" x="0" y="104">0</text>
         </g>
+<script type="text/javascript" href="../jsscript/knob-control.js"/>
 </svg>

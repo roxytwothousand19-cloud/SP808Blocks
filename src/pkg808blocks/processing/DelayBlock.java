@@ -137,19 +137,24 @@ public class DelayBlock implements SignalProcessor {
         this.mode = mode;
     }
 
-    public int getTimeMs() {
+    /** String-overload voor de SVG-bridge: JS kan geen DelayMode-enum aanleveren. */
+    public void setMode(String label) {
+        setMode(pkg808blocks.processing.SynthEnums.fromLabel(DelayMode.class, label));
+    }
+
+    public int getDelayTime() {
         return timeMs;
     }
 
-    public void setTimeMs(int timeMs) {
+    public void setDelayTime(int timeMs) {
         this.timeMs = clamp(timeMs, 1, MAX_MONO_MS);
     }
 
-    public int getFeedback() {
+    public int getFeedbackLevel() {
         return feedback;
     }
 
-    public void setFeedback(int feedback) {
+    public void setFeedbackLevel(int feedback) {
         this.feedback = clamp(feedback, 0, 100);
     }
 
@@ -161,6 +166,11 @@ public class DelayBlock implements SignalProcessor {
         this.tempoSync = (tempoSync != null) ? tempoSync : TempoSyncValue.OFF;
     }
 
+    /** String-overload voor de SVG-bridge: JS kan geen TempoSyncValue-enum aanleveren. */
+    public void setTempoSync(String label) {
+        setTempoSync(pkg808blocks.processing.SynthEnums.fromLabel(TempoSyncValue.class, label));
+    }
+
     public double getBpm() {
         return bpm;
     }
@@ -169,19 +179,19 @@ public class DelayBlock implements SignalProcessor {
         this.bpm = bpm;
     }
 
-    public int getFxLevel() {
+    public int getEffectLevel() {
         return fxLevel;
     }
 
-    public void setFxLevel(int fxLevel) {
+    public void setEffectLevel(int fxLevel) {
         this.fxLevel = clamp(fxLevel, 0, 100);
     }
 
-    public int getDryLevel() {
+    public int getDirectLevel() {
         return dryLevel;
     }
 
-    public void setDryLevel(int dryLevel) {
+    public void setDirectLevel(int dryLevel) {
         this.dryLevel = clamp(dryLevel, 0, 100);
     }
 }

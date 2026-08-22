@@ -119,7 +119,7 @@
                 <line class="knob-pointer" x1="0" y1="0" x2="0" y2="-11.700000000000001" transform="rotate(0)"/>
             </g>
             <rect class="lcd-box" x="-24.0" y="90" width="48" height="20" rx="2"/>
-            <text class="lcd-txt" id="v-chofln-tempo-sync" x="0" y="104">OFF</text>
+            <text class="lcd-txt" id="v-chofln-tempo-sync" x="0" y="104">Off</text>
         </g>
 <g id="chofln-mod-lr-phase" data-param="Phase" data-values="Norm,Inv" transform="translate(70,210)">
             <text class="field-label" x="0" y="10">Modulation</text>
@@ -131,4 +131,5 @@
             <rect class="lcd-box" x="-22.0" y="64" width="44" height="18" rx="2"/>
             <text class="lcd-txt" id="v-chofln-mod-lr-phase" x="0" y="77" font-size="10">Inv</text>
         </g>
+<script type="text/javascript" href="../jsscript/knob-control.js"/>
 </svg>

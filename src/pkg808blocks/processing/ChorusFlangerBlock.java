@@ -163,12 +163,22 @@ public class ChorusFlangerBlock implements SignalProcessor {
         this.mode = mode;
     }
 
+    /** String-overload voor de SVG-bridge: JS kan geen CfMode-enum aanleveren. */
+    public void setMode(String label) {
+        setMode(SynthEnums.fromLabel(CfMode.class, label));
+    }
+
     public ModPhase getPhase() {
         return phase;
     }
 
     public void setPhase(ModPhase phase) {
         this.phase = phase;
+    }
+
+    /** String-overload voor de SVG-bridge: JS kan geen ModPhase-enum aanleveren. */
+    public void setPhase(String label) {
+        setPhase(SynthEnums.fromLabel(ModPhase.class, label));
     }
 
     public int getRate() {
@@ -209,6 +219,11 @@ public class ChorusFlangerBlock implements SignalProcessor {
 
     public void setTempoSync(TempoSyncValue tempoSync) {
         this.tempoSync = (tempoSync != null) ? tempoSync : TempoSyncValue.OFF;
+    }
+
+    /** String-overload voor de SVG-bridge: JS kan geen TempoSyncValue-enum aanleveren. */
+    public void setTempoSync(String label) {
+        setTempoSync(SynthEnums.fromLabel(TempoSyncValue.class, label));
     }
 
     public double getBpm() {

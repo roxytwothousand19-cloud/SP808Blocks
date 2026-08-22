@@ -153,11 +153,11 @@ public class VcoBlock implements SignalGenerator {
 
     // Getters en Setters...
 
-    public boolean isOsc1KeyFollow() {
+    public boolean isOsc1PitchKf() {
         return osc1KeyFollow;
     }
 
-    public void setOsc1KeyFollow(boolean osc1KeyFollow) {
+    public void setOsc1PitchKf(boolean osc1KeyFollow) {
         this.osc1KeyFollow = osc1KeyFollow;
     }
 
@@ -169,11 +169,16 @@ public class VcoBlock implements SignalGenerator {
         this.osc1Wave = osc1Wave;
     }
 
-    public int getOsc1PulseWidth() {
+    /** String-overload voor de SVG-bridge: JS kan geen OscWaveform-enum aanleveren. */
+    public void setOsc1Wave(String label) {
+        setOsc1Wave(SynthEnums.fromLabel(OscWaveform.class, label));
+    }
+
+    public int getOsc1Width() {
         return osc1PulseWidth;
     }
 
-    public void setOsc1PulseWidth(int osc1PulseWidth) {
+    public void setOsc1Width(int osc1PulseWidth) {
         this.osc1PulseWidth = clampInt(osc1PulseWidth, 0, 100);
     }
 
@@ -209,19 +214,19 @@ public class VcoBlock implements SignalGenerator {
         this.osc1VibratoDepth = clampInt(osc1VibratoDepth, 0, 100);
     }
 
-    public int getOsc1CrossMod() {
+    public int getOsc1XMod() {
         return osc1CrossMod;
     }
 
-    public void setOsc1CrossMod(int osc1CrossMod) {
+    public void setOsc1XMod(int osc1CrossMod) {
         this.osc1CrossMod = clampInt(osc1CrossMod, 0, 100);
     }
 
-    public boolean isOsc2KeyFollow() {
+    public boolean isOsc2PitchKf() {
         return osc2KeyFollow;
     }
 
-    public void setOsc2KeyFollow(boolean osc2KeyFollow) {
+    public void setOsc2PitchKf(boolean osc2KeyFollow) {
         this.osc2KeyFollow = osc2KeyFollow;
     }
 
@@ -233,11 +238,16 @@ public class VcoBlock implements SignalGenerator {
         this.osc2Wave = osc2Wave;
     }
 
-    public int getOsc2PulseWidth() {
+    /** String-overload voor de SVG-bridge: JS kan geen OscWaveform-enum aanleveren. */
+    public void setOsc2Wave(String label) {
+        setOsc2Wave(SynthEnums.fromLabel(OscWaveform.class, label));
+    }
+
+    public int getOsc2Width() {
         return osc2PulseWidth;
     }
 
-    public void setOsc2PulseWidth(int osc2PulseWidth) {
+    public void setOsc2Width(int osc2PulseWidth) {
         this.osc2PulseWidth = clampInt(osc2PulseWidth, 0, 100);
     }
 
@@ -281,12 +291,22 @@ public class VcoBlock implements SignalGenerator {
         this.ringModSrc1 = ringModSrc1;
     }
 
+    /** String-overload voor de SVG-bridge: JS kan geen RingModSource-enum aanleveren. */
+    public void setRingModSrc1(String label) {
+        setRingModSrc1(SynthEnums.fromLabel(RingModSource.class, label));
+    }
+
     public RingModSource getRingModSrc2() {
         return ringModSrc2;
     }
 
     public void setRingModSrc2(RingModSource ringModSrc2) {
         this.ringModSrc2 = ringModSrc2;
+    }
+
+    /** String-overload voor de SVG-bridge: JS kan geen RingModSource-enum aanleveren. */
+    public void setRingModSrc2(String label) {
+        setRingModSrc2(SynthEnums.fromLabel(RingModSource.class, label));
     }
 
     public int getNoteNumber() {

@@ -125,4 +125,5 @@
             <rect class="lcd-box" x="-24.0" y="94" width="48" height="20" rx="2"/>
             <text class="lcd-txt" id="v-delay-direct-level" x="0" y="108">100</text>
         </g>
+<script type="text/javascript" href="../jsscript/knob-control.js"/>
 </svg>

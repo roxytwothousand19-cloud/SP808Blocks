@@ -261,35 +261,35 @@ public class VcaBlock implements SignalProcessor {
         this.envDepth = clamp(envDepth, 0, 200);
     }
 
-    public int getAttack() {
+    public int getEnvA() {
         return attack;
     }
 
-    public void setAttack(int attack) {
+    public void setEnvA(int attack) {
         this.attack = clamp(attack, 0, 100);
     }
 
-    public int getDecay() {
+    public int getEnvD() {
         return decay;
     }
 
-    public void setDecay(int decay) {
+    public void setEnvD(int decay) {
         this.decay = clamp(decay, 0, 100);
     }
 
-    public int getSustain() {
+    public int getEnvS() {
         return sustain;
     }
 
-    public void setSustain(int sustain) {
+    public void setEnvS(int sustain) {
         this.sustain = clamp(sustain, 0, 100);
     }
 
-    public int getRelease() {
+    public int getEnvR() {
         return release;
     }
 
-    public void setRelease(int release) {
+    public void setEnvR(int release) {
         this.release = clamp(release, 0, 100);
     }
 
@@ -309,11 +309,11 @@ public class VcaBlock implements SignalProcessor {
         this.extLevFollow = clamp(extLevFollow, 0, 100);
     }
 
-    public int getVelocitySens() {
+    public int getVeloSens() {
         return velocitySens;
     }
 
-    public void setVelocitySens(int velocitySens) {
+    public void setVeloSens(int velocitySens) {
         this.velocitySens = clamp(velocitySens, 0, 100);
     }
 

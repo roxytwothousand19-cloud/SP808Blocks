@@ -120,11 +120,11 @@ public class LfoBlock implements SignalGenerator {
 
     // Getters en Setters...
 
-    public int getFadeTime() {
+    public int getDelay() {
         return fadeTime;
     }
 
-    public void setFadeTime(int fadeTime) {
+    public void setDelay(int fadeTime) {
         this.fadeTime = clamp(fadeTime);
     }
 
@@ -144,12 +144,22 @@ public class LfoBlock implements SignalGenerator {
         this.waveform = waveform;
     }
 
+    /** String-overload voor de SVG-bridge: JS kan geen LfoWaveform-enum aanleveren. */
+    public void setWaveform(String label) {
+        setWaveform(pkg808blocks.processing.SynthEnums.fromLabel(LfoWaveform.class, label));
+    }
+
     public TempoSyncValue getTempoSync() {
         return tempoSync;
     }
 
     public void setTempoSync(TempoSyncValue tempoSync) {
         this.tempoSync = (tempoSync != null) ? tempoSync : TempoSyncValue.OFF;
+    }
+
+    /** String-overload voor de SVG-bridge: JS kan geen TempoSyncValue-enum aanleveren. */
+    public void setTempoSync(String label) {
+        setTempoSync(pkg808blocks.processing.SynthEnums.fromLabel(TempoSyncValue.class, label));
     }
 
     public int getDepth() {
