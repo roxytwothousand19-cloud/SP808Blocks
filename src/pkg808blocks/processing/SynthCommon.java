@@ -76,11 +76,11 @@ public class SynthCommon {
         this.noteNumber = clamp(noteNumber, 0, 127);
     }
 
-    public boolean isPortamento() {
+    public boolean isPortamentoSw() {
         return portamento;
     }
 
-    public void setPortamento(boolean portamento) {
+    public void setPortamentoSw(boolean portamento) {
         this.portamento = portamento;
     }
 
@@ -100,35 +100,35 @@ public class SynthCommon {
         this.bendRange = clamp(bendRange, 0, 12);
     }
 
-    public int getOsc1Mod() {
+    public int getModulationOsc1() {
         return osc1Mod;
     }
 
-    public void setOsc1Mod(int osc1Mod) {
+    public void setModulationOsc1(int osc1Mod) {
         this.osc1Mod = clamp(osc1Mod, -100, 100);
     }
 
-    public int getOsc2Mod() {
+    public int getModulationOsc2() {
         return osc2Mod;
     }
 
-    public void setOsc2Mod(int osc2Mod) {
+    public void setModulationOsc2(int osc2Mod) {
         this.osc2Mod = clamp(osc2Mod, -100, 100);
     }
 
-    public int getVcfMod() {
+    public int getModulationVcf() {
         return vcfMod;
     }
 
-    public void setVcfMod(int vcfMod) {
+    public void setModulationVcf(int vcfMod) {
         this.vcfMod = clamp(vcfMod, -100, 100);
     }
 
-    public int getVcaMod() {
+    public int getModulationVca() {
         return vcaMod;
     }
 
-    public void setVcaMod(int vcaMod) {
+    public void setModulationVca(int vcaMod) {
         this.vcaMod = clamp(vcaMod, -100, 100);
     }
 
