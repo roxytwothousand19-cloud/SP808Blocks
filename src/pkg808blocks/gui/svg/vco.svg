@@ -207,12 +207,12 @@
         <rect class="subframe" x="0" y="10" width="140" height="295" rx="4"/>
         <rect class="title-box" x="28.5" y="0" width="83" height="20" rx="3"/>
         <text class="title-txt" x="70.0" y="14" font-size="11">RING MOD.</text>
-<g id="vco-ring-src1" data-param="RingSrc1" data-options="OSC1,OSC2,Noise,ExtIn" transform="translate(70,60)">
+<g id="vco-ring-src1" data-param="RingModSrc1" data-options="OSC1,OSC2,Noise,ExtIn" transform="translate(70,60)">
             <text class="field-label" x="0" y="10">Src1</text>
             <rect class="lcd-box" x="-45.0" y="24" width="90" height="20" rx="2"/>
             <text class="lcd-txt" id="v-vco-ring-src1" x="0" y="38">OSC1</text>
         </g>
-<g id="vco-ring-src2" data-param="RingSrc2" data-options="OSC1,OSC2,Noise,ExtIn" transform="translate(70,180)">
+<g id="vco-ring-src2" data-param="RingModSrc2" data-options="OSC1,OSC2,Noise,ExtIn" transform="translate(70,180)">
             <text class="field-label" x="0" y="10">Src2</text>
             <rect class="lcd-box" x="-45.0" y="24" width="90" height="20" rx="2"/>
             <text class="lcd-txt" id="v-vco-ring-src2" x="0" y="38">OSC1</text>

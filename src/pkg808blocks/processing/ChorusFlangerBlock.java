@@ -3,6 +3,7 @@ package pkg808blocks.processing;
 import pkg808blocks.interfaces.SignalProcessor;
 import pkg808blocks.processing.SynthEnums.CfMode;
 import pkg808blocks.processing.SynthEnums.ModPhase;
+import pkg808blocks.processing.SynthEnums.TempoSyncValue;
 
 /**
  * Chorus/Flanger-blok op basis van een kort gemoduleerde delay-lijn.
@@ -48,7 +49,8 @@ public class ChorusFlangerBlock implements SignalProcessor {
     private int depth = 50;       // 0..100
     private int manual = 50;      // 0..100 (alleen Flanger)
     private int resonance = 0;    // 0..100 (alleen Flanger)
-    private boolean tempoSync = false;
+    private TempoSyncValue tempoSync = TempoSyncValue.OFF;
+    private double bpm = 120.0;   // songtempo waarop gesynchroniseerd wordt zolang tempoSync niet OFF is
 
     @Override
     public float process(float input) {
@@ -107,9 +109,19 @@ public class ChorusFlangerBlock implements SignalProcessor {
         return 0.5f * input + 0.5f * delayed;
     }
 
+    /**
+     * Rate in Hz: de handmatige Rate-knop zolang Tempo Sync uitstaat, anders
+     * de snelheid die hoort bij de gekozen nootwaarde op het huidige
+     * songtempo (manual: "This is disabled in Tempo Sync, and you cannot
+     * make this setting" over de Rate-knop).
+     */
     private float computeRateHz() {
-        float maxHz = (mode == CfMode.FLANG) ? RATE_HZ_MAX_FLANGER : RATE_HZ_MAX_CHORUS;
-        return RATE_HZ_MIN + (rate / 100f) * (maxHz - RATE_HZ_MIN);
+        if (tempoSync.isOff()) {
+            float maxHz = (mode == CfMode.FLANG) ? RATE_HZ_MAX_FLANGER : RATE_HZ_MAX_CHORUS;
+            return RATE_HZ_MIN + (rate / 100f) * (maxHz - RATE_HZ_MIN);
+        }
+        double beatsPerSecond = bpm / 60.0;
+        return (float) (beatsPerSecond / tempoSync.getBeats());
     }
 
     private void advanceLfo() {
@@ -191,11 +203,19 @@ public class ChorusFlangerBlock implements SignalProcessor {
         this.resonance = clamp(resonance, 0, 100);
     }
 
-    public boolean isTempoSync() {
+    public TempoSyncValue getTempoSync() {
         return tempoSync;
     }
 
-    public void setTempoSync(boolean tempoSync) {
-        this.tempoSync = tempoSync;
+    public void setTempoSync(TempoSyncValue tempoSync) {
+        this.tempoSync = (tempoSync != null) ? tempoSync : TempoSyncValue.OFF;
+    }
+
+    public double getBpm() {
+        return bpm;
+    }
+
+    public void setBpm(double bpm) {
+        this.bpm = bpm;
     }
 }

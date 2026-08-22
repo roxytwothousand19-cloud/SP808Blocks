@@ -109,7 +109,7 @@
             <rect class="lcd-box" x="-24.0" y="84" width="48" height="20" rx="2"/>
             <text class="lcd-txt" id="v-chofln-resonance" x="0" y="98">96</text>
         </g>
-<g id="chofln-tempo-sync" data-param="TempoSync" data-min="0" data-max="8" transform="translate(660,55)">
+<g id="chofln-tempo-sync" data-param="TempoSync" data-values="Off,1/32,1/16T,1/16,1/8T,1/16.,1/8,1/4T,1/8.,1/4,1/2T,1/4.,1/2,1/2.,1/1,2/1,4/1" transform="translate(660,55)">
             <text class="field-label" x="0" y="10">Tempo</text>
             <text class="field-label" x="0" y="22">Sync</text>
             <g class="ctrl-knob" transform="translate(0,58)">
@@ -121,7 +121,7 @@
             <rect class="lcd-box" x="-24.0" y="90" width="48" height="20" rx="2"/>
             <text class="lcd-txt" id="v-chofln-tempo-sync" x="0" y="104">OFF</text>
         </g>
-<g id="chofln-mod-lr-phase" data-param="ModulationLRPhase" data-values="NonInv,Inv" transform="translate(70,210)">
+<g id="chofln-mod-lr-phase" data-param="Phase" data-values="Norm,Inv" transform="translate(70,210)">
             <text class="field-label" x="0" y="10">Modulation</text>
             <text class="field-label" x="0" y="22">L-R Phase</text>
             <g class="ctrl-switch" transform="translate(-14.0,34)">

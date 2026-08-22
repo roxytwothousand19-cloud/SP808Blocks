@@ -1,6 +1,7 @@
 package pkg808blocks.processing;
 
 import pkg808blocks.processing.SynthEnums.DelayMode;
+import pkg808blocks.processing.SynthEnums.TempoSyncValue;
 import pkg808blocks.interfaces.SignalProcessor;
 
 /**
@@ -36,18 +37,20 @@ public class DelayBlock implements SignalProcessor {
     private boolean altToggle = false;
 
     private DelayMode mode = DelayMode.MONO;
-    private int timeMs = 100;      // 1..2400 (MONO), 1..1200 (ALT)
+    private int timeMs = 100;      // 1..2400 (MONO), 1..1200 (ALT) - alleen relevant als tempoSync == OFF
     private int feedback = 0;      // 0..100 %
-    private boolean tempoSync = false;
+    private TempoSyncValue tempoSync = TempoSyncValue.OFF;
+    private double bpm = 120.0;    // songtempo waarop gesynchroniseerd wordt zolang tempoSync niet OFF is
     private int fxLevel = 50;      // 0..100 %  (nat signaal)
     private int dryLevel = 100;    // 0..100 %  (droog signaal)
 
     @Override
     public float process(float input) {
         float delayed;
+        float effectiveTimeMs = computeEffectiveTimeMs();
 
         if (mode == DelayMode.MONO) {
-            float delaySamples = msToSamples(clamp(timeMs, 1, MAX_MONO_MS), SAMPLE_RATE);
+            float delaySamples = msToSamples(clamp(effectiveTimeMs, 1f, MAX_MONO_MS), SAMPLE_RATE);
             delayed = readInterpolated(bufferMono, writeIndexMono, delaySamples);
 
             bufferMono[writeIndexMono] = input + (feedback / 100f) * delayed;
@@ -55,7 +58,7 @@ public class DelayBlock implements SignalProcessor {
 
         } else { // ALT
             float effectiveRate = SAMPLE_RATE / 2f;
-            float delaySamples = msToSamples(clamp(timeMs, 1, MAX_ALT_MS), effectiveRate);
+            float delaySamples = msToSamples(clamp(effectiveTimeMs, 1f, MAX_ALT_MS), effectiveRate);
 
             if (altToggle) {
                 delayed = readInterpolated(bufferAlt2, writeIndexAlt2, delaySamples);
@@ -81,6 +84,21 @@ public class DelayBlock implements SignalProcessor {
     }
 
     /**
+     * Levert de daadwerkelijk te gebruiken delaytijd in ms: de handmatig
+     * ingestelde Time-waarde zolang Tempo Sync uitstaat, anders de tijd die
+     * hoort bij de gekozen nootwaarde op het huidige songtempo (manual:
+     * "This setting is not effective during Tempo Sync").
+     */
+    private float computeEffectiveTimeMs() {
+        if (tempoSync.isOff()) {
+            return timeMs;
+        }
+        double beatsPerSecond = bpm / 60.0;
+        double seconds = tempoSync.getBeats() / beatsPerSecond;
+        return (float) (seconds * 1000.0);
+    }
+
+    /**
      * Leest de buffer terug op een fractionele positie (writeIndex - delaySamples)
      * en interpoleert lineair tussen de twee omliggende sample-posities.
      */
@@ -100,6 +118,10 @@ public class DelayBlock implements SignalProcessor {
     }
 
     private static int clamp(int value, int min, int max) {
+        return Math.max(min, Math.min(max, value));
+    }
+
+    private static float clamp(float value, float min, float max) {
         return Math.max(min, Math.min(max, value));
     }
 
@@ -131,12 +153,20 @@ public class DelayBlock implements SignalProcessor {
         this.feedback = clamp(feedback, 0, 100);
     }
 
-    public boolean isTempoSync() {
+    public TempoSyncValue getTempoSync() {
         return tempoSync;
     }
 
-    public void setTempoSync(boolean tempoSync) {
-        this.tempoSync = tempoSync;
+    public void setTempoSync(TempoSyncValue tempoSync) {
+        this.tempoSync = (tempoSync != null) ? tempoSync : TempoSyncValue.OFF;
+    }
+
+    public double getBpm() {
+        return bpm;
+    }
+
+    public void setBpm(double bpm) {
+        this.bpm = bpm;
     }
 
     public int getFxLevel() {

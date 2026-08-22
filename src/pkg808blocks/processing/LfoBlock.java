@@ -3,23 +3,22 @@ package pkg808blocks.processing;
 import java.util.Random;
 import pkg808blocks.interfaces.SignalGenerator;
 import static pkg808blocks.processing.SynthEnums.LfoWaveform;
+import static pkg808blocks.processing.SynthEnums.TempoSyncValue;
 
 public class LfoBlock implements SignalGenerator {
 
     private int fadeTime = 0;       // Delay: 0..100 (tijd tot volledige swell-diepte)
     private int rate = 50;          // 0..100
     private LfoWaveform waveform = LfoWaveform.TRI;
-    private boolean tempoSync = false;
+    private TempoSyncValue tempoSync = TempoSyncValue.OFF;
 
     // Depth-parameters (0..100), zoals OSC1/OSC2, VCF, VCA in de manual.
     // Hier houden we één generieke depth aan; de aanroepende code kan deze
     // waarde per bestemming (OSC/VCF/VCA) verder schalen.
     private int depth = 100;
 
-    // Sync-instellingen: als tempoSync actief is, bepaalt het songtempo de rate,
-    // uitgedrukt in het aantal kwartnoten (beats) per LFO-cyclus.
+    // Songtempo waarop gesynchroniseerd wordt zolang tempoSync niet OFF is.
     private double bpm = 120.0;
-    private double syncBeats = 1.0; // 1.0 = kwartnoot per cyclus
 
     // Interne runtime-state
     private double sampleRate = 44100.0;
@@ -33,15 +32,15 @@ public class LfoBlock implements SignalGenerator {
 
     // Berekent de werkelijke frequentie in Hz op basis van de rate (0.1 Hz tot 20 Hz)
     public double getRateInHz() {
-        if (tempoSync) return -1.0; // In sync-modus bepaalt het tempo de snelheid
+        if (!tempoSync.isOff()) return -1.0; // In sync-modus bepaalt het tempo de snelheid
         return 0.1 + (rate / 100.0) * (20.0 - 0.1);
     }
 
     // Berekent de frequentie in Hz wanneer Tempo Sync actief is,
-    // op basis van bpm en het aantal beats per LFO-cyclus.
+    // op basis van bpm en de gekozen nootwaarde (in kwartnoot-beats).
     private double getSyncedRateInHz() {
         double beatsPerSecond = bpm / 60.0;
-        return beatsPerSecond / syncBeats;
+        return beatsPerSecond / tempoSync.getBeats();
     }
 
     /**
@@ -58,10 +57,7 @@ public class LfoBlock implements SignalGenerator {
 
     @Override
     public float generate() {
-        double freqHz = tempoSync ? getSyncedRateInHz() : getRateInHz();
-        if (freqHz < 0) {
-            freqHz = getSyncedRateInHz();
-        }
+        double freqHz = tempoSync.isOff() ? getRateInHz() : getSyncedRateInHz();
 
         // Golfvorm berekenen op basis van huidige fase (0..1)
         double raw = computeWaveformValue(phase);
@@ -148,12 +144,12 @@ public class LfoBlock implements SignalGenerator {
         this.waveform = waveform;
     }
 
-    public boolean isTempoSync() {
+    public TempoSyncValue getTempoSync() {
         return tempoSync;
     }
 
-    public void setTempoSync(boolean tempoSync) {
-        this.tempoSync = tempoSync;
+    public void setTempoSync(TempoSyncValue tempoSync) {
+        this.tempoSync = (tempoSync != null) ? tempoSync : TempoSyncValue.OFF;
     }
 
     public int getDepth() {
@@ -170,14 +166,6 @@ public class LfoBlock implements SignalGenerator {
 
     public void setBpm(double bpm) {
         this.bpm = bpm;
-    }
-
-    public double getSyncBeats() {
-        return syncBeats;
-    }
-
-    public void setSyncBeats(double syncBeats) {
-        this.syncBeats = syncBeats;
     }
 
     public double getSampleRate() {
