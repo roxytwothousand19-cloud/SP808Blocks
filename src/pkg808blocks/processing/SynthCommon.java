@@ -41,14 +41,14 @@ public class SynthCommon {
     public void setTriggerIn(boolean triggerIn) {
         // 1. Stijgende flank: Note On (OFF -> ON)
         if (triggerIn && !this.triggerIn) {
-            if (this.lfo != null) this.lfo.trigger();  // Restart LFO / Fade Time
-            if (this.vcf != null) this.vcf.noteOn();   // Start Filter ADSR Envelope
-            if (this.vca != null) this.vca.noteOn();   // Start Volume ADSR Envelope
+            if (this.lfo != null) this.lfo.trigger();                                 // Restart LFO / Fade Time
+            if (this.vcf != null) this.vcf.triggerOn(this.velocity, this.noteNumber); // Start Filter ADSR Envelope
+            if (this.vca != null) this.vca.triggerOn(this.velocity);                  // Start Volume ADSR Envelope
         }
         // 2. Dalende flank: Note Off (ON -> OFF)
         else if (!triggerIn && this.triggerIn) {
-            if (this.vcf != null) this.vcf.noteOff();  // Filter Envelope to Release
-            if (this.vca != null) this.vca.noteOff();  // Volume Envelope to Release
+            if (this.vcf != null) this.vcf.triggerOff();  // Filter Envelope to Release
+            if (this.vca != null) this.vca.triggerOff();  // Volume Envelope to Release
         }
 
         this.triggerIn = triggerIn;

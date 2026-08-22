@@ -11,4 +11,40 @@ public class SynthPatch {
     private final ChorusFlangerBlock chorusFlanger = new ChorusFlangerBlock();
 
     // Getters voor de individuele blokken...
+
+    public String getPatchName() {
+        return patchName;
+    }
+
+    public void setPatchName(String patchName) {
+        this.patchName = patchName;
+    }
+
+    public SynthCommon getCommon() {
+        return common;
+    }
+
+    public LfoBlock getLfo() {
+        return lfo;
+    }
+
+    public VcoBlock getVco() {
+        return vco;
+    }
+
+    public VcfBlock getVcf() {
+        return vcf;
+    }
+
+    public VcaBlock getVca() {
+        return vca;
+    }
+
+    public DelayBlock getDelay() {
+        return delay;
+    }
+
+    public ChorusFlangerBlock getChorusFlanger() {
+        return chorusFlanger;
+    }
 }

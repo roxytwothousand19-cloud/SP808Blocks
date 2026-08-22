@@ -11,7 +11,7 @@ public class SynthMain extends Application {
 
     private WebView webView;
     private WebEngine webEngine;
-    //private SynthDomController domController; // Referentie naar de losse logica-controller
+    private SynthDomController domController; // Referentie naar de losse logica-controller
 
     @Override
     public void start(Stage stage) {
@@ -19,10 +19,13 @@ public class SynthMain extends Application {
         this.webView = new WebView();
         this.webEngine = webView.getEngine();
 
-        // 2. Koppel de losse DOM Controller
-        //this.domController = new SynthDomController(this.webEngine);
+        // 2. Koppel de losse DOM Controller. Deze bouwt de synth-blocks op en
+        // registreert zelf een LoadWorker-listener die de bridge zet zodra
+        // index.xhtml succesvol geladen is — dus vóór webEngine.load(...)
+        // aanmaken, zodat die listener niets kan missen.
+        this.domController = new SynthDomController(this.webEngine);
 
-        // 3. Laad het XHTML-bestand veilig in via de ClassLoader 
+        // 3. Laad het XHTML-bestand veilig in via de ClassLoader
         try {
             URL url = getClass().getResource("index.xhtml");
             if (url != null) {
