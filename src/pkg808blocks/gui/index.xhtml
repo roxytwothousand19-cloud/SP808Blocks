@@ -79,41 +79,30 @@
             </div>
         </div>
         
-        <!-- Pianorol 2 Octaven (25% hoogte) -->
-        <div id="piano-roll">
-            <div class="section-title">Piano Roll (C1 - B2)</div>
-            <div class="keys-container">
-                <!-- Octaaf 1: 7 Witte toetsen -->
-                <div class="white-key"></div>
-                <div class="white-key"></div>
-                <div class="white-key"></div>
-                <div class="white-key"></div>
-                <div class="white-key"></div>
-                <div class="white-key"></div>
-                <div class="white-key"></div>
-                
-                <!-- Octaaf 2: 7 Witte toetsen -->
-                <div class="white-key"></div>
-                <div class="white-key"></div>
-                <div class="white-key"></div>
-                <div class="white-key"></div>
-                <div class="white-key"></div>
-                <div class="white-key"></div>
-                <div class="white-key"></div>
+        <!-- Performance-placeholder (25% hoogte): Piano óf Step Sequencer,
+             onafhankelijke radiogroep t.o.v. de synth-blokken hierboven,
+             zelfde puur-CSS-schakelpatroon. -->
+        <div id="performance-placeholder">
 
-                <!-- Octaaf 1: 5 Zwarte toetsen -->
-                <div class="black-key bk1"></div>
-                <div class="black-key bk2"></div>
-                <div class="black-key bk3"></div>
-                <div class="black-key bk4"></div>
-                <div class="black-key bk5"></div>
+            <input type="radio" name="performance-select" id="select-piano" class="module-radio" checked="checked" />
+            <input type="radio" name="performance-select" id="select-steps" class="module-radio" />
 
-                <!-- Octaaf 2: 5 Zwarte toetsen -->
-                <div class="black-key bk6"></div>
-                <div class="black-key bk7"></div>
-                <div class="black-key bk8"></div>
-                <div class="black-key bk9"></div>
-                <div class="black-key bk10"></div>
+            <div id="performance-aspect">
+                <div class="module-panel" id="panel-piano">
+                    <object class="module-svg" type="image/svg+xml" data="svg/piano.svg">
+                        Je browser ondersteunt geen SVG.
+                    </object>
+                </div>
+                <div class="module-panel" id="panel-steps">
+                    <object class="module-svg" type="image/svg+xml" data="svg/stepsequencer.svg">
+                        Je browser ondersteunt geen SVG.
+                    </object>
+                </div>
+            </div>
+
+            <div id="performance-selector-bar">
+                <label class="module-btn" for="select-piano">PIANO</label>
+                <label class="module-btn" for="select-steps">STEP SEQ</label>
             </div>
         </div>
         

@@ -112,13 +112,42 @@ body {
     color: #1a1a1a;
 }
 
-#piano-roll {
+/* Performance-placeholder: Piano óf Step Sequencer, zelfde schakelpatroon
+   als de synth-blokken hierboven maar met een eigen, onafhankelijke
+   radiogroep (name="performance-select"). */
+#performance-placeholder {
     height: 25vh;
     background-color: #111;
     padding: 10px;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
+}
+
+#performance-aspect {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+}
+
+#select-piano:checked ~ #performance-aspect #panel-piano,
+#select-steps:checked ~ #performance-aspect #panel-steps {
+    display: block;
+}
+
+#performance-selector-bar {
+    flex: 0 0 auto;
+    display: flex;
+    gap: 6px;
+    padding-top: 8px;
+    justify-content: center;
+}
+
+#select-piano:checked ~ #performance-selector-bar label[for="select-piano"],
+#select-steps:checked ~ #performance-selector-bar label[for="select-steps"] {
+    background-color: #00ffcc;
+    color: #1a1a1a;
 }
 
 #oscilloscope-area {
@@ -156,51 +185,6 @@ body {
     font-style: italic;
     font-size: 14px;
 }
-
-.keys-container {
-    display: flex;
-    flex-grow: 1;
-    position: relative;
-    background: #000;
-    border: 1px solid #333;
-}
-
-.white-key {
-    flex: 1;
-    background: #fff;
-    border-right: 1px solid #ccc;
-    cursor: pointer;
-    position: relative;
-    z-index: 1;
-}
-
-.white-key:active {
-    background: #ddd;
-}
-
-.black-key {
-    width: 2.8%;
-    height: 60%;
-    background: #000;
-    position: absolute;
-    z-index: 2;
-    cursor: pointer;
-}
-
-.black-key:active {
-    background: #444;
-}
-
-.bk1 { left: 5.2%; }
-.bk2 { left: 12.3%; }
-.bk3 { left: 26.6%; }
-.bk4 { left: 33.7%; }
-.bk5 { left: 40.8%; }
-.bk6 { left: 55.2%; }
-.bk7 { left: 62.3%; }
-.bk8 { left: 76.6%; }
-.bk9 { left: 83.7%; }
-.bk10 { left: 90.8%; }
 
 .svg-container {
     flex-grow: 1;
