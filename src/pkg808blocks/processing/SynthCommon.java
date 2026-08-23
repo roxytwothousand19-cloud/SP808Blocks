@@ -2,20 +2,20 @@ package pkg808blocks.processing;
 
 public class SynthCommon {
 
-    private boolean triggerIn = false;
-    private int velocity = 64;       // 0..127
-    private int noteNumber = 60;     // C-1 (0) .. G9 (127)
-    private boolean portamento = false;
-    private int portamentoTime = 0;  // 0..100
-    private int bendRange = 2;       // 0..12 halfnoten
+    private volatile boolean triggerIn = false;
+    private volatile int velocity = 64;       // 0..127
+    private volatile int noteNumber = 60;     // C-1 (0) .. G9 (127)
+    private volatile boolean portamento = false;
+    private volatile int portamentoTime = 0;  // 0..100
+    private volatile int bendRange = 2;       // 0..12 halfnoten
 
     // Modulation Control: offset -100..100 dat wordt op- of afgeteld van de
     // reeds ingestelde parameterwaarden bij ontvangst van een MIDI Control
     // Change (modulation) bericht.
-    private int osc1Mod = 0; // OSC1 (Vibrato)
-    private int osc2Mod = 0; // OSC2 (Vibrato)
-    private int vcfMod = 0;  // VCF (Wah, Growl)
-    private int vcaMod = 0;  // VCA (Tremolo)
+    private volatile int osc1Mod = 0; // OSC1 (Vibrato)
+    private volatile int osc2Mod = 0; // OSC2 (Vibrato)
+    private volatile int vcfMod = 0;  // VCF (Wah, Growl)
+    private volatile int vcaMod = 0;  // VCA (Tremolo)
 
     // Gekoppelde blocks binnen dezelfde synth-voice, aangestuurd door Trigger In.
     private LfoBlock lfo;

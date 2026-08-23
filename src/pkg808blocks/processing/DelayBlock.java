@@ -36,13 +36,13 @@ public class DelayBlock implements SignalProcessor {
     private int writeIndexAlt2 = 0;
     private boolean altToggle = false;
 
-    private DelayMode mode = DelayMode.MONO;
-    private int timeMs = 100;      // 1..2400 (MONO), 1..1200 (ALT) - alleen relevant als tempoSync == OFF
-    private int feedback = 0;      // 0..100 %
-    private TempoSyncValue tempoSync = TempoSyncValue.OFF;
-    private double bpm = 120.0;    // songtempo waarop gesynchroniseerd wordt zolang tempoSync niet OFF is
-    private int fxLevel = 50;      // 0..100 %  (nat signaal)
-    private int dryLevel = 100;    // 0..100 %  (droog signaal)
+    private volatile DelayMode mode = DelayMode.MONO;
+    private volatile int timeMs = 100;      // 1..2400 (MONO), 1..1200 (ALT) - alleen relevant als tempoSync == OFF
+    private volatile int feedback = 0;      // 0..100 %
+    private volatile TempoSyncValue tempoSync = TempoSyncValue.OFF;
+    private volatile double bpm = 120.0;    // songtempo waarop gesynchroniseerd wordt zolang tempoSync niet OFF is
+    private volatile int fxLevel = 50;      // 0..100 %  (nat signaal)
+    private volatile int dryLevel = 100;    // 0..100 %  (droog signaal)
 
     @Override
     public float process(float input) {

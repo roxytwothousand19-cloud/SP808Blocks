@@ -5,146 +5,140 @@ public final class SynthEnums {
     private SynthEnums() {}
 
     /**
-     * Geïmplementeerd door elke enum die via de SVG-bridge als String
-     * (het "label" zoals getoond op het LCD-scherm en gebruikt in een
-     * SVG-control's data-values-lijst) gezet moet kunnen worden. De
-     * JS/Java-bridge van JavaFX kan geen eigen enum-types automatisch
-     * omzetten, dus elke blok-setter voor zo'n enum krijgt een
-     * String-overload die {@link #fromLabel(Class, String)} gebruikt.
+     * Enums die via de SVG-bridge met een leesbare tekstwaarde ("label")
+     * worden ingesteld, omdat JS geen Java-enums kan aanleveren. Het label
+     * komt exact overeen met de tekst in de bijbehorende SVG's data-values
+     * attribuut (zie vco.svg, vcf.svg, delay.svg, lfo.svg, chofln.svg).
      */
     public interface Labeled {
         String getLabel();
     }
 
-    /** Zoekt de enum-waarde van {@code type} waarvan getLabel() overeenkomt met {@code label} (hoofdletterongevoelig). */
-    public static <E extends Enum<E> & Labeled> E fromLabel(Class<E> type, String label) {
-        if (label != null) {
-            for (E e : type.getEnumConstants()) {
-                if (e.getLabel().equalsIgnoreCase(label)) {
-                    return e;
-                }
-            }
-        }
-        throw new IllegalArgumentException("Onbekende waarde '" + label + "' voor " + type.getSimpleName());
-    }
-
     public enum LfoWaveform implements Labeled {
         TRI("Tri"), SQR("Sqr"), SAW("Saw"), SH("S&H");
-
         private final String label;
         LfoWaveform(String label) { this.label = label; }
         @Override public String getLabel() { return label; }
+        @Override public String toString() { return label; }
     }
 
     public enum OscWaveform implements Labeled {
         TRI("Tri"), PLS("Pls"), SAW("Saw");
-
         private final String label;
         OscWaveform(String label) { this.label = label; }
         @Override public String getLabel() { return label; }
+        @Override public String toString() { return label; }
     }
 
     public enum RingModSource implements Labeled {
         OSC1("OSC1"), OSC2("OSC2"), NOISE("Noise"), EXIN("ExtIn");
-
         private final String label;
         RingModSource(String label) { this.label = label; }
         @Override public String getLabel() { return label; }
+        @Override public String toString() { return label; }
     }
 
     public enum FilterType implements Labeled {
         LPF("LPF"), BPF("BPF"), HPF("HPF"), NOTCH("NOTCH");
-
         private final String label;
         FilterType(String label) { this.label = label; }
         @Override public String getLabel() { return label; }
+        @Override public String toString() { return label; }
     }
 
     public enum FilterSlope implements Labeled {
         SLOPE_12DB("-12dB"), SLOPE_24DB("-24dB");
-
         private final String label;
         FilterSlope(String label) { this.label = label; }
         @Override public String getLabel() { return label; }
+        @Override public String toString() { return label; }
     }
 
     public enum DelayMode implements Labeled {
         MONO("Mono"), ALT("Alt");
-
         private final String label;
         DelayMode(String label) { this.label = label; }
         @Override public String getLabel() { return label; }
+        @Override public String toString() { return label; }
     }
 
     public enum CfMode implements Labeled {
         CHORS("Chorus"), FLANG("Flanger");
-
         private final String label;
         CfMode(String label) { this.label = label; }
         @Override public String getLabel() { return label; }
+        @Override public String toString() { return label; }
     }
 
     public enum ModPhase implements Labeled {
         NORM("Norm"), INV("Inv");
-
         private final String label;
         ModPhase(String label) { this.label = label; }
         @Override public String getLabel() { return label; }
+        @Override public String toString() { return label; }
     }
 
     /**
-     * Tempo Sync-nootwaarde, gedeeld door LfoBlock, DelayBlock en
-     * ChorusFlangerBlock. OFF laat het bijbehorende block zijn eigen
-     * Rate/Time-knop gebruiken; elke andere waarde levert het aantal
-     * kwartnoot-"beats" (t.o.v. bpm) waarop het block moet synchroniseren
-     * (triolen = 2/3 van de rechte waarde, gepunt = 1.5x de rechte waarde).
-     *
-     * Let op: dit is een placeholder-reeks, samengesteld op basis van hoe dit
-     * type Tempo Sync-menu op Roland-apparatuur doorgaans is opgebouwd. Nog
-     * niet geverifieerd tegen het echte apparaat — waarden en volgorde kunnen
-     * nog wijzigen. Delay gebruikt bewust niet BAR_4 (de manual noemt voor
-     * Delay een maximum van 2 maten, tegenover 4 maten voor LFO/Chorus-Flanger).
+     * Tempo-sync nootwaarden voor Delay/LFO/Chorus-Flanger (de "Tempo Sync"-
+     * dropdowns in delay.svg / lfo.svg / chofln.svg). getBeats() geeft de
+     * duur van de gekozen nootwaarde in kwartnoot-beats: 1/4 = 1.0, 1/2 =
+     * 2.0, een triplet is 2/3 van de rechte waarde, een dotted noot is 1.5x.
      */
     public enum TempoSyncValue implements Labeled {
-        OFF(0.0, "Off"),
-        N1_32(0.125, "1/32"),
-        N1_16T(1.0 / 6.0, "1/16T"),
-        N1_16(0.25, "1/16"),
-        N1_8T(1.0 / 3.0, "1/8T"),
-        N1_16D(0.375, "1/16."),
-        N1_8(0.5, "1/8"),
-        N1_4T(2.0 / 3.0, "1/4T"),
-        N1_8D(0.75, "1/8."),
-        N1_4(1.0, "1/4"),
-        N1_2T(4.0 / 3.0, "1/2T"),
-        N1_4D(1.5, "1/4."),
-        N1_2(2.0, "1/2"),
-        N1_2D(3.0, "1/2."),
-        BAR_1(4.0, "1/1"),
-        BAR_2(8.0, "2/1"),
-        BAR_4(16.0, "4/1");
+        OFF("Off", 1.0),
+        N1_32("1/32", 0.125),
+        N1_16T("1/16T", 0.16666667),
+        N1_16("1/16", 0.25),
+        N1_8T("1/8T", 0.33333334),
+        N1_16D("1/16.", 0.375),
+        N1_8("1/8", 0.5),
+        N1_4T("1/4T", 0.66666667),
+        N1_8D("1/8.", 0.75),
+        N1_4("1/4", 1.0),
+        N1_2T("1/2T", 1.33333334),
+        N1_4D("1/4.", 1.5),
+        N1_2("1/2", 2.0),
+        N1_2D("1/2.", 3.0),
+        N1_1("1/1", 4.0),
+        N2_1("2/1", 8.0),
+        N4_1("4/1", 16.0);
 
-        private final double beats;
         private final String label;
+        private final double beats;
 
-        TempoSyncValue(double beats, String label) {
-            this.beats = beats;
+        TempoSyncValue(String label, double beats) {
             this.label = label;
+            this.beats = beats;
         }
 
-        /** Duur van één sync-cyclus in kwartnoot-"beats". */
+        /** True als Tempo Sync uitstaat (de handmatige Rate/Time-knop geldt dan). */
+        public boolean isOff() {
+            return this == OFF;
+        }
+
+        /** Duur van deze nootwaarde in kwartnoot-beats. Niet zinvol als isOff(). */
         public double getBeats() {
             return beats;
         }
 
-        /** Weergavetekst zoals getoond op het LCD-scherm, bv. "1/8.". */
-        @Override
-        public String getLabel() {
-            return label;
-        }
+        @Override public String getLabel() { return label; }
+        @Override public String toString() { return label; }
+    }
 
-        public boolean isOff() {
-            return this == OFF;
+    /**
+     * Zoekt de enum-constante van {@code enumClass} waarvan het label
+     * (case-insensitief) overeenkomt met {@code label}. Gebruikt door de
+     * String-overloads die elk blok aanbiedt t.b.v. de SVG-bridge.
+     */
+    public static <E extends Enum<E> & Labeled> E fromLabel(Class<E> enumClass, String label) {
+        if (label != null) {
+            for (E constant : enumClass.getEnumConstants()) {
+                if (constant.getLabel().equalsIgnoreCase(label)) {
+                    return constant;
+                }
+            }
         }
+        throw new IllegalArgumentException(
+                "Onbekende " + enumClass.getSimpleName() + "-waarde: " + label);
     }
 }

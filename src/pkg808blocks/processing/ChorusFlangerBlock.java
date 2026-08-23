@@ -43,14 +43,14 @@ public class ChorusFlangerBlock implements SignalProcessor {
     private int writeIndexR = 0;
     private float lfoPhase = 0f; // radialen, 0..2*PI
 
-    private CfMode mode = CfMode.CHORS;
-    private ModPhase phase = ModPhase.NORM;
-    private int rate = 50;        // 0..100
-    private int depth = 50;       // 0..100
-    private int manual = 50;      // 0..100 (alleen Flanger)
-    private int resonance = 0;    // 0..100 (alleen Flanger)
-    private TempoSyncValue tempoSync = TempoSyncValue.OFF;
-    private double bpm = 120.0;   // songtempo waarop gesynchroniseerd wordt zolang tempoSync niet OFF is
+    private volatile CfMode mode = CfMode.CHORS;
+    private volatile ModPhase phase = ModPhase.NORM;
+    private volatile int rate = 50;        // 0..100
+    private volatile int depth = 50;       // 0..100
+    private volatile int manual = 50;      // 0..100 (alleen Flanger)
+    private volatile int resonance = 0;    // 0..100 (alleen Flanger)
+    private volatile TempoSyncValue tempoSync = TempoSyncValue.OFF;
+    private volatile double bpm = 120.0;   // songtempo waarop gesynchroniseerd wordt zolang tempoSync niet OFF is
 
     @Override
     public float process(float input) {

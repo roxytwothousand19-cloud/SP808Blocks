@@ -25,19 +25,19 @@ public class VcaBlock implements SignalProcessor {
 
     // ---- Parameters zoals in de handleiding gedefinieerd ------------------
 
-    private int initialGain = 0;        // 0..100
-    private int envDepth = 100;         // 0..200
+    private volatile int initialGain = 0;        // 0..100
+    private volatile int envDepth = 100;         // 0..200
 
     // Volume Envelope (ADSR)
-    private int attack = 0;             // 0..100
-    private int decay = 0;              // 0..100
-    private int sustain = 100;          // 0..100
-    private int release = 0;            // 0..100
+    private volatile int attack = 0;             // 0..100
+    private volatile int decay = 0;              // 0..100
+    private volatile int sustain = 100;          // 0..100
+    private volatile int release = 0;            // 0..100
 
     // Modulatie
-    private int lfoDepth = 0;           // 0..100 (Tremolo)
-    private int extLevFollow = 0;       // 0..100
-    private int velocitySens = 0;       // 0..100
+    private volatile int lfoDepth = 0;           // 0..100 (Tremolo)
+    private volatile int extLevFollow = 0;       // 0..100
+    private volatile int velocitySens = 0;       // 0..100
 
     // ---- Interne staat (niet als parameter in de handleiding, maar nodig
     //      om het blok als SignalProcessor per-sample te laten werken) -----
@@ -49,18 +49,21 @@ public class VcaBlock implements SignalProcessor {
     private enum Stage { IDLE, ATTACK, DECAY, SUSTAIN, RELEASE }
 
     private final float sampleRate;
-    private Stage stage = Stage.IDLE;
-    private float envLevel = 0f;          // huidig niveau van de hullkromme, 0..1
-    private float releaseStartLevel = 0f; // envLevel op het moment van Trigger Off
+    // stage/envLevel/releaseStartLevel/velocity/externalLevel worden geschreven
+    // vanaf de FX-thread (triggerOn/triggerOff/setExternalLevel) en gelezen op
+    // elke sample vanaf de audio-thread (process()) -> volatile.
+    private volatile Stage stage = Stage.IDLE;
+    private volatile float envLevel = 0f;          // huidig niveau van de hullkromme, 0..1
+    private volatile float releaseStartLevel = 0f; // envLevel op het moment van Trigger Off
 
-    private int velocity = 100;           // 0..127, laatst ontvangen Note-On velocity
-    private float externalLevel = 0f;     // 0..1, laatst doorgegeven extern niveau
+    private volatile int velocity = 100;           // 0..127, laatst ontvangen Note-On velocity
+    private volatile float externalLevel = 0f;     // 0..1, laatst doorgegeven extern niveau
 
     // Eenvoudige interne LFO t.b.v. het tremolo-effect. In het echte
     // apparaat is dit een gedeeld LFO-blok; hier vereenvoudigd tot een
     // lokale oscillator zodat VcaBlock zelfstandig bruikbaar is.
-    private LfoWaveform lfoWaveform = LfoWaveform.TRI;
-    private float lfoRateHz = 5f;
+    private volatile LfoWaveform lfoWaveform = LfoWaveform.TRI;
+    private volatile float lfoRateHz = 5f;
     private float lfoPhase = 0f;          // 0..1
     private float sampleHoldValue = 0f;   // laatst "gesamplede" waarde voor SH
 

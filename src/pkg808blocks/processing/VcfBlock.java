@@ -21,28 +21,28 @@ import pkg808blocks.processing.SynthEnums.LfoWaveform;
 public class VcfBlock implements SignalProcessor {
 
     // ---- Input Mixer Levels (0..100) ---------------------------------------
-    private int osc1Level = 100;
-    private int osc2Level = 0;
-    private int noiseLevel = 0;
-    private int extInLevel = 0;
-    private int ringModLevel = 0;
+    private volatile int osc1Level = 100;
+    private volatile int osc2Level = 0;
+    private volatile int noiseLevel = 0;
+    private volatile int extInLevel = 0;
+    private volatile int ringModLevel = 0;
 
     // ---- Filter eigenschappen -----------------------------------------------
-    private FilterType filterType = FilterType.LPF;
-    private FilterSlope slope = FilterSlope.SLOPE_24DB;
-    private int cutoffFreq = 50;        // 0..100
-    private int resonance = 0;          // 0..100
+    private volatile FilterType filterType = FilterType.LPF;
+    private volatile FilterSlope slope = FilterSlope.SLOPE_24DB;
+    private volatile int cutoffFreq = 50;        // 0..100
+    private volatile int resonance = 0;          // 0..100
 
     // ---- Filter Envelope (ADSR) & Modulatie ---------------------------------
-    private int envDepth = 0;           // -100..+100 (negatief = geinverteerde envelope)
-    private int attack = 0;             // 0..100
-    private int decay = 0;              // 0..100
-    private int sustain = 100;          // 0..100
-    private int release = 0;            // 0..100
-    private int lfoDepth = 0;           // 0..100
-    private int extLevFollow = 0;       // -100..+100
-    private boolean cutoffKeyFollow = true;
-    private int velocitySens = 0;       // 0..100
+    private volatile int envDepth = 0;           // -100..+100 (negatief = geinverteerde envelope)
+    private volatile int attack = 0;             // 0..100
+    private volatile int decay = 0;              // 0..100
+    private volatile int sustain = 100;          // 0..100
+    private volatile int release = 0;            // 0..100
+    private volatile int lfoDepth = 0;           // 0..100
+    private volatile int extLevFollow = 0;       // -100..+100
+    private volatile boolean cutoffKeyFollow = true;
+    private volatile int velocitySens = 0;       // 0..100
 
     // ---- Interne (niet in de handleiding gespecificeerde) hulpstaat -------
 
@@ -59,13 +59,16 @@ public class VcfBlock implements SignalProcessor {
     private enum Stage { IDLE, ATTACK, DECAY, SUSTAIN, RELEASE }
 
     private final float sampleRate;
-    private Stage stage = Stage.IDLE;
-    private float envLevel = 0f;          // 0..1
-    private float releaseStartLevel = 0f;
+    // stage/envLevel/releaseStartLevel/velocity/noteNumber/externalLevel worden
+    // geschreven vanaf de FX-thread (triggerOn/triggerOff/setExternalLevel) en
+    // gelezen op elke sample vanaf de audio-thread (process()) -> volatile.
+    private volatile Stage stage = Stage.IDLE;
+    private volatile float envLevel = 0f;          // 0..1
+    private volatile float releaseStartLevel = 0f;
 
-    private int velocity = 100;           // 0..127
-    private int noteNumber = KEY_FOLLOW_REFERENCE_NOTE; // MIDI-notenummer, t.b.v. key follow
-    private float externalLevel = 0f;     // 0..1, gevoed via setExternalLevel()
+    private volatile int velocity = 100;           // 0..127
+    private volatile int noteNumber = KEY_FOLLOW_REFERENCE_NOTE; // MIDI-notenummer, t.b.v. key follow
+    private volatile float externalLevel = 0f;     // 0..1, gevoed via setExternalLevel()
 
     // Mixer-samples: de vier bronnen die NIET via de process()-parameter
     // binnenkomen (zie README, sectie "De mixer en de process()-parameter").
@@ -75,8 +78,8 @@ public class VcfBlock implements SignalProcessor {
     private float ringModSample = 0f;
 
     // Eenvoudige interne LFO (zie VcaBlock voor dezelfde aanpak).
-    private LfoWaveform lfoWaveform = LfoWaveform.TRI;
-    private float lfoRateHz = 5f;
+    private volatile LfoWaveform lfoWaveform = LfoWaveform.TRI;
+    private volatile float lfoRateHz = 5f;
     private float lfoPhase = 0f;
     private float sampleHoldValue = 0f;
 

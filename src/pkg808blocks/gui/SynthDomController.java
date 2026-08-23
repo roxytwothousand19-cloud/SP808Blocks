@@ -4,6 +4,7 @@ import javafx.concurrent.Worker;
 import javafx.scene.web.WebEngine;
 import netscape.javascript.JSObject;
 
+import pkg808blocks.processing.AudioEngine;
 import pkg808blocks.processing.SynthPatch;
 
 /**
@@ -30,6 +31,7 @@ public class SynthDomController {
     private final WebEngine webEngine;
     private final SynthPatch patch;
     private final SynthWebBridge bridge;
+    private final AudioEngine audioEngine;
 
     public SynthDomController(WebEngine webEngine) {
         this.webEngine = webEngine;
@@ -44,6 +46,11 @@ public class SynthDomController {
                 patch.getDelay(),
                 patch.getChorusFlanger()
         );
+
+        // Realtime audio-engine: draait continu op zijn eigen thread zodra de
+        // patch klaarstaat, los van of index.xhtml al geladen is.
+        this.audioEngine = new AudioEngine(this.patch);
+        this.audioEngine.startAudio();
 
         webEngine.getLoadWorker().stateProperty().addListener((obs, oldState, newState) -> {
             if (newState == Worker.State.SUCCEEDED) {
@@ -83,5 +90,9 @@ public class SynthDomController {
 
     public SynthPatch getPatch() {
         return patch;
+    }
+
+    public AudioEngine getAudioEngine() {
+        return audioEngine;
     }
 }

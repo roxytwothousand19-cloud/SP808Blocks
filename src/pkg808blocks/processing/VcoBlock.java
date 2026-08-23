@@ -9,27 +9,27 @@ import pkg808blocks.processing.SynthEnums.RingModSource;
 public class VcoBlock implements SignalGenerator {
 
     // OSC1
-    private boolean osc1KeyFollow = true;
-    private OscWaveform osc1Wave = OscWaveform.SAW;
-    private int osc1PulseWidth = 0;     // 0..100
-    private int osc1Pwm = 0;            // 0..100
-    private int osc1Coarse = 0;         // -24..+24
-    private int osc1Fine = 0;           // -100..+100 cents
-    private int osc1VibratoDepth = 0;   // 0..100
-    private int osc1CrossMod = 0;       // 0..100
+    private volatile boolean osc1KeyFollow = true;
+    private volatile OscWaveform osc1Wave = OscWaveform.SAW;
+    private volatile int osc1PulseWidth = 0;     // 0..100
+    private volatile int osc1Pwm = 0;            // 0..100
+    private volatile int osc1Coarse = 0;         // -24..+24
+    private volatile int osc1Fine = 0;           // -100..+100 cents
+    private volatile int osc1VibratoDepth = 0;   // 0..100
+    private volatile int osc1CrossMod = 0;       // 0..100
 
     // OSC2
-    private boolean osc2KeyFollow = true;
-    private OscWaveform osc2Wave = OscWaveform.SAW;
-    private int osc2PulseWidth = 0;     // 0..100
-    private int osc2Pwm = 0;            // 0..100
-    private int osc2Coarse = 0;         // -24..+24
-    private int osc2Fine = 0;           // -100..+100 cents
-    private int osc2VibratoDepth = 0;   // 0..100
+    private volatile boolean osc2KeyFollow = true;
+    private volatile OscWaveform osc2Wave = OscWaveform.SAW;
+    private volatile int osc2PulseWidth = 0;     // 0..100
+    private volatile int osc2Pwm = 0;            // 0..100
+    private volatile int osc2Coarse = 0;         // -24..+24
+    private volatile int osc2Fine = 0;           // -100..+100 cents
+    private volatile int osc2VibratoDepth = 0;   // 0..100
 
     // Ring Modulator
-    private RingModSource ringModSrc1 = RingModSource.OSC1;
-    private RingModSource ringModSrc2 = RingModSource.OSC2;
+    private volatile RingModSource ringModSrc1 = RingModSource.OSC1;
+    private volatile RingModSource ringModSrc2 = RingModSource.OSC2;
 
     // Referentiestemming: synthesizersounds zijn getuned op A4 = 440.0 Hz.
     // Voor A4 = 442 Hz zet je de Fine-referentie van OSC1/OSC2 niet op 0, maar op +8 (zie manual).
@@ -37,17 +37,17 @@ public class VcoBlock implements SignalGenerator {
     private static final int A4_NOTE_NUMBER = 69; // MIDI-standaard: A4 = noot 69
 
     // Note Number komt uit Synth Common; PitchKF bepaalt of OSC1/OSC2 hierop volgen.
-    private int noteNumber = 60;
+    private volatile int noteNumber = 60;
 
     // LFO wordt gebruikt voor Vibrato (OSC1/OSC2) en PWM (alleen OSC1),
     // zoals de manual beschrijft: "this set the depth which the LFO vibrates the pulse width".
     private LfoBlock lfo;
 
     // Externe input voor de ring modulator ("ExtIn")
-    private float externalInput = 0f;
+    private volatile float externalInput = 0f;
 
     // Interne runtime-state
-    private double sampleRate = 44100.0;
+    private volatile double sampleRate = 44100.0;
     private double osc1Phase = 0.0;
     private double osc2Phase = 0.0;
     private double noisePhase = 1.0; // dwingt direct een eerste sample-and-hold noise-waarde af

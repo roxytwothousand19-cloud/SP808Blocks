@@ -7,27 +7,29 @@ import static pkg808blocks.processing.SynthEnums.TempoSyncValue;
 
 public class LfoBlock implements SignalGenerator {
 
-    private int fadeTime = 0;       // Delay: 0..100 (tijd tot volledige swell-diepte)
-    private int rate = 50;          // 0..100
-    private LfoWaveform waveform = LfoWaveform.TRI;
-    private TempoSyncValue tempoSync = TempoSyncValue.OFF;
+    private volatile int fadeTime = 0;       // Delay: 0..100 (tijd tot volledige swell-diepte)
+    private volatile int rate = 50;          // 0..100
+    private volatile LfoWaveform waveform = LfoWaveform.TRI;
+    private volatile TempoSyncValue tempoSync = TempoSyncValue.OFF;
 
     // Depth-parameters (0..100), zoals OSC1/OSC2, VCF, VCA in de manual.
     // Hier houden we één generieke depth aan; de aanroepende code kan deze
     // waarde per bestemming (OSC/VCF/VCA) verder schalen.
-    private int depth = 100;
+    private volatile int depth = 100;
 
     // Songtempo waarop gesynchroniseerd wordt zolang tempoSync niet OFF is.
-    private double bpm = 120.0;
+    private volatile double bpm = 120.0;
 
-    // Interne runtime-state
-    private double sampleRate = 44100.0;
-    private double phase = 0.0;         // 0.0 .. 1.0
-    private long samplesSinceTrigger = 0;
-    private boolean triggered = false;
+    // Interne runtime-state. phase/previousPhase/samplesSinceTrigger/triggered/
+    // shHoldValue worden zowel door trigger() (FX-thread, via SynthCommon bij
+    // Trigger In) als door generate() (audio-thread) aangeraakt -> volatile.
+    private volatile double sampleRate = 44100.0;
+    private volatile double phase = 0.0;         // 0.0 .. 1.0
+    private volatile long samplesSinceTrigger = 0;
+    private volatile boolean triggered = false;
 
-    private double shHoldValue = 0.0;
-    private double previousPhase = 0.0;
+    private volatile double shHoldValue = 0.0;
+    private volatile double previousPhase = 0.0;
     private final Random random = new Random();
 
     // Berekent de werkelijke frequentie in Hz op basis van de rate (0.1 Hz tot 20 Hz)
