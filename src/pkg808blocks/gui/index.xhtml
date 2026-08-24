@@ -111,15 +111,16 @@
     <!-- RECHTER PANEL (1/3 breedte) -->
     <div id="right-panel">
         
-        <!-- SVG Oscilloscoop (50% hoogte) -->
+        <!-- SVG Oscilloscoop (50% hoogte): eigen SVG-module, zelfde
+             <object>-inbedding als de synth-blokken, met een eigen
+             bronkeuze-tabstrip en een requestAnimationFrame-lus die de
+             pad-data bij de bridge ophaalt (zie svg/oscilloscope.svg). -->
         <div id="oscilloscope-area">
             <div class="section-title">Oscilloscope Waveform</div>
             <div class="svg-container">
-                <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 400 200" class="svg-canvas">
-                    <line x1="0" y1="100" x2="400" y2="100" stroke="#113322" stroke-width="1" />
-                    <line x1="200" y1="0" x2="200" y2="200" stroke="#113322" stroke-width="1" />
-                    <path d="M 0 100 Q 50 20, 100 100 T 200 100 T 300 100 T 400 100" fill="none" stroke="#00ffcc" stroke-width="2" id="wave-path" />
-                </svg>
+                <object class="module-svg" type="image/svg+xml" data="svg/oscilloscope.svg">
+                    Je browser ondersteunt geen SVG.
+                </object>
             </div>
         </div>
         

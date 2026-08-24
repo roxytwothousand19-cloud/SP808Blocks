@@ -44,7 +44,8 @@ public class SynthDomController {
                 patch.getVca(),
                 patch.getLfo(),
                 patch.getDelay(),
-                patch.getChorusFlanger()
+                patch.getChorusFlanger(),
+                patch.getScope()
         );
 
         // Realtime audio-engine: draait continu op zijn eigen thread zodra de

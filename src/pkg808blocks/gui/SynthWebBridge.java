@@ -9,6 +9,7 @@ import pkg808blocks.processing.DelayBlock;
 import pkg808blocks.processing.LfoBlock;
 import pkg808blocks.processing.VcoBlock;
 import pkg808blocks.processing.ChorusFlangerBlock;
+import pkg808blocks.processing.ScopeBlock;
 
 
 /**
@@ -55,11 +56,13 @@ public class SynthWebBridge {
     private final VcaBlock vca;
     private final DelayBlock delay;
     private final ChorusFlangerBlock chofln;
+    private final ScopeBlock scope;
 
     public SynthWebBridge(WebEngine webEngine,
                            SynthCommon common,
                            VcoBlock vco, VcfBlock vcf, VcaBlock vca,
-                           LfoBlock lfo, DelayBlock delay, ChorusFlangerBlock chofln) {
+                           LfoBlock lfo, DelayBlock delay, ChorusFlangerBlock chofln,
+                           ScopeBlock scope) {
         this.webEngine = webEngine;
         this.common = common;
         this.vco = vco;
@@ -68,6 +71,7 @@ public class SynthWebBridge {
         this.lfo = lfo;
         this.delay = delay;
         this.chofln = chofln;
+        this.scope = scope;
     }
 
     // Getters — this is the entire "API" the page needs. JS reaches the
@@ -79,6 +83,7 @@ public class SynthWebBridge {
     public LfoBlock getLfo()       { return lfo; }
     public DelayBlock getDelay()   { return delay; }
     public ChorusFlangerBlock getChofln() { return chofln; }
+    public ScopeBlock getScope()   { return scope; }
 
     // =====================================================================
     // Java -> page push-back. Always funnels through the FX thread,

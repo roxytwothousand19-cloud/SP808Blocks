@@ -9,6 +9,7 @@ public class SynthPatch {
     private final VcaBlock vca = new VcaBlock();
     private final DelayBlock delay = new DelayBlock();
     private final ChorusFlangerBlock chorusFlanger = new ChorusFlangerBlock();
+    private final ScopeBlock scope = new ScopeBlock();
 
     // Getters voor de individuele blokken...
 
@@ -46,5 +47,9 @@ public class SynthPatch {
 
     public ChorusFlangerBlock getChorusFlanger() {
         return chorusFlanger;
+    }
+
+    public ScopeBlock getScope() {
+        return scope;
     }
 }

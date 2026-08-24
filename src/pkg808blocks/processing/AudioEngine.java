@@ -22,7 +22,7 @@ import javax.sound.sampled.SourceDataLine;
  */
 public class AudioEngine implements Runnable {
 
-    private static final float SAMPLE_RATE = 44100f;
+    private static final float SAMPLE_RATE = 32000f;
     private static final int BUFFER_SAMPLES = 256;
 
     private final SynthPatch activePatch;
@@ -48,7 +48,7 @@ public class AudioEngine implements Runnable {
             // je daarna speelt komt achteraan die wachtrij terecht. 2048
             // samples (~46 ms) geeft ruim voldoende marge tegen onderbrekingen
             // zonder veel latency toe te voegen.
-            int bufferSizeBytes = 1024; // 2048 samples * 2 bytes (16-bit)
+            int bufferSizeBytes = 2048; // 2048 samples * 2 bytes (16-bit)
             audioLine.open(format, bufferSizeBytes);
             audioLine.start();
         } catch (LineUnavailableException e) {
@@ -76,6 +76,8 @@ public class AudioEngine implements Runnable {
         VcaBlock vca = activePatch.getVca();
         DelayBlock delay = activePatch.getDelay();
         ChorusFlangerBlock chofln = activePatch.getChorusFlanger();
+        ScopeBlock scope = activePatch.getScope();
+        scope.setSampleRate(SAMPLE_RATE);
 
         while (isRunning) {
             for (int i = 0; i < buffer.length; i++) {
@@ -83,13 +85,20 @@ public class AudioEngine implements Runnable {
                 // via zijn eigen lfo-referentie (zie SynthDomController.
                 // buildPatch()); een aparte LFO-stap hier is dus niet nodig.
                 float vcoOut = vco.generate();
+                if (scope.getSource() == SynthEnums.ScopeSource.VCO) scope.captureSample(vcoOut);
 
                 vcf.setOsc1Sample(vcoOut);
                 float sample = vcf.process(0f); // 0f = geen ExtIn-signaal
+                if (scope.getSource() == SynthEnums.ScopeSource.VCF) scope.captureSample(sample);
 
                 sample = vca.process(sample);
+                if (scope.getSource() == SynthEnums.ScopeSource.VCA) scope.captureSample(sample);
+
                 sample = delay.process(sample);
+                if (scope.getSource() == SynthEnums.ScopeSource.DELAY) scope.captureSample(sample);
+
                 sample = chofln.process(sample);
+                if (scope.getSource() == SynthEnums.ScopeSource.CHOFLN) scope.captureSample(sample);
 
                 buffer[i] = sample;
             }

@@ -125,6 +125,15 @@ public final class SynthEnums {
         @Override public String toString() { return label; }
     }
 
+    /** Aftappunt voor de oscilloscoop: welk blok's uitgaande sample vastgelegd wordt. */
+    public enum ScopeSource implements Labeled {
+        VCO("VCO"), VCF("VCF"), VCA("VCA"), DELAY("DELAY"), CHOFLN("CHO/FLN");
+        private final String label;
+        ScopeSource(String label) { this.label = label; }
+        @Override public String getLabel() { return label; }
+        @Override public String toString() { return label; }
+    }
+
     /**
      * Zoekt de enum-constante van {@code enumClass} waarvan het label
      * (case-insensitief) overeenkomt met {@code label}. Gebruikt door de

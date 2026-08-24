@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+    <style><![CDATA[
+        .src-tab-rect { fill:#1a1a1a; stroke:#00ffcc; stroke-width:1; cursor:pointer; }
+        .src-tab-rect.active { fill:#00ffcc; }
+        .src-tab-txt  { fill:#00ffcc; font-size:9px; text-anchor:middle; pointer-events:none; letter-spacing:.3px; }
+        .src-tab-rect.active + .src-tab-txt { fill:#1a1a1a; }
+        .grid-line { stroke:#113322; stroke-width:1; }
+        .scope-path { fill:none; stroke:#00ffcc; stroke-width:1.5; }
+    ]]></style>
+
+    <rect x="0" y="0" width="400" height="200" fill="#050505"/>
+
+    <!-- Bronkeuze: welk blok in de keten wordt afgetapt (zie ScopeBlock/AudioEngine). -->
+    <g><rect class="src-tab-rect" x="0" y="0" width="80" height="16" onclick="var t=document.querySelectorAll('.src-tab-rect');for(var i=0;i&lt;t.length;i++){t[i].classList.remove('active')};this.classList.add('active');window.top.bridge.getScope().setSource('VCO')"/><text class="src-tab-txt" x="40" y="11">VCO</text></g>
+    <g><rect class="src-tab-rect" x="80" y="0" width="80" height="16" onclick="var t=document.querySelectorAll('.src-tab-rect');for(var i=0;i&lt;t.length;i++){t[i].classList.remove('active')};this.classList.add('active');window.top.bridge.getScope().setSource('VCF')"/><text class="src-tab-txt" x="120" y="11">VCF</text></g>
+    <g><rect class="src-tab-rect" x="160" y="0" width="80" height="16" onclick="var t=document.querySelectorAll('.src-tab-rect');for(var i=0;i&lt;t.length;i++){t[i].classList.remove('active')};this.classList.add('active');window.top.bridge.getScope().setSource('VCA')"/><text class="src-tab-txt" x="200" y="11">VCA</text></g>
+    <g><rect class="src-tab-rect" x="240" y="0" width="80" height="16" onclick="var t=document.querySelectorAll('.src-tab-rect');for(var i=0;i&lt;t.length;i++){t[i].classList.remove('active')};this.classList.add('active');window.top.bridge.getScope().setSource('DELAY')"/><text class="src-tab-txt" x="280" y="11">DELAY</text></g>
+    <g><rect class="src-tab-rect active" x="320" y="0" width="80" height="16" onclick="var t=document.querySelectorAll('.src-tab-rect');for(var i=0;i&lt;t.length;i++){t[i].classList.remove('active')};this.classList.add('active');window.top.bridge.getScope().setSource('CHO/FLN')"/><text class="src-tab-txt" x="360" y="11">CHO/FLN</text></g>
+
+    <!-- Rastervenster: middenlijnen als visuele referentie voor de golfvorm. -->
+    <line class="grid-line" x1="0" y1="108" x2="400" y2="108"/>
+    <line class="grid-line" x1="200" y1="16" x2="200" y2="200"/>
+
+    <path id="scope-path" class="scope-path" d=""/>
+
+    <script type="text/javascript"><![CDATA[
+        (function () {
+            'use strict';
+            function tekenScope() {
+                try {
+                    var bridge = window.top.bridge;
+                    if (bridge) {
+                        var path = document.getElementById('scope-path');
+                        var d = bridge.getScope().getPathData();
+                        if (path && d) {
+                            path.setAttribute('d', d);
+                        }
+                    }
+                } catch (e) {
+                    // bridge nog niet beschikbaar (bv. vlak na opstarten) -- probeer
+                    // gewoon volgend frame opnieuw, geen retry-boekhouding nodig.
+                }
+                requestAnimationFrame(tekenScope);
+            }
+            requestAnimationFrame(tekenScope);
+        })();
+    ]]></script>
+</svg>
