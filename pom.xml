@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Maven-module voor SP808Blocks — BEWUST beperkt tot de packages
+    `pkg808blocks.processing` en `pkg808blocks.interfaces`. Die twee hebben
+    geen JavaFX nodig, dus dit blijft een simpel, zelfstandig te bouwen
+    project (geen JavaFX-dependency, geen systeem-jars).
+
+    De `gui`-package en `Main.java` blijven bewust BUITEN dit pom.xml en
+    blijven op de oude manier handmatig gecompileerd (zoals je al deed),
+    omdat die wél JavaFX nodig hebben. Wil je die ooit ook meenemen, dan
+    kan dat later door de javafx-sdk-26.0.1/lib/*.jar's als
+    system-scoped dependencies toe te voegen — voor nu is dat bewust
+    buiten scope gehouden.
+
+    Gebruik:
+      mvn test      -> compileert processing+interfaces én draait alle
+                        unittests uit src/test/java
+      mvn compile   -> compileert alleen (zonder tests te draaien),
+                        output komt in target/classes
+    Na `mvn compile`/`mvn test` staat target/classes op precies dezelfde
+    plek als vroeger je handmatig gecompileerde .class-bestanden voor deze
+    twee packages — dus je bestaande javac-commando voor de gui-package
+    hoeft alleen target/classes aan zijn classpath toe te voegen in plaats
+    van de oude src/pkg808blocks/processing en src/pkg808blocks/interfaces
+    bronmappen (die bestaan niet meer, zie src/main/java/pkg808blocks/...).
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>nl.lostsouls</groupId>
+    <artifactId>sp808blocks</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <junit.version>5.11.0</junit.version>
+    </properties>
+
+    <dependencies>
+        <!-- JUnit 5 (Jupiter): alleen nodig om te testen, niet om te draaien
+             -> scope "test", komt dus niet in de uiteindelijke synth-app terecht. -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>
