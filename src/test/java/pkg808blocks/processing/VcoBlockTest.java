@@ -9,13 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Skelet voor de VcoBlock-tests — dit bestand is bewust NIET compleet. Zie
- * de opdracht in de chat: dit is degene die je zelf gaat schrijven. Wat
- * volgt is alles wat je nodig hebt om VcoBlock los te toetsen: de private
- * constantes/defaults die je anders zelf uit de broncode had moeten
- * overtikken, plus één volledig uitgewerkt voorbeeld zodat je het patroon
- * ziet (zelfde stijl als VcaBlockTest.java).
- *
+ * Skelet voor de VcoBlock-tests 
  * ------------------------------------------------------------------------
  * INVARIANTEN / DEFAULTS (overgenomen uit VcoBlock.java, met sectie-
  * verwijzingen naar src/doc/README_VcoBlock.md)
