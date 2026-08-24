@@ -32,4 +32,4 @@ The Roland SP-808 Virtual Analog Synth algorithm routes audio, modulation, and t
 
 * **Purple Dashed Lines (Trigger & Pitch Control):** The Synth Common block sends `Note Number` data (pitch) directly to the VCO while broadcasting `Trigger` gate signals to initiate the ADSR Envelopes inside both the VCF and VCA sections.
 
-![Roland SP-808 Synth Flow](src/pkg808blocks/gui/Flowchart808.svg)
+![Roland SP-808 Synth Flow](src/pkg808blocks/gui/svg/Flowchart808.svg)
