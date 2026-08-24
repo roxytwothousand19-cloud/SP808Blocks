@@ -426,26 +426,31 @@ public class VcfBlock implements SignalProcessor {
         return filterType;
     }
 
-    public void setFilterType(FilterType filterType) {
+    /**
+     * Let op: bewust GEEN overload met dezelfde naam als de String-versie
+     * hieronder — zie de toelichting in LfoBlock.setWaveformEnum(...).
+     */
+    public void setFilterTypeEnum(FilterType filterType) {
         this.filterType = filterType;
     }
 
     /** String-overload voor de SVG-bridge: JS kan geen FilterType-enum aanleveren. */
     public void setFilterType(String label) {
-        setFilterType(SynthEnums.fromLabel(FilterType.class, label));
+        setFilterTypeEnum(SynthEnums.fromLabel(FilterType.class, label));
     }
 
     public FilterSlope getFilterCurve() {
         return slope;
     }
 
-    public void setFilterCurve(FilterSlope slope) {
+    /** Zie de toelichting bij setFilterTypeEnum(...): geen gelijknamige overload. */
+    public void setFilterCurveEnum(FilterSlope slope) {
         this.slope = slope;
     }
 
     /** String-overload voor de SVG-bridge: JS kan geen FilterSlope-enum aanleveren. */
     public void setFilterCurve(String label) {
-        setFilterCurve(SynthEnums.fromLabel(FilterSlope.class, label));
+        setFilterCurveEnum(SynthEnums.fromLabel(FilterSlope.class, label));
     }
 
     public int getCutoff() {
@@ -540,8 +545,20 @@ public class VcfBlock implements SignalProcessor {
         return lfoWaveform;
     }
 
-    public void setLfoWaveform(LfoWaveform lfoWaveform) {
+    /**
+     * Let op: bewust GEEN overload met dezelfde naam als de String-versie
+     * hieronder — zie de toelichting bij setFilterTypeEnum(...). Dit veld
+     * had zelfs nog helemaal geen bridge-veilige String-setter, wat
+     * gegarandeerd tot een stille null-toewijzing leidde zodra de VCF-
+     * tremolo-knop werd aangeraakt vanuit de SVG.
+     */
+    public void setLfoWaveformEnum(LfoWaveform lfoWaveform) {
         this.lfoWaveform = lfoWaveform;
+    }
+
+    /** String-overload voor de SVG-bridge: JS kan geen LfoWaveform-enum aanleveren. */
+    public void setLfoWaveform(String label) {
+        setLfoWaveformEnum(SynthEnums.fromLabel(LfoWaveform.class, label));
     }
 
     public float getLfoRateHz() {

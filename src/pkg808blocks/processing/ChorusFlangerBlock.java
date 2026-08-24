@@ -159,26 +159,31 @@ public class ChorusFlangerBlock implements SignalProcessor {
         return mode;
     }
 
-    public void setMode(CfMode mode) {
+    /**
+     * Let op: bewust GEEN overload met dezelfde naam als de String-versie
+     * hieronder — zie de toelichting bij LfoBlock.setWaveformEnum(...).
+     */
+    public void setModeEnum(CfMode mode) {
         this.mode = mode;
     }
 
     /** String-overload voor de SVG-bridge: JS kan geen CfMode-enum aanleveren. */
     public void setMode(String label) {
-        setMode(SynthEnums.fromLabel(CfMode.class, label));
+        setModeEnum(SynthEnums.fromLabel(CfMode.class, label));
     }
 
     public ModPhase getPhase() {
         return phase;
     }
 
-    public void setPhase(ModPhase phase) {
+    /** Zie de toelichting bij setModeEnum(...): geen gelijknamige overload. */
+    public void setPhaseEnum(ModPhase phase) {
         this.phase = phase;
     }
 
     /** String-overload voor de SVG-bridge: JS kan geen ModPhase-enum aanleveren. */
     public void setPhase(String label) {
-        setPhase(SynthEnums.fromLabel(ModPhase.class, label));
+        setPhaseEnum(SynthEnums.fromLabel(ModPhase.class, label));
     }
 
     public int getRate() {
@@ -217,13 +222,14 @@ public class ChorusFlangerBlock implements SignalProcessor {
         return tempoSync;
     }
 
-    public void setTempoSync(TempoSyncValue tempoSync) {
+    /** Zie de toelichting bij setModeEnum(...): geen gelijknamige overload. */
+    public void setTempoSyncEnum(TempoSyncValue tempoSync) {
         this.tempoSync = (tempoSync != null) ? tempoSync : TempoSyncValue.OFF;
     }
 
     /** String-overload voor de SVG-bridge: JS kan geen TempoSyncValue-enum aanleveren. */
     public void setTempoSync(String label) {
-        setTempoSync(SynthEnums.fromLabel(TempoSyncValue.class, label));
+        setTempoSyncEnum(SynthEnums.fromLabel(TempoSyncValue.class, label));
     }
 
     public double getBpm() {

@@ -165,13 +165,17 @@ public class VcoBlock implements SignalGenerator {
         return osc1Wave;
     }
 
-    public void setOsc1Wave(OscWaveform osc1Wave) {
+    /**
+     * Let op: bewust GEEN overload met dezelfde naam als de String-versie
+     * hieronder — zie de toelichting bij LfoBlock.setWaveformEnum(...).
+     */
+    public void setOsc1WaveEnum(OscWaveform osc1Wave) {
         this.osc1Wave = osc1Wave;
     }
 
     /** String-overload voor de SVG-bridge: JS kan geen OscWaveform-enum aanleveren. */
     public void setOsc1Wave(String label) {
-        setOsc1Wave(SynthEnums.fromLabel(OscWaveform.class, label));
+        setOsc1WaveEnum(SynthEnums.fromLabel(OscWaveform.class, label));
     }
 
     public int getOsc1Width() {
@@ -234,13 +238,14 @@ public class VcoBlock implements SignalGenerator {
         return osc2Wave;
     }
 
-    public void setOsc2Wave(OscWaveform osc2Wave) {
+    /** Zie de toelichting bij setOsc1WaveEnum(...): geen gelijknamige overload. */
+    public void setOsc2WaveEnum(OscWaveform osc2Wave) {
         this.osc2Wave = osc2Wave;
     }
 
     /** String-overload voor de SVG-bridge: JS kan geen OscWaveform-enum aanleveren. */
     public void setOsc2Wave(String label) {
-        setOsc2Wave(SynthEnums.fromLabel(OscWaveform.class, label));
+        setOsc2WaveEnum(SynthEnums.fromLabel(OscWaveform.class, label));
     }
 
     public int getOsc2Width() {
@@ -287,26 +292,28 @@ public class VcoBlock implements SignalGenerator {
         return ringModSrc1;
     }
 
-    public void setRingModSrc1(RingModSource ringModSrc1) {
+    /** Zie de toelichting bij setOsc1WaveEnum(...): geen gelijknamige overload. */
+    public void setRingModSrc1Enum(RingModSource ringModSrc1) {
         this.ringModSrc1 = ringModSrc1;
     }
 
     /** String-overload voor de SVG-bridge: JS kan geen RingModSource-enum aanleveren. */
     public void setRingModSrc1(String label) {
-        setRingModSrc1(SynthEnums.fromLabel(RingModSource.class, label));
+        setRingModSrc1Enum(SynthEnums.fromLabel(RingModSource.class, label));
     }
 
     public RingModSource getRingModSrc2() {
         return ringModSrc2;
     }
 
-    public void setRingModSrc2(RingModSource ringModSrc2) {
+    /** Zie de toelichting bij setOsc1WaveEnum(...): geen gelijknamige overload. */
+    public void setRingModSrc2Enum(RingModSource ringModSrc2) {
         this.ringModSrc2 = ringModSrc2;
     }
 
     /** String-overload voor de SVG-bridge: JS kan geen RingModSource-enum aanleveren. */
     public void setRingModSrc2(String label) {
-        setRingModSrc2(SynthEnums.fromLabel(RingModSource.class, label));
+        setRingModSrc2Enum(SynthEnums.fromLabel(RingModSource.class, label));
     }
 
     public int getNoteNumber() {

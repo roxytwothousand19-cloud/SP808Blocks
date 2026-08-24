@@ -133,13 +133,17 @@ public class DelayBlock implements SignalProcessor {
         return mode;
     }
 
-    public void setMode(DelayMode mode) {
+    /**
+     * Let op: bewust GEEN overload met dezelfde naam als de String-versie
+     * hieronder — zie de toelichting bij LfoBlock.setWaveformEnum(...).
+     */
+    public void setModeEnum(DelayMode mode) {
         this.mode = mode;
     }
 
     /** String-overload voor de SVG-bridge: JS kan geen DelayMode-enum aanleveren. */
     public void setMode(String label) {
-        setMode(pkg808blocks.processing.SynthEnums.fromLabel(DelayMode.class, label));
+        setModeEnum(pkg808blocks.processing.SynthEnums.fromLabel(DelayMode.class, label));
     }
 
     public int getDelayTime() {
@@ -162,13 +166,14 @@ public class DelayBlock implements SignalProcessor {
         return tempoSync;
     }
 
-    public void setTempoSync(TempoSyncValue tempoSync) {
+    /** Zie de toelichting bij setModeEnum(...): geen gelijknamige overload. */
+    public void setTempoSyncEnum(TempoSyncValue tempoSync) {
         this.tempoSync = (tempoSync != null) ? tempoSync : TempoSyncValue.OFF;
     }
 
     /** String-overload voor de SVG-bridge: JS kan geen TempoSyncValue-enum aanleveren. */
     public void setTempoSync(String label) {
-        setTempoSync(pkg808blocks.processing.SynthEnums.fromLabel(TempoSyncValue.class, label));
+        setTempoSyncEnum(pkg808blocks.processing.SynthEnums.fromLabel(TempoSyncValue.class, label));
     }
 
     public double getBpm() {

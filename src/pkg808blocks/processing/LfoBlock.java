@@ -142,26 +142,35 @@ public class LfoBlock implements SignalGenerator {
         return waveform;
     }
 
-    public void setWaveform(LfoWaveform waveform) {
+    /**
+     * Let op: bewust GEEN overload met dezelfde naam als de String-versie
+     * hieronder. JavaFX's Java<->JS-brug kiest bij twee gelijknamige setters
+     * niet betrouwbaar de juiste overload — hij kan de enum-versie pakken en
+     * de JS-string zelf (case-sensitief, op constante-naam i.p.v. label)
+     * proberen te converteren, wat stilletjes op `null` uitkomt in plaats
+     * van een exception. Vandaar de aparte naam "...Enum".
+     */
+    public void setWaveformEnum(LfoWaveform waveform) {
         this.waveform = waveform;
     }
 
     /** String-overload voor de SVG-bridge: JS kan geen LfoWaveform-enum aanleveren. */
     public void setWaveform(String label) {
-        setWaveform(pkg808blocks.processing.SynthEnums.fromLabel(LfoWaveform.class, label));
+        setWaveformEnum(pkg808blocks.processing.SynthEnums.fromLabel(LfoWaveform.class, label));
     }
 
     public TempoSyncValue getTempoSync() {
         return tempoSync;
     }
 
-    public void setTempoSync(TempoSyncValue tempoSync) {
+    /** Zie de toelichting bij setWaveformEnum(...): geen gelijknamige overload. */
+    public void setTempoSyncEnum(TempoSyncValue tempoSync) {
         this.tempoSync = (tempoSync != null) ? tempoSync : TempoSyncValue.OFF;
     }
 
     /** String-overload voor de SVG-bridge: JS kan geen TempoSyncValue-enum aanleveren. */
     public void setTempoSync(String label) {
-        setTempoSync(pkg808blocks.processing.SynthEnums.fromLabel(TempoSyncValue.class, label));
+        setTempoSyncEnum(pkg808blocks.processing.SynthEnums.fromLabel(TempoSyncValue.class, label));
     }
 
     public int getDepth() {

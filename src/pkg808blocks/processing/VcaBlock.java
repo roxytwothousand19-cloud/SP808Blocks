@@ -324,8 +324,20 @@ public class VcaBlock implements SignalProcessor {
         return lfoWaveform;
     }
 
-    public void setLfoWaveform(LfoWaveform lfoWaveform) {
+    /**
+     * Let op: bewust GEEN overload met dezelfde naam als de String-versie
+     * hieronder — zie de toelichting in LfoBlock.setWaveformEnum(...). Dit
+     * veld had zelfs nog helemaal geen bridge-veilige String-setter, wat
+     * gegarandeerd tot een stille null-toewijzing leidde zodra de VCA-
+     * tremolo-knop werd aangeraakt vanuit de SVG.
+     */
+    public void setLfoWaveformEnum(LfoWaveform lfoWaveform) {
         this.lfoWaveform = lfoWaveform;
+    }
+
+    /** String-overload voor de SVG-bridge: JS kan geen LfoWaveform-enum aanleveren. */
+    public void setLfoWaveform(String label) {
+        setLfoWaveformEnum(SynthEnums.fromLabel(LfoWaveform.class, label));
     }
 
     public float getLfoRateHz() {
