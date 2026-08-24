@@ -1,10 +1,9 @@
 # Delay & Chorus/Flanger — technische toelichting
 
 Dit document beschrijft de werking van `DelayBlock` en `ChorusFlangerBlock`,
-twee implementaties van `SignalProcessor` binnen `pkg808blocks`. Het is
-geschreven op HBO-niveau: je wordt geacht bekend te zijn met discrete
-signalen, sample rate en basale trigonometrie, maar niet noodzakelijk met
-audio-DSP-jargon.
+twee implementaties van `SignalProcessor` binnen `pkg808blocks`. Je wordt
+geacht bekend te zijn met discrete signalen, sample rate en basale
+trigonometrie, maar niet noodzakelijk met audio-DSP-jargon.
 
 ## 1. Architectuurcontext
 

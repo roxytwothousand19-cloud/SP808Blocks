@@ -1,11 +1,10 @@
 # VcaBlock — technische toelichting
 
 Dit document legt uit **hoe** `VcaBlock` de gain per sample berekent, en
-**waarom** voor deze aanpak is gekozen. Het is geschreven op het niveau
-van een HBO-opleiding Software Engineering / Embedded Systems: je wordt
-verondersteld bekend te zijn met digitale signaalverwerking op
-basisniveau (sample rate, discrete tijdstappen), maar niet met de
-specifieke DSP-vaktaal van synthesizerbouw.
+**waarom** voor deze aanpak is gekozen. Je wordt verondersteld bekend te
+zijn met digitale signaalverwerking op basisniveau (sample rate, discrete
+tijdstappen), maar niet met de specifieke DSP-vaktaal van
+synthesizerbouw.
 
 ## 1. Context: wat doet een VCA?
 

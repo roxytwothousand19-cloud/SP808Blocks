@@ -18,6 +18,7 @@ A clean object-oriented approach features a central main class `SynthPatch` that
 * **`VcfBlock`**: Contains the mixer levels (OSC1, OSC2, Noise, ExtIn, RingMod), filter type, slope, cutoff, resonance, and the Filter Envelope (ADSR).
 * **`VcaBlock`**: Contains initial gain, envelope depth, tremolo/LFO depth, and the Volume Envelope (ADSR).
 * **`DelayBlock` & `ChorusFlangerBlock`**: Contain the time, feedback, rate, and mode settings for the master effects.
+* **`ScopeBlock`**: Captures samples from a single, selectable tap point in the signal chain (VCO/VCF/VCA/Delay/Cho-Fln) and builds a zero-crossing-aligned SVG path string for the oscilloscope display on request.
 
 
 ## Signal Flow Architecture
