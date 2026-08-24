@@ -41,7 +41,15 @@ public class AudioEngine implements Runnable {
             // 16-bit, mono, signed, little-endian
             AudioFormat format = new AudioFormat(SAMPLE_RATE, 16, 1, true, false);
             audioLine = AudioSystem.getSourceDataLine(format);
-            audioLine.open(format);
+            // Expliciete, kleine buffergrootte: zonder dit kiest het systeem
+            // zelf een (vaak ruime) buffer, en omdat onze loop zo snel als de
+            // CPU toelaat schrijft, wordt die meteen helemaal volgeschreven —
+            // met een merkbare opstartvertraging tot gevolg, want alles wat
+            // je daarna speelt komt achteraan die wachtrij terecht. 2048
+            // samples (~46 ms) geeft ruim voldoende marge tegen onderbrekingen
+            // zonder veel latency toe te voegen.
+            int bufferSizeBytes = 1024; // 2048 samples * 2 bytes (16-bit)
+            audioLine.open(format, bufferSizeBytes);
             audioLine.start();
         } catch (LineUnavailableException e) {
             System.err.println("AudioEngine: kon de audio-lijn niet openen: " + e.getMessage());
