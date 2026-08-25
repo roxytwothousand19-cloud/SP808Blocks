@@ -2,6 +2,9 @@ package pkg808blocks.processing;
 
 import java.util.Random;
 import pkg808blocks.interfaces.SignalGenerator;
+import pkg808blocks.processing.SynthEnums.LfoWaveform;
+import pkg808blocks.processing.SynthEnums.TempoSyncValue;
+
 import static pkg808blocks.processing.SynthEnums.LfoWaveform;
 import static pkg808blocks.processing.SynthEnums.TempoSyncValue;
 
@@ -156,7 +159,7 @@ public class LfoBlock implements SignalGenerator {
 
     /** String-overload voor de SVG-bridge: JS kan geen LfoWaveform-enum aanleveren. */
     public void setWaveform(String label) {
-        setWaveformEnum(pkg808blocks.processing.SynthEnums.fromLabel(LfoWaveform.class, label));
+        setWaveformEnum(SynthEnums.fromLabel(LfoWaveform.class, label));
     }
 
     public TempoSyncValue getTempoSync() {
@@ -170,7 +173,7 @@ public class LfoBlock implements SignalGenerator {
 
     /** String-overload voor de SVG-bridge: JS kan geen TempoSyncValue-enum aanleveren. */
     public void setTempoSync(String label) {
-        setTempoSyncEnum(pkg808blocks.processing.SynthEnums.fromLabel(TempoSyncValue.class, label));
+        setTempoSyncEnum(SynthEnums.fromLabel(TempoSyncValue.class, label));
     }
 
     public int getDepth() {

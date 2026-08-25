@@ -2,14 +2,14 @@ package pkg808blocks.gui;
 
 import javafx.application.Platform;
 import javafx.scene.web.WebEngine;
-import pkg808blocks.processing.SynthCommon;
-import pkg808blocks.processing.VcaBlock;
-import pkg808blocks.processing.VcfBlock;
-import pkg808blocks.processing.DelayBlock;
-import pkg808blocks.processing.LfoBlock;
-import pkg808blocks.processing.VcoBlock;
-import pkg808blocks.processing.ChorusFlangerBlock;
-import pkg808blocks.processing.ScopeBlock;
+import main.java.pkg808blocks.processing.SynthCommon;
+import main.java.pkg808blocks.processing.VcaBlock;
+import main.java.pkg808blocks.processing.VcfBlock;
+import main.java.pkg808blocks.processing.DelayBlock;
+import main.java.pkg808blocks.processing.LfoBlock;
+import main.java.pkg808blocks.processing.VcoBlock;
+import main.java.pkg808blocks.processing.ChorusFlangerBlock;
+import main.java.pkg808blocks.processing.ScopeBlock;
 
 
 /**

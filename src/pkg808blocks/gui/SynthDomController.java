@@ -4,8 +4,8 @@ import javafx.concurrent.Worker;
 import javafx.scene.web.WebEngine;
 import netscape.javascript.JSObject;
 
-import pkg808blocks.processing.AudioEngine;
-import pkg808blocks.processing.SynthPatch;
+import main.java.pkg808blocks.processing.AudioEngine;
+import main.java.pkg808blocks.processing.SynthPatch;
 
 /**
  * Losse logica-controller: bouwt de synth-blocks op (via {@link SynthPatch})

@@ -143,7 +143,7 @@ public class DelayBlock implements SignalProcessor {
 
     /** String-overload voor de SVG-bridge: JS kan geen DelayMode-enum aanleveren. */
     public void setMode(String label) {
-        setModeEnum(pkg808blocks.processing.SynthEnums.fromLabel(DelayMode.class, label));
+        setModeEnum(SynthEnums.fromLabel(DelayMode.class, label));
     }
 
     public int getDelayTime() {
@@ -173,7 +173,7 @@ public class DelayBlock implements SignalProcessor {
 
     /** String-overload voor de SVG-bridge: JS kan geen TempoSyncValue-enum aanleveren. */
     public void setTempoSync(String label) {
-        setTempoSyncEnum(pkg808blocks.processing.SynthEnums.fromLabel(TempoSyncValue.class, label));
+        setTempoSyncEnum(SynthEnums.fromLabel(TempoSyncValue.class, label));
     }
 
     public double getBpm() {
