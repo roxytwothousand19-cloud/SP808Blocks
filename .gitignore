@@ -24,3 +24,25 @@
 hs_err_pid*
 replay_pid*
 
+# ---> Maven build-output — wordt bij elke `mvn compile`/`test`/`package`
+# opnieuw gegenereerd, hoort dus nooit in git (was dat abusievelijk wel,
+# vandaar dat dit ook expliciet uit de tracking is gehaald).
+target/
+
+# ---> macOS Finder-metadata — nutteloos buiten jouw eigen Mac.
+.DS_Store
+
+# ---> Editor/IDE-instellingen — persoonlijke configuratie, geen
+# projectinhoud. Wil je later bv. launch.json wél delen/versioneren,
+# haal dan specifiek die regel eruit in plaats van de hele map.
+.vscode/
+.idea/
+*.iml
+
+# ---> JavaFX SDK: ~120 MB aan jar's + platformspecifieke .dylib's.
+# Hoort niet in git thuis (git is voor broncode, niet voor een vendored
+# SDK van die omvang) — pom.xml verwijst er met "system"-scope
+# rechtstreeks naartoe (zie de comments daar), dus zorg dat deze map
+# gewoon lokaal blijft staan, ook al staat hij niet in git.
+javafx-sdk-26.0.1/
+

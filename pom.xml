@@ -1,28 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-    Maven-module voor SP808Blocks — BEWUST beperkt tot de packages
-    `pkg808blocks.processing` en `pkg808blocks.interfaces`. Die twee hebben
-    geen JavaFX nodig, dus dit blijft een simpel, zelfstandig te bouwen
-    project (geen JavaFX-dependency, geen systeem-jars).
+    Maven-module voor SP808Blocks — nu het HELE project: `processing`,
+    `interfaces`, `gui` en `Main.java`.
 
-    De `gui`-package en `Main.java` blijven bewust BUITEN dit pom.xml en
-    blijven op de oude manier handmatig gecompileerd (zoals je al deed),
-    omdat die wél JavaFX nodig hebben. Wil je die ooit ook meenemen, dan
-    kan dat later door de javafx-sdk-26.0.1/lib/*.jar's als
-    system-scoped dependencies toe te voegen — voor nu is dat bewust
-    buiten scope gehouden.
+    Update: `gui` en `Main.java` stonden eerst nog handmatig buiten Maven
+    (in het oude src/pkg808blocks/...), omdat ze JavaFX nodig hebben en
+    ik dat niet zomaar op Maven Central kon opzoeken vanuit mijn eigen
+    omgeving. Reden om dat nu alsnog recht te zetten: zodra een pom.xml
+    aanwezig is, schakelt VS Code's Java-tooling naar "Maven-projectmodus"
+    en gaat het UITSLUITEND uit van Maven's eigen bronmappen
+    (src/main/java, src/test/java) — alles daarbuiten (dus het oude
+    src/pkg808blocks/gui + Main.java) werd daardoor onzichtbaar voor
+    VS Code's classpath/project-model. Vandaar de fout "Could not find or
+    load main class Main": VS Code kende die klasse simpelweg niet meer.
+
+    Oplossing: gui/ en Main.java zijn verplaatst naar
+    src/main/java/pkg808blocks/... (net als processing/interfaces al
+    waren), en de niet-Java bestanden van gui (index.xhtml, style.css,
+    de svg's, jsscript/knob-control.js) zijn verplaatst naar
+    src/main/resources/pkg808blocks/gui/... — Maven kopieert alles onder
+    src/main/resources 1-op-1 naar target/classes, op precies dezelfde
+    relatieve plek als de bijbehorende .class-bestanden. Daardoor blijft
+    SynthMain.getClass().getResource("index.xhtml") gewoon werken (die
+    zoekt namelijk in dezelfde map als de eigen .class-file), en blijven
+    ook alle relatieve verwijzingen ín index.xhtml/de svg's (href="style.css",
+    data="svg/vco.svg", href="../jsscript/knob-control.js", etc.) kloppen,
+    want de mappenstructuur ONDER pkg808blocks/gui is exact hetzelfde
+    gebleven — alleen de plek van die hele submap is verschoven.
+
+    JavaFX zelf staat NIET op Maven Central onder een simpele naam die bij
+    jouw platform past zonder gedoe met classifiers — daarom gebruiken we
+    hieronder "system"-scoped dependencies die rechtstreeks naar de al
+    aanwezige javafx-sdk-26.0.1/lib/*.jar's wijzen (dezelfde jars die je
+    al gebruikte in je handmatige javac/java-commando's). Geen extra
+    download nodig, geen versie-mismatch mogelijk.
 
     Gebruik:
-      mvn test      -> compileert processing+interfaces én draait alle
-                        unittests uit src/test/java
-      mvn compile   -> compileert alleen (zonder tests te draaien),
-                        output komt in target/classes
-    Na `mvn compile`/`mvn test` staat target/classes op precies dezelfde
-    plek als vroeger je handmatig gecompileerde .class-bestanden voor deze
-    twee packages — dus je bestaande javac-commando voor de gui-package
-    hoeft alleen target/classes aan zijn classpath toe te voegen in plaats
-    van de oude src/pkg808blocks/processing en src/pkg808blocks/interfaces
-    bronmappen (die bestaan niet meer, zie src/main/java/pkg808blocks/...).
+      mvn test      -> compileert alles én draait alle unittests uit
+                        src/test/java
+      mvn compile   -> compileert alleen (zonder tests te draaien)
+      mvn package   -> bouwt daarnaast ook een .jar in target/
+
+    VS Code's "Run"-knop boven public static void main in Main.java moet
+    hierna weer gewoon werken; zie ook .vscode/launch.json (nieuw) waarin
+    pkg808blocks.Main expliciet als mainClass staat aangewezen.
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -35,9 +56,23 @@
     <packaging>jar</packaging>
 
     <properties>
+        <!-- Was eerst 21 gezet (de laagste versie die de gebruikte taal-
+             features nog steeds ondersteunt). Nu bewust opgehoogd naar 25,
+             gelijk aan de JavaSE-25-runtime die je al in VS Code hebt staan
+             (en geselecteerd had). Reden: VS Code/Maven kiest bij het
+             starten van het programma kennelijk een JDK die bij dit
+             getal past — stond dit op 21, dan pakte "Run" ook een oude
+             Java 21-runtime, terwijl de JavaFX 26.0.1-jars minimaal
+             Java 24 nodig hebben om te laden (vandaar de
+             UnsupportedClassVersionError). Door dit gelijk te trekken met
+             de runtime die je toch al hebt (en die ruim boven de 24 zit),
+             lost dat de mismatch op. -->
         <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <junit.version>5.11.0</junit.version>
+        <!-- Map van de lokaal aanwezige JavaFX SDK — pas dit pad aan als je
+             ooit naar een andere javafx-sdk-...-map upgrade. -->
+        <javafx.sdk.lib>${project.basedir}/javafx-sdk-26.0.1/lib</javafx.sdk.lib>
     </properties>
 
     <dependencies>
@@ -48,6 +83,65 @@
             <artifactId>junit-jupiter</artifactId>
             <version>${junit.version}</version>
             <scope>test</scope>
+        </dependency>
+
+        <!-- JavaFX — "system"-scoped: wijst rechtstreeks naar de jar-bestanden
+             die al in javafx-sdk-26.0.1/lib/ staan, in plaats van iets van
+             Maven Central te downloaden. "system"-scope betekent: Maven
+             vertrouwt erop dat dit jar-bestand lokaal bestaat op het
+             opgegeven pad — het wordt dus nooit van internet gehaald en
+             zit niet in een normale Maven-repository.
+
+             Let op javafx-media hieronder: die wordt NERGENS in onze eigen
+             broncode geïmporteerd, maar is toch nodig. WebEngine (dat we
+             wél rechtstreeks gebruiken, voor de HTML/SVG-schil) heeft zelf
+             intern een afhankelijkheid naar jfxmedia-klassen (voor
+             eventuele <video>/<audio>-ondersteuning in de webpagina), en
+             laadt die vanuit zijn eigen static initializer op — dat is dus
+             een verborgen, transitieve afhankelijkheid die niet uit onze
+             import-statements is af te lezen. Zonder deze jar erbij: precies
+             de NoClassDefFoundError op PlayerStateListener die je net zag. -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-base</artifactId>
+            <version>26.0.1</version>
+            <scope>system</scope>
+            <systemPath>${javafx.sdk.lib}/javafx.base.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-graphics</artifactId>
+            <version>26.0.1</version>
+            <scope>system</scope>
+            <systemPath>${javafx.sdk.lib}/javafx.graphics.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>26.0.1</version>
+            <scope>system</scope>
+            <systemPath>${javafx.sdk.lib}/javafx.controls.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-web</artifactId>
+            <version>26.0.1</version>
+            <scope>system</scope>
+            <systemPath>${javafx.sdk.lib}/javafx.web.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-media</artifactId>
+            <version>26.0.1</version>
+            <scope>system</scope>
+            <systemPath>${javafx.sdk.lib}/javafx.media.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>jdk.jsobject</groupId>
+            <artifactId>jdk-jsobject</artifactId>
+            <version>26.0.1</version>
+            <scope>system</scope>
+            <systemPath>${javafx.sdk.lib}/jdk.jsobject.jar</systemPath>
         </dependency>
     </dependencies>
 
