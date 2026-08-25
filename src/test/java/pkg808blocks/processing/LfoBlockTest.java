@@ -39,7 +39,13 @@ class LfoBlockTest {
 
         assertEquals(-1.0, lfo.getRateInHz(), 1e-9);
         assertEquals(SynthEnums.TempoSyncValue.N1_4, lfo.getTempoSync());
-        assertEquals(2.0, lfo.generate(), 2.0);
+
+        // Let op: generate() geeft de golfvorm-AMPLITUDE terug (een waarde
+        // rond -1..1), niet de frequentie — dat is niet hetzelfde als "2 Hz"
+        // toetsen. getSyncedRateInHz() (package-private gemaakt, zie
+        // LfoBlock.java) is de eigenlijke frequentieberekening: bij 120 bpm
+        // en een kwartnoot (1 beat) is dat 120/60 = 2.0 Hz.
+        assertEquals(2.0, lfo.getSyncedRateInHz(), 1e-9);
     }
 
     @Test
@@ -75,18 +81,26 @@ class LfoBlockTest {
 
     @Test
     void deterministicWaveformsStartAtExpectedValues() {
+        // Elke golfvorm krijgt een eigen, verse LfoBlock. generate() hoogt
+        // na elke aanroep de fase op (phase += freqHz/sampleRate) — bij
+        // hergebruik van dezelfde instantie voor de volgende golfvorm was
+        // die dus niet meer bij fase 0, en toetste je niet meer de
+        // "eerste sample" van een cyclus. (Dit was ook de oorzaak van de
+        // eerdere faal-uitkomst -0.8 verwacht / 0.4 gekregen bij SAW: de
+        // fase stond op dat moment door TRI+SQR al op 0.2, niet op 0.)
+        assertEquals(-1.0f, firstSampleOf(SynthEnums.LfoWaveform.TRI), 1e-6f);
+        assertEquals(1.0f, firstSampleOf(SynthEnums.LfoWaveform.SQR), 1e-6f);
+        // SAW bij fase 0: 2*(0 - floor(0.5)) = 0.0 (niet -0.8 — dat getal
+        // klopte niet met de formule in LfoBlock.computeWaveformValue()).
+        assertEquals(0.0f, firstSampleOf(SynthEnums.LfoWaveform.SAW), 1e-6f);
+    }
+
+    private static float firstSampleOf(SynthEnums.LfoWaveform waveform) {
         LfoBlock lfo = new LfoBlock();
         lfo.setRate(0);
         lfo.setSampleRate(1.0);
-
-        lfo.setWaveformEnum(SynthEnums.LfoWaveform.TRI);
-        assertEquals(-1.0f, lfo.generate(), 1e-6f);
-
-        lfo.setWaveformEnum(SynthEnums.LfoWaveform.SQR);
-        assertEquals(1.0f, lfo.generate(), 1e-6f);
-
-        lfo.setWaveformEnum(SynthEnums.LfoWaveform.SAW);
-        assertEquals(-0.8f, lfo.generate(), 1e-6f);
+        lfo.setWaveformEnum(waveform);
+        return lfo.generate();
     }
 
     @Test
@@ -98,11 +112,35 @@ class LfoBlockTest {
         assertEquals(0.5f, lfo.generate(), 1e-6f);
     }
 
+    /**
+     * Was oorspronkelijk één test die zowel de fade/swell-envelope als de
+     * S&H-stabiliteit tegelijk toetste — dat ging mis omdat setDelay(100)
+     * de envelope nog laat oplopen tussen sample 1 en 2 (0 -> 0.2 bij deze
+     * sample rate), waardoor de tweede sample nooit gelijk kon zijn aan de
+     * eerste. Nu opgesplitst in twee tests die elk precies één ding
+     * isoleren.
+     */
     @Test
-    void triggerResetsFadeAndSampleAndHoldProducesAStableCycleValue() {
+    void triggerResetsTheSwellEnvelopeToZero() {
         LfoBlock lfo = new LfoBlock();
         lfo.setWaveformEnum(SynthEnums.LfoWaveform.SH);
-        lfo.setDelay(100);
+        lfo.setDelay(100); // swell/fade-in: envelope begint na trigger() op 0
+        lfo.setSampleRate(1.0);
+        lfo.setRate(0);
+
+        lfo.trigger();
+        float first = lfo.generate();
+
+        // envelope * raw = 0 * raw = 0.0, ongeacht de (willekeurige) S&H-
+        // waarde die raw op dat moment heeft.
+        assertEquals(0.0f, first, 1e-6f);
+    }
+
+    @Test
+    void sampleAndHoldValueStaysConstantWithinACycle() {
+        LfoBlock lfo = new LfoBlock();
+        lfo.setWaveformEnum(SynthEnums.LfoWaveform.SH);
+        lfo.setDelay(0); // geen swell-envelope: die zou de vergelijking hieronder verstoren
         lfo.setSampleRate(1.0);
         lfo.setRate(0);
 
@@ -110,7 +148,9 @@ class LfoBlockTest {
         float first = lfo.generate();
         float second = lfo.generate();
 
-        assertEquals(0.0f, first, 1e-6f);
+        // Fase gaat van 0.0 naar 0.1 tussen deze twee aanroepen (freqHz=0.1,
+        // sampleRate=1.0) — nog geen volledige cyclus (>=1.0), dus de S&H-
+        // waarde (shHoldValue) is nog niet herzien en moet gelijk blijven.
         assertEquals(first, second, 1e-6f);
     }
 }

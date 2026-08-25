@@ -43,7 +43,11 @@ public class LfoBlock implements SignalGenerator {
 
     // Berekent de frequentie in Hz wanneer Tempo Sync actief is,
     // op basis van bpm en de gekozen nootwaarde (in kwartnoot-beats).
-    private double getSyncedRateInHz() {
+    // Package-private (geen "private") i.p.v. public: alleen zo kan
+    // LfoBlockTest 'm rechtstreeks toetsen zonder de publieke API te
+    // vervuilen — zelfde truc als bij VcoBlock.computeFrequency(), zie
+    // de uitleg in VcoBlockTest.java.
+    double getSyncedRateInHz() {
         double beatsPerSecond = bpm / 60.0;
         return beatsPerSecond / tempoSync.getBeats();
     }
