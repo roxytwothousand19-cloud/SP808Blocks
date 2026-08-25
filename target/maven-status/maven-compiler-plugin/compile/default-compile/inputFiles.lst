@@ -1,0 +1,13 @@
+/Users/ramonvandersluis/JAVA/SP808Blocks/src/main/java/pkg808blocks/interfaces/SignalGenerator.java
+/Users/ramonvandersluis/JAVA/SP808Blocks/src/main/java/pkg808blocks/interfaces/SignalProcessor.java
+/Users/ramonvandersluis/JAVA/SP808Blocks/src/main/java/pkg808blocks/processing/AudioEngine.java
+/Users/ramonvandersluis/JAVA/SP808Blocks/src/main/java/pkg808blocks/processing/ChorusFlangerBlock.java
+/Users/ramonvandersluis/JAVA/SP808Blocks/src/main/java/pkg808blocks/processing/DelayBlock.java
+/Users/ramonvandersluis/JAVA/SP808Blocks/src/main/java/pkg808blocks/processing/LfoBlock.java
+/Users/ramonvandersluis/JAVA/SP808Blocks/src/main/java/pkg808blocks/processing/ScopeBlock.java
+/Users/ramonvandersluis/JAVA/SP808Blocks/src/main/java/pkg808blocks/processing/SynthCommon.java
+/Users/ramonvandersluis/JAVA/SP808Blocks/src/main/java/pkg808blocks/processing/SynthEnums.java
+/Users/ramonvandersluis/JAVA/SP808Blocks/src/main/java/pkg808blocks/processing/SynthPatch.java
+/Users/ramonvandersluis/JAVA/SP808Blocks/src/main/java/pkg808blocks/processing/VcaBlock.java
+/Users/ramonvandersluis/JAVA/SP808Blocks/src/main/java/pkg808blocks/processing/VcfBlock.java
+/Users/ramonvandersluis/JAVA/SP808Blocks/src/main/java/pkg808blocks/processing/VcoBlock.java
