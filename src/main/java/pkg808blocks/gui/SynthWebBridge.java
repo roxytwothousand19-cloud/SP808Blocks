@@ -3,6 +3,7 @@ package pkg808blocks.gui;
 import javafx.application.Platform;
 import javafx.scene.web.WebEngine;
 import pkg808blocks.processing.SynthCommon;
+import pkg808blocks.processing.SynthCommonListener;
 import pkg808blocks.processing.VcaBlock;
 import pkg808blocks.processing.VcfBlock;
 import pkg808blocks.processing.DelayBlock;
@@ -98,12 +99,74 @@ public class SynthWebBridge {
                         + "if (el) el.textContent = " + jsStr(text) + ";"
         ));
     }
+    public void setCommonListener() {
+        common.setListener(new SynthCommonListener() {
+            @Override
+            public void onTriggerInChanged(boolean value) {
+                pushLabel("v-common-trigger-in", value ? "On" : "Off");
+            }
+
+            @Override
+            public void onNoteNumberChanged(int value) {
+                String noteName = getNoteNameWithOctave(value);
+                pushLabel("v-common-note-number", value + "(" + noteName + ")");
+            }
+
+            @Override
+            public void onVelocityChanged(int value) {
+                pushLabel("v-common-velocity", String.valueOf(value));
+            }
+
+            @Override
+            public void onPortamentoSwChanged(boolean value) {
+                pushLabel("v-common-portamento-sw", value ? "On" : "Off");
+            }
+
+            @Override
+            public void onPortamentoTimeChanged(int value) {
+                pushLabel("v-common-portamento-time", String.valueOf(value));
+            }
+
+            @Override
+            public void onBendRangeChanged(int value) {
+                pushLabel("v-common-bend-range", String.valueOf(value));
+            }
+
+            @Override
+            public void onModulationOsc1Changed(int value) {
+                pushLabel("v-common-mod-osc1", String.valueOf(value));
+            }
+
+            @Override
+            public void onModulationOsc2Changed(int value) {
+                pushLabel("v-common-mod-osc2", String.valueOf(value));
+            }
+
+            @Override
+            public void onModulationVcfChanged(int value) {
+                pushLabel("v-common-mod-vcf", String.valueOf(value));
+            }
+
+            @Override
+            public void onModulationVcaChanged(int value) {
+                pushLabel("v-common-mod-vca", String.valueOf(value));
+            }
+        });
+    }
+
+    private String getNoteNameWithOctave(int noteNumber) {
+        String[] noteNames = {"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"};
+        int octave = (noteNumber / 12) - 1;
+        int noteName = noteNumber % 12;
+        return noteNames[noteName] + " " + octave;
+    }
+
 /**
- * Threading — de kern staat in runOnFx(...): 
- * elke methode die de bridge ontvangt vanuit de pagina draait altijd al op de JavaFX 
- * Application Thread (dat regelt de WebView zelf), dus die relays kunnen direct doorschakelen zonder gedoe. 
- * Alleen de andere kant — Java die iets terug naar de pagina pusht (pushLabel) — moet gegarandeerd 
- * via de FX-thread, want die aanroep kan in de toekomst ook vanaf de audio-thread komen. 
+ * Threading — de kern staat in runOnFx(...):
+ * elke methode die de bridge ontvangt vanuit de pagina draait altijd al op de JavaFX
+ * Application Thread (dat regelt de WebView zelf), dus die relays kunnen direct doorschakelen zonder gedoe.
+ * Alleen de andere kant — Java die iets terug naar de pagina pusht (pushLabel) — moet gegarandeerd
+ * via de FX-thread, want die aanroep kan in de toekomst ook vanaf de audio-thread komen.
  * Vandaar die ene helper-methode die dat afdwingt, ongeacht wie 'm aanroept.
  * @param action
  */

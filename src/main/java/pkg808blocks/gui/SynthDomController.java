@@ -48,6 +48,9 @@ public class SynthDomController {
                 patch.getScope()
         );
 
+        // SynthCommon wijzigingen pushen naar de SVG UI via de bridge listener
+        this.bridge.setCommonListener();
+
         // Realtime audio-engine: draait continu op zijn eigen thread zodra de
         // patch klaarstaat, los van of index.xhtml al geladen is.
         this.audioEngine = new AudioEngine(this.patch);

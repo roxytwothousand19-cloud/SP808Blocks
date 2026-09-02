@@ -17,6 +17,8 @@ public class SynthCommon {
     private volatile int vcfMod = 0;  // VCF (Wah, Growl)
     private volatile int vcaMod = 0;  // VCA (Tremolo)
 
+    private SynthCommonListener listener;
+
     // Gekoppelde blocks binnen dezelfde synth-voice, aangestuurd door Trigger In.
     private LfoBlock lfo;
     private VcfBlock vcf;
@@ -52,6 +54,7 @@ public class SynthCommon {
         }
 
         this.triggerIn = triggerIn;
+        if (listener != null) listener.onTriggerInChanged(triggerIn);
     }
 
     // Getters en Setters...
@@ -65,7 +68,11 @@ public class SynthCommon {
     }
 
     public void setVelocity(int velocity) {
-        this.velocity = clamp(velocity, 0, 127);
+        velocity = clamp(velocity, 0, 127);
+        if (this.velocity != velocity) {
+            this.velocity = velocity;
+            if (listener != null) listener.onVelocityChanged(velocity);
+        }
     }
 
     public int getNoteNumber() {
@@ -73,7 +80,11 @@ public class SynthCommon {
     }
 
     public void setNoteNumber(int noteNumber) {
-        this.noteNumber = clamp(noteNumber, 0, 127);
+        noteNumber = clamp(noteNumber, 0, 127);
+        if (this.noteNumber != noteNumber) {
+            this.noteNumber = noteNumber;
+            if (listener != null) listener.onNoteNumberChanged(noteNumber);
+        }
     }
 
     public boolean isPortamentoSw() {
@@ -81,7 +92,10 @@ public class SynthCommon {
     }
 
     public void setPortamentoSw(boolean portamento) {
-        this.portamento = portamento;
+        if (this.portamento != portamento) {
+            this.portamento = portamento;
+            if (listener != null) listener.onPortamentoSwChanged(portamento);
+        }
     }
 
     public int getPortamentoTime() {
@@ -89,7 +103,11 @@ public class SynthCommon {
     }
 
     public void setPortamentoTime(int portamentoTime) {
-        this.portamentoTime = clamp(portamentoTime, 0, 100);
+        portamentoTime = clamp(portamentoTime, 0, 100);
+        if (this.portamentoTime != portamentoTime) {
+            this.portamentoTime = portamentoTime;
+            if (listener != null) listener.onPortamentoTimeChanged(portamentoTime);
+        }
     }
 
     public int getBendRange() {
@@ -97,7 +115,11 @@ public class SynthCommon {
     }
 
     public void setBendRange(int bendRange) {
-        this.bendRange = clamp(bendRange, 0, 12);
+        bendRange = clamp(bendRange, 0, 12);
+        if (this.bendRange != bendRange) {
+            this.bendRange = bendRange;
+            if (listener != null) listener.onBendRangeChanged(bendRange);
+        }
     }
 
     public int getModulationOsc1() {
@@ -105,7 +127,11 @@ public class SynthCommon {
     }
 
     public void setModulationOsc1(int osc1Mod) {
-        this.osc1Mod = clamp(osc1Mod, -100, 100);
+        osc1Mod = clamp(osc1Mod, -100, 100);
+        if (this.osc1Mod != osc1Mod) {
+            this.osc1Mod = osc1Mod;
+            if (listener != null) listener.onModulationOsc1Changed(osc1Mod);
+        }
     }
 
     public int getModulationOsc2() {
@@ -113,7 +139,11 @@ public class SynthCommon {
     }
 
     public void setModulationOsc2(int osc2Mod) {
-        this.osc2Mod = clamp(osc2Mod, -100, 100);
+        osc2Mod = clamp(osc2Mod, -100, 100);
+        if (this.osc2Mod != osc2Mod) {
+            this.osc2Mod = osc2Mod;
+            if (listener != null) listener.onModulationOsc2Changed(osc2Mod);
+        }
     }
 
     public int getModulationVcf() {
@@ -121,7 +151,11 @@ public class SynthCommon {
     }
 
     public void setModulationVcf(int vcfMod) {
-        this.vcfMod = clamp(vcfMod, -100, 100);
+        vcfMod = clamp(vcfMod, -100, 100);
+        if (this.vcfMod != vcfMod) {
+            this.vcfMod = vcfMod;
+            if (listener != null) listener.onModulationVcfChanged(vcfMod);
+        }
     }
 
     public int getModulationVca() {
@@ -129,7 +163,11 @@ public class SynthCommon {
     }
 
     public void setModulationVca(int vcaMod) {
-        this.vcaMod = clamp(vcaMod, -100, 100);
+        vcaMod = clamp(vcaMod, -100, 100);
+        if (this.vcaMod != vcaMod) {
+            this.vcaMod = vcaMod;
+            if (listener != null) listener.onModulationVcaChanged(vcaMod);
+        }
     }
 
     public LfoBlock getLfo() {
@@ -154,6 +192,14 @@ public class SynthCommon {
 
     public void setVca(VcaBlock vca) {
         this.vca = vca;
+    }
+
+    public SynthCommonListener getListener() {
+        return listener;
+    }
+
+    public void setListener(SynthCommonListener listener) {
+        this.listener = listener;
     }
 
     private int clamp(int value, int min, int max) {
