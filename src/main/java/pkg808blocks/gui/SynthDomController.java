@@ -69,8 +69,9 @@ public class SynthDomController {
         p.getCommon().setVcf(p.getVcf());
         p.getCommon().setVca(p.getVca());
 
-        // VCO gebruikt de LFO voor vibrato/PWM.
+        // VCO gebruikt de LFO voor vibrato/PWM en SynthCommon voor de noteNumber.
         p.getVco().setLfo(p.getLfo());
+        p.getVco().setCommon(p.getCommon());
 
         return p;
     }

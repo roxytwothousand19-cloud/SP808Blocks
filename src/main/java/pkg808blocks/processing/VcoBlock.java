@@ -37,7 +37,7 @@ public class VcoBlock implements SignalGenerator {
     private static final int A4_NOTE_NUMBER = 69; // MIDI-standaard: A4 = noot 69
 
     // Note Number komt uit Synth Common; PitchKF bepaalt of OSC1/OSC2 hierop volgen.
-    private volatile int noteNumber = 60;
+    private SynthCommon common;
 
     // LFO wordt gebruikt voor Vibrato (OSC1/OSC2) en PWM (alleen OSC1),
     // zoals de manual beschrijft: "this set the depth which the LFO vibrates the pulse width".
@@ -58,8 +58,9 @@ public class VcoBlock implements SignalGenerator {
     public float generate() {
         double lfoValue = (lfo != null) ? lfo.generate() : 0.0;
 
-        double osc1Freq = computeFrequency(noteNumber, osc1KeyFollow, osc1Coarse, osc1Fine);
-        double osc2Freq = computeFrequency(noteNumber, osc2KeyFollow, osc2Coarse, osc2Fine);
+        int note = (common != null) ? common.getNoteNumber() : 60;
+        double osc1Freq = computeFrequency(note, osc1KeyFollow, osc1Coarse, osc1Fine);
+        double osc2Freq = computeFrequency(note, osc2KeyFollow, osc2Coarse, osc2Fine);
 
         // Vibrato: LFO moduleert de pitch van OSC1/OSC2, diepte per oscillator apart instelbaar.
         osc1Freq *= Math.pow(2.0, (lfoValue * (osc1VibratoDepth / 100.0)) / 12.0);
@@ -316,13 +317,6 @@ public class VcoBlock implements SignalGenerator {
         setRingModSrc2Enum(SynthEnums.fromLabel(RingModSource.class, label));
     }
 
-    public int getNoteNumber() {
-        return noteNumber;
-    }
-
-    public void setNoteNumber(int noteNumber) {
-        this.noteNumber = clampInt(noteNumber, 0, 127);
-    }
 
     public LfoBlock getLfo() {
         return lfo;
@@ -330,6 +324,14 @@ public class VcoBlock implements SignalGenerator {
 
     public void setLfo(LfoBlock lfo) {
         this.lfo = lfo;
+    }
+
+    public SynthCommon getCommon() {
+        return common;
+    }
+
+    public void setCommon(SynthCommon common) {
+        this.common = common;
     }
 
     public float getExternalInput() {
