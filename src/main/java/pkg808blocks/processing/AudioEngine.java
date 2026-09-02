@@ -48,7 +48,7 @@ public class AudioEngine implements Runnable {
             // je daarna speelt komt achteraan die wachtrij terecht. 2048
             // samples (~46 ms) geeft ruim voldoende marge tegen onderbrekingen
             // zonder veel latency toe te voegen.
-            int bufferSizeBytes = 2048; // 2048 samples * 2 bytes (16-bit)
+            int bufferSizeBytes = 512 * 2; // 2048 samples * 2 bytes (16-bit)
             audioLine.open(format, bufferSizeBytes);
             audioLine.start();
         } catch (LineUnavailableException e) {
@@ -79,36 +79,48 @@ public class AudioEngine implements Runnable {
         ScopeBlock scope = activePatch.getScope();
         scope.setSampleRate(SAMPLE_RATE);
 
-        while (isRunning) {
-            for (int i = 0; i < buffer.length; i++) {
-                // VcoBlock haalt zijn LFO-waarde voor vibrato/PWM al zelf op
-                // via zijn eigen lfo-referentie (zie SynthDomController.
-                // buildPatch()); een aparte LFO-stap hier is dus niet nodig.
-                float vcoOut = vco.generate();
-                if (scope.getSource() == SynthEnums.ScopeSource.VCO) scope.captureSample(vcoOut);
+        try {
+            while (isRunning) {
+                for (int i = 0; i < buffer.length; i++) {
+                    // VcoBlock haalt zijn LFO-waarde voor vibrato/PWM al zelf op
+                    // via zijn eigen lfo-referentie (zie SynthDomController.
+                    // buildPatch()); een aparte LFO-stap hier is dus niet nodig.
+                    float vcoOut = vco.generate();
+                    if (scope.getSource() == SynthEnums.ScopeSource.VCO) scope.captureSample(vcoOut);
 
-                vcf.setOsc1Sample(vcoOut);
-                float sample = vcf.process(0f); // 0f = geen ExtIn-signaal
-                if (scope.getSource() == SynthEnums.ScopeSource.VCF) scope.captureSample(sample);
+                    vcf.setOsc1Sample(vcoOut);
+                    float sample = vcf.process(0f); // 0f = geen ExtIn-signaal
+                    if (scope.getSource() == SynthEnums.ScopeSource.VCF) scope.captureSample(sample);
 
-                sample = vca.process(sample);
-                if (scope.getSource() == SynthEnums.ScopeSource.VCA) scope.captureSample(sample);
+                    sample = vca.process(sample);
+                    if (scope.getSource() == SynthEnums.ScopeSource.VCA) scope.captureSample(sample);
 
-                sample = delay.process(sample);
-                if (scope.getSource() == SynthEnums.ScopeSource.DELAY) scope.captureSample(sample);
+                    sample = delay.process(sample);
+                    if (scope.getSource() == SynthEnums.ScopeSource.DELAY) scope.captureSample(sample);
 
-                sample = chofln.process(sample);
-                if (scope.getSource() == SynthEnums.ScopeSource.CHOFLN) scope.captureSample(sample);
+                    sample = chofln.process(sample);
+                    if (scope.getSource() == SynthEnums.ScopeSource.CHOFLN) scope.captureSample(sample);
 
-                buffer[i] = sample;
+                    // Laatste vangnet: laat nooit een Infinity/NaN doorlekken
+                    // naar de geluidskaart of de scope-buffer.
+                    buffer[i] = Float.isFinite(sample) ? sample : 0f;
+                }
+
+                floatToBytePCM(buffer, byteBuffer);
+                audioLine.write(byteBuffer, 0, byteBuffer.length);
             }
-
-            floatToBytePCM(buffer, byteBuffer);
-            audioLine.write(byteBuffer, 0, byteBuffer.length);
+        } catch (RuntimeException e) {
+            // Zonder deze catch zou een fout in de DSP-keten (bv. een
+            // NullPointerException of index-fout) de audio-thread stil laten
+            // sterven: de rest van de app draait door, maar het geluid valt
+            // weg en de finally hieronder zou nooit lopen.
+            System.err.println("AudioEngine: fout in de audio-loop: " + e);
+            e.printStackTrace();
+        } finally {
+            isRunning = false;
+            audioLine.stop();
+            audioLine.close();
         }
-
-        audioLine.stop();
-        audioLine.close();
     }
 
     /** Zet float-samples (-1.0..1.0) om naar 16-bit signed little-endian PCM. */

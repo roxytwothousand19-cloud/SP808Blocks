@@ -221,9 +221,16 @@ public class VcfBlock implements SignalProcessor {
         return MIN_CUTOFF_HZ * (float) Math.pow(MAX_CUTOFF_HZ() / MIN_CUTOFF_HZ, cutoffNorm);
     }
 
-    /** Hoogste bruikbare cutoff: ruim onder Nyquist, met een vaste bovengrens. */
+    /**
+     * Hoogste bruikbare cutoff. Het state-variable filter hieronder
+     * (Chamberlin) is maar voorwaardelijk stabiel: het loopt weg zodra de
+     * genormaliseerde coëfficiënt f = 2·sin(π·fc/fs) te dicht bij 2 komt. In
+     * de praktijk is fs/6 een veilige, ruime bovengrens; daarboven kan een
+     * hoge resonance of een snel bewegende envelope het filter laten
+     * exploderen (Infinity -> NaN). We houden ook nog 20 kHz als absolute cap.
+     */
     private float MAX_CUTOFF_HZ() {
-        return Math.min(20000f, sampleRate * 0.45f);
+        return Math.min(20000f, sampleRate / 6f);
     }
 
     private float mapResonance(int resonance0to100) {
@@ -329,6 +336,12 @@ public class VcfBlock implements SignalProcessor {
         float f = 2f * (float) Math.sin(Math.PI * cutoffHz / sampleRate);
         float qInv = 1f / q;
 
+        // Stabiliteitsrem: het Chamberlin-SVF divergeert zodra f de grens
+        // (2 - qInv) nadert. We blijven daar met een marge onder, zodat ook
+        // bij lage Q (grote qInv) en een hoge cutoff het filter niet wegloopt.
+        float fMax = Math.max(0.05f, Math.min(1f, 2f - qInv - 0.05f));
+        f = Math.max(0f, Math.min(f, fMax));
+
         float stage1Out = runStage(input, f, qInv, true);
 
         if (slope == FilterSlope.SLOPE_24DB) {
@@ -349,6 +362,17 @@ public class VcfBlock implements SignalProcessor {
         float high = input - low - qInv * band;
         band = band + f * high;
         float notch = high + low;
+
+        // Vangnet: mocht de filterstaat ondanks de stabiliteitsrem toch ooit
+        // weglopen (bv. door een extreme parameter vanuit de bridge), reset
+        // dan die trap i.p.v. de Infinity/NaN door de hele keten te laten
+        // stromen — daar loopt o.a. de delay-buffer op vast.
+        if (!Float.isFinite(low) || !Float.isFinite(band)) {
+            low = 0f;
+            band = 0f;
+            high = 0f;
+            notch = 0f;
+        }
 
         if (firstStage) {
             stage1Low = low;

@@ -104,11 +104,14 @@ public class DelayBlock implements SignalProcessor {
      */
     private static float readInterpolated(float[] buffer, int writeIndex, float delaySamples) {
         int length = buffer.length;
-        float readPos = writeIndex - delaySamples;
-        while (readPos < 0) {
-            readPos += length;
+        if (!Float.isFinite(delaySamples)) {
+            return 0f; // kapotte delaytijd (Infinity/NaN) -> geen delay-signaal
         }
-        readPos = readPos % length;
+        // Float-modulo i.p.v. een while-lus: bij een grote of licht negatieve
+        // readPos deed "while (readPos < 0) readPos += length" het werk, maar
+        // bij readPos == -Infinity zou die lus nooit stoppen en de audio-
+        // thread vastlopen.
+        float readPos = ((writeIndex - delaySamples) % length + length) % length;
 
         int i0 = (int) Math.floor(readPos);
         int i1 = (i0 + 1) % length;
