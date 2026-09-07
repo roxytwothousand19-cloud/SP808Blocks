@@ -10,6 +10,7 @@ public class SynthPatch {
     private final DelayBlock delay = new DelayBlock();
     private final ChorusFlangerBlock chorusFlanger = new ChorusFlangerBlock();
     private final ScopeBlock scope = new ScopeBlock();
+    private final StepModulatorBlock stepModulator = new StepModulatorBlock();
 
     // Getters voor de individuele blokken...
 
@@ -51,5 +52,9 @@ public class SynthPatch {
 
     public ScopeBlock getScope() {
         return scope;
+    }
+
+    public StepModulatorBlock getStepModulator() {
+        return stepModulator;
     }
 }

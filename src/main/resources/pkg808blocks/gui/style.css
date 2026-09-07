@@ -112,9 +112,7 @@ body {
     color: #1a1a1a;
 }
 
-/* Performance-placeholder: Piano óf Step Sequencer, zelfde schakelpatroon
-   als de synth-blokken hierboven maar met een eigen, onafhankelijke
-   radiogroep (name="performance-select"). */
+/* Performance-placeholder: Piano óf Step Sequencer */
 #performance-placeholder {
     height: 25vh;
     background-color: #111;
@@ -151,7 +149,7 @@ body {
 }
 
 #oscilloscope-area {
-    height: 50vh;
+    height: 30vh;
     background-color: #050505;
     border-bottom: 2px solid #333;
     padding: 10px;
@@ -160,14 +158,15 @@ body {
     flex-direction: column;
 }
 
-#synth-controls-placeholder {
-    height: 50vh;
+#piano-placeholder {
+    flex: 1 1 auto;
+    height: 70vh;
     background-color: #222;
     padding: 15px;
     box-sizing: border-box;
     display: flex;
-    align-items: center;
-    justify-content: center;
+    flex-direction: column;
+    min-height: 0;
 }
 
 .section-title {
@@ -187,6 +186,13 @@ body {
 }
 
 .svg-container {
-    flex-grow: 1;
+    flex: 1 1 auto;
     width: 100%;
+    min-height: 0;
+    display: flex;
+}
+
+.svg-container object {
+    width: 100%;
+    height: 100%;
 }

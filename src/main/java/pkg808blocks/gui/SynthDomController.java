@@ -45,7 +45,8 @@ public class SynthDomController {
                 patch.getLfo(),
                 patch.getDelay(),
                 patch.getChorusFlanger(),
-                patch.getScope()
+                patch.getScope(),
+                patch.getStepModulator()
         );
 
         // SynthCommon wijzigingen pushen naar de SVG UI via de bridge listener

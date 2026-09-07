@@ -16,6 +16,12 @@ import javax.sound.sampled.SourceDataLine;
  * hoorbaar, zonder dat er nog los aan de mixerknoppen gedraaid hoeft te
  * worden.
  *
+ * De {@link StepModulatorBlock} genereert zelf geen audio-sample; hij telt
+ * per sample zijn eigen stap-klok af (StepModulatorBlock#tick()) en zijn
+ * twee stuurwaarden StM1/StM2 worden hier — MVP-routing, zie
+ * README_StepMod.md in dit package — vast doorgezet naar VcfBlock's Cutoff
+ * en Resonance, precies het manual-voorbeeld "MASTER FILTER/ISOLATOR".
+ *
  * Threading: alle parameter-velden in de VcoBlock/VcfBlock/VcaBlock/...
  * modules zijn volatile (zie SynthWebBridge's threading-contract), dus deze
  * loop leest altijd de laatste waarde die vanaf de FX-thread is gezet.
@@ -78,10 +84,24 @@ public class AudioEngine implements Runnable {
         ChorusFlangerBlock chofln = activePatch.getChorusFlanger();
         ScopeBlock scope = activePatch.getScope();
         scope.setSampleRate(SAMPLE_RATE);
+        StepModulatorBlock stepMod = activePatch.getStepModulator();
+        stepMod.setSampleRate(SAMPLE_RATE);
 
         try {
             while (isRunning) {
                 for (int i = 0; i < buffer.length; i++) {
+                    // Step Modulator: telt zijn eigen stap-klok op sample-niveau af
+                    // (zie StepModulatorBlock#tick(), zelfde patroon als LFO's
+                    // fase-ophoging in generate()) en levert twee stuurwaarden
+                    // (StM1/StM2, elk 0..127). MVP-routing, exact het manual-
+                    // voorbeeld "MASTER FILTER/ISOLATOR" (p.156): StM1 -> Filter
+                    // CutoffFreq, StM2 -> Filter Resonance (beide VcfBlock-velden
+                    // lopen 0..100, vandaar de schaling). Vrij kiesbare CTL-routing
+                    // is toekomstig werk, zie README_StepMod.md.
+                    stepMod.tick();
+                    vcf.setCutoff(scaleStepValueToPercent(stepMod.getCurrentValueA()));
+                    vcf.setResonance(scaleStepValueToPercent(stepMod.getCurrentValueB()));
+
                     // VcoBlock haalt zijn LFO-waarde voor vibrato/PWM al zelf op
                     // via zijn eigen lfo-referentie (zie SynthDomController.
                     // buildPatch()); een aparte LFO-stap hier is dus niet nodig.
@@ -121,6 +141,11 @@ public class AudioEngine implements Runnable {
             audioLine.stop();
             audioLine.close();
         }
+    }
+
+    /** Schaalt een Step Modulator-waarde (0..127) naar het 0..100-bereik van VcfBlock's cutoff/resonance. */
+    private static int scaleStepValueToPercent(int stepValue0to127) {
+        return Math.round(stepValue0to127 * 100f / 127f);
     }
 
     /** Zet float-samples (-1.0..1.0) om naar 16-bit signed little-endian PCM. */

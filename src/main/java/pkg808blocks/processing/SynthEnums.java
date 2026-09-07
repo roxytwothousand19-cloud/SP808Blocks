@@ -125,6 +125,57 @@ public final class SynthEnums {
         @Override public String toString() { return label; }
     }
 
+    /**
+     * "Trig" (Trigger) van de Step Modulator: bepaalt hoe de stap-progressie
+     * zich gedraagt bij het indrukken van [STEP MOD] (zie manual hoofdstuk 11,
+     * "Changes in the Performance of the Step Modulator Made with the 'Trig'
+     * Setting", p.154).
+     */
+    public enum TrigMode implements Labeled {
+        /** Eén stap per druk op [STEP MOD]. */
+        ONE_STEP("1STEP"),
+        /** Eén volledige doorloop per druk op [STEP MOD]; nogmaals drukken tijdens het lopen stopt hem. */
+        SINGLE("SINGLE"),
+        /** Blijft herhalen tot [STEP MOD] nogmaals wordt ingedrukt. */
+        REPEAT("REPEAT"),
+        /** Song-gebonden: begint opnieuw bij elke maatstreep, stopt als de song stopt. */
+        MEAS("MEAS"),
+        /** Song-gebonden: loopt/herhaalt mee zolang de song speelt. */
+        SNG_PLY("SngPLY");
+
+        private final String label;
+        TrigMode(String label) { this.label = label; }
+        @Override public String getLabel() { return label; }
+        @Override public String toString() { return label; }
+    }
+
+    /**
+     * "Gate.T" van de Step Modulator: bepaalt hoe lang "TriggerIn" per stap
+     * aan blijft staan (manual p.155/158). EXTN = geen per-stap aan/uit;
+     * PERCENT = aan/uit-verhouding binnen elke stap (percentage apart, zie
+     * StepModulatorBlock#getGateTimePercent()); LINK = aan zolang de Step
+     * Modulator loopt, uit zodra hij stopt.
+     */
+    public enum GateTimeMode implements Labeled {
+        EXTN("EXTN"), PERCENT("%"), LINK("LINK");
+        private final String label;
+        GateTimeMode(String label) { this.label = label; }
+        @Override public String getLabel() { return label; }
+        @Override public String toString() { return label; }
+    }
+
+    /**
+     * "BPM" van de Step Modulator: SONG synchroniseert met het songtempo,
+     * FIXED gebruikt een los ingesteld tempo (20.0–500.0, manual p.155).
+     */
+    public enum StepTempoMode implements Labeled {
+        SONG("SONG"), FIXED("FIXED");
+        private final String label;
+        StepTempoMode(String label) { this.label = label; }
+        @Override public String getLabel() { return label; }
+        @Override public String toString() { return label; }
+    }
+
     /** Aftappunt voor de oscilloscoop: welk blok's uitgaande sample vastgelegd wordt. */
     public enum ScopeSource implements Labeled {
         VCO("VCO"), VCF("VCF"), VCA("VCA"), DELAY("DELAY"), CHOFLN("CHO/FLN");
