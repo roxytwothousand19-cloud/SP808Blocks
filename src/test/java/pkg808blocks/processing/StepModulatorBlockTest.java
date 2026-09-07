@@ -31,9 +31,8 @@ class StepModulatorBlockTest {
 
         assertTrue(stepMod.isSeriesMotion());
         for (int step = 1; step <= 10; step++) {
-            stepMod.setValueA(step, step);
+            stepMod.setValue(step, step);
         }
-        stepMod.setValueB(1, 999); // mag genegeerd worden: series motion negeert de StM2-array
 
         for (int i = 0; i < 10; i++) {
             assertEquals(stepMod.resolveIndexA(), stepMod.resolveIndexB(), "stap " + i);
@@ -44,8 +43,10 @@ class StepModulatorBlockTest {
 
     @Test
     void endStep8OrBelowUsesParallelMotionWithStM2OffsetByEight() {
-        // Manual p.155, voorbeeld "If EndStep is set to 6":
-        // StM1 <- stappen 1..6 (indices 0..5), StM2 <- stappen 9..14 (indices 8..13).
+        // Manual p.155, voorbeeld "If EndStep is set to 6": StM1 <- stappen
+        // 1..6 (indices 0..5), StM2 <- stappen 9..14 (indices 8..13) — beide
+        // uit dezelfde 16-waarden array ("Value1-16", manual p.154), niet
+        // uit een aparte StM2-reeks.
         StepModulatorBlock stepMod = new StepModulatorBlock();
         stepMod.setTrig("1STEP"); // directe, niet-tijdgebonden stap-controle t.b.v. deze toets
         stepMod.setEndStep(6);
@@ -54,18 +55,18 @@ class StepModulatorBlockTest {
         assertEquals(0, stepMod.resolveIndexA());
         assertEquals(8, stepMod.resolveIndexB());
 
-        stepMod.setValueA(1, 0);
-        stepMod.setValueA(2, 10);
-        stepMod.setValueA(3, 25);
-        stepMod.setValueA(4, 30);
-        stepMod.setValueA(5, 44);
-        stepMod.setValueA(6, 52);
-        stepMod.setValueB(9, 81);
-        stepMod.setValueB(10, 96);
-        stepMod.setValueB(11, 103);
-        stepMod.setValueB(12, 118);
-        stepMod.setValueB(13, 121);
-        stepMod.setValueB(14, 77);
+        stepMod.setValue(1, 0);
+        stepMod.setValue(2, 10);
+        stepMod.setValue(3, 25);
+        stepMod.setValue(4, 30);
+        stepMod.setValue(5, 44);
+        stepMod.setValue(6, 52);
+        stepMod.setValue(9, 81);
+        stepMod.setValue(10, 96);
+        stepMod.setValue(11, 103);
+        stepMod.setValue(12, 118);
+        stepMod.setValue(13, 121);
+        stepMod.setValue(14, 77);
 
         int[] expectedA = {0, 10, 25, 30, 44, 52};
         int[] expectedB = {81, 96, 103, 118, 121, 77};
@@ -227,20 +228,63 @@ class StepModulatorBlockTest {
     }
 
     @Test
-    void valueGettersAndSettersClampToTheMidiRangeAndAcceptOneBasedStepNumbers() {
+    void valueGettersAndSettersClampToTheValidRangeAndAcceptOneBasedStepNumbers() {
         StepModulatorBlock stepMod = new StepModulatorBlock();
 
-        stepMod.setValueA(1, -5);
-        assertEquals(0, stepMod.getValueA(1));
-        stepMod.setValueA(16, 200);
-        assertEquals(127, stepMod.getValueA(16));
+        // Ondergrens is TIE (-2), niet 0: dezelfde array moet ook de
+        // RST/TIE-sentinels kunnen dragen (zie noteLabelFor/noteNumberFromLabel).
+        stepMod.setValue(1, -5);
+        assertEquals(-2, stepMod.getValue(1));
+        stepMod.setValue(16, 200);
+        assertEquals(127, stepMod.getValue(16));
 
         // Buiten-bereik stapnummers worden geclamped i.p.v. een exception te gooien,
         // zodat een verkeerd doorgegeven UI-index nooit de audio-thread laat crashen.
-        stepMod.setValueB(0, 50);
-        assertEquals(50, stepMod.getValueB(1));
-        stepMod.setValueB(999, 60);
-        assertEquals(60, stepMod.getValueB(16));
+        stepMod.setValue(0, 50);
+        assertEquals(50, stepMod.getValue(1));
+        stepMod.setValue(999, 60);
+        assertEquals(60, stepMod.getValue(16));
+    }
+
+    @Test
+    void restAndTieAreValidSentinelValues() {
+        StepModulatorBlock stepMod = new StepModulatorBlock();
+
+        stepMod.setValue(1, StepModulatorBlock.REST);
+        assertEquals(StepModulatorBlock.REST, stepMod.getValue(1));
+        assertEquals("RST", stepMod.getNoteLabel(1));
+
+        stepMod.setValue(2, StepModulatorBlock.TIE);
+        assertEquals(StepModulatorBlock.TIE, stepMod.getValue(2));
+        assertEquals("TIE", stepMod.getNoteLabel(2));
+    }
+
+    @Test
+    void noteLabelsRoundTripThroughTheStringOverload() {
+        // Manual p.157: "RST (Rest), TIE, D-, D#, E-, ..., F#9, G9" — de
+        // waarden van de Step Modulator worden notenamen zodra StM1/StM2
+        // aan een NoteNumber gekoppeld zijn.
+        StepModulatorBlock stepMod = new StepModulatorBlock();
+
+        stepMod.setNoteValue(1, "C4");
+        assertEquals(60, stepMod.getValue(1));
+        assertEquals("C4", stepMod.getNoteLabel(1));
+
+        stepMod.setNoteValue(2, "D#4");
+        assertEquals(63, stepMod.getValue(2));
+        assertEquals("D#4", stepMod.getNoteLabel(2));
+
+        stepMod.setNoteValue(3, "rst"); // case-insensitief, net als de andere String-overloads
+        assertEquals(StepModulatorBlock.REST, stepMod.getValue(3));
+
+        stepMod.setNoteValue(4, "tie");
+        assertEquals(StepModulatorBlock.TIE, stepMod.getValue(4));
+
+        // Onbekend label crasht niet, valt terug op C4 (middenwaarde) i.p.v.
+        // een exception te gooien — zelfde defensieve filosofie als de
+        // overige clampende setters in dit blok.
+        stepMod.setNoteValue(5, "onzin");
+        assertEquals(60, stepMod.getValue(5));
     }
 
     @Test

@@ -17,10 +17,14 @@ import javax.sound.sampled.SourceDataLine;
  * worden.
  *
  * De {@link StepModulatorBlock} genereert zelf geen audio-sample; hij telt
- * per sample zijn eigen stap-klok af (StepModulatorBlock#tick()) en zijn
- * twee stuurwaarden StM1/StM2 worden hier — MVP-routing, zie
- * README_StepMod.md in dit package — vast doorgezet naar VcfBlock's Cutoff
- * en Resonance, precies het manual-voorbeeld "MASTER FILTER/ISOLATOR".
+ * per sample zijn eigen stap-klok af (StepModulatorBlock#tick()) en levert
+ * twee stuurwaarden StM1/StM2. Vaste routing (zie README_StepMod.md):
+ * StM1 &#8594; SynthCommon notenummer + trigger (manual p.157, "Combining
+ * with the Virtual Analog Synthesizer" — inclusief RST/TIE), StM2 &#8594;
+ * VcfBlock Cutoff. Noot-triggering gebeurt alleen bij een daadwerkelijke
+ * stapwisseling (edge-detectie via {@code lastStepModStep}), niet elke
+ * sample opnieuw — anders zou de VCA/VCF-envelope nooit een kans krijgen
+ * voorbij de attack-fase te komen.
  *
  * Threading: alle parameter-velden in de VcoBlock/VcfBlock/VcaBlock/...
  * modules zijn volatile (zie SynthWebBridge's threading-contract), dus deze
@@ -77,6 +81,7 @@ public class AudioEngine implements Runnable {
         float[] buffer = new float[BUFFER_SAMPLES];
         byte[] byteBuffer = new byte[buffer.length * 2]; // 16-bit audio = 2 bytes per sample
 
+        SynthCommon common = activePatch.getCommon();
         VcoBlock vco = activePatch.getVco();
         VcfBlock vcf = activePatch.getVcf();
         VcaBlock vca = activePatch.getVca();
@@ -86,21 +91,52 @@ public class AudioEngine implements Runnable {
         scope.setSampleRate(SAMPLE_RATE);
         StepModulatorBlock stepMod = activePatch.getStepModulator();
         stepMod.setSampleRate(SAMPLE_RATE);
+        int lastStepModStep = -1; // -1 = "nog geen stap gezien", forceert een trigger op de allereerste stap
 
         try {
             while (isRunning) {
                 for (int i = 0; i < buffer.length; i++) {
                     // Step Modulator: telt zijn eigen stap-klok op sample-niveau af
                     // (zie StepModulatorBlock#tick(), zelfde patroon als LFO's
-                    // fase-ophoging in generate()) en levert twee stuurwaarden
-                    // (StM1/StM2, elk 0..127). MVP-routing, exact het manual-
-                    // voorbeeld "MASTER FILTER/ISOLATOR" (p.156): StM1 -> Filter
-                    // CutoffFreq, StM2 -> Filter Resonance (beide VcfBlock-velden
-                    // lopen 0..100, vandaar de schaling). Vrij kiesbare CTL-routing
-                    // is toekomstig werk, zie README_StepMod.md.
+                    // fase-ophoging in generate()).
                     stepMod.tick();
-                    vcf.setCutoff(scaleStepValueToPercent(stepMod.getCurrentValueA()));
-                    vcf.setResonance(scaleStepValueToPercent(stepMod.getCurrentValueB()));
+
+                    // StM2 -> Filter Cutoff: continu bijgewerkt is hier onschadelijk
+                    // (goedkope volatile-write, geen envelope-gevoeligheid), dus geen
+                    // edge-detectie nodig zoals bij StM1 hieronder. Negatieve
+                    // sentinelwaarden (RST/TIE, alleen mogelijk via series motion,
+                    // waar StM2 == StM1) worden naar 0 geklemd i.p.v. per ongeluk
+                    // -1/-2 als cutoff-percentage door te geven.
+                    vcf.setCutoff(scaleStepValueToPercent(Math.max(0, stepMod.getCurrentValueB())));
+
+                    // StM1 -> SynthCommon notenummer + trigger (manual p.157,
+                    // "Combining with the Virtual Analog Synthesizer"). Alleen
+                    // actie ondernemen bij een echte stapwisseling: continu
+                    // retriggeren zou de VCA/VCF-envelope nooit voorbij de
+                    // attack-fase laten komen.
+                    int currentStep = stepMod.getCurrentStep();
+                    if (stepMod.isRunning() && currentStep != lastStepModStep) {
+                        lastStepModStep = currentStep;
+                        int noteValue = stepMod.getCurrentValueA();
+                        if (noteValue == StepModulatorBlock.REST) {
+                            // "the gate is not opened, which results in a rest."
+                            common.setTriggerIn(false);
+                        } else if (noteValue == StepModulatorBlock.TIE) {
+                            // "the gate in the previous step is held opened" ->
+                            // bewust niets doen, noot en trigger-state blijven staan.
+                        } else {
+                            common.setNoteNumber(noteValue);
+                            // setTriggerIn is flank-getriggerd (SynthCommon#setTriggerIn):
+                            // alleen een false->true-overgang start de VCF/VCA-envelope
+                            // en de LFO opnieuw. Eerst expliciet false zetten garandeert
+                            // die stijgende flank, ook als de vorige stap ook al een noot
+                            // (dus triggerIn=true) was.
+                            common.setTriggerIn(false);
+                            common.setTriggerIn(true);
+                        }
+                    } else if (!stepMod.isRunning()) {
+                        lastStepModStep = -1; // gestopt: eerstvolgende start moet weer meteen triggeren
+                    }
 
                     // VcoBlock haalt zijn LFO-waarde voor vibrato/PWM al zelf op
                     // via zijn eigen lfo-referentie (zie SynthDomController.
